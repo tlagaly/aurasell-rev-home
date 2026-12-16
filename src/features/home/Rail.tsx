@@ -6,6 +6,7 @@ import { firstName, managerOf } from '../../data/people'
 import { Q2_NEED, roadFor } from '../../data/road'
 import { cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
+import { Avatar, CompanyMark } from '../../components/Marks'
 
 /** With no move to make, the one place the phase says to look first. */
 function lookFirst(phase: Phase, day: number): { text: string; note: string } | null {
@@ -126,7 +127,10 @@ export function Rail() {
                   className="block w-full text-left"
                 >
                   <span className="flex items-baseline justify-between gap-3">
-                    <span className="font-semibold">{m.deal.account}</span>
+                    <span className="flex min-w-0 items-center gap-1.5 font-semibold">
+                      <CompanyMark name={m.deal.account} size={16} />
+                      {m.deal.account}
+                    </span>
                     {m.lift ? (
                       <span className="num shrink-0 text-[12px] font-semibold text-glow">
                         +{money(m.lift)}
@@ -135,6 +139,11 @@ export function Rail() {
                   </span>
                   <span className="mt-0.5 block text-night-ink">
                     {m.spec.hook.charAt(0).toUpperCase() + m.spec.hook.slice(1)}.{' '}
+                    <Avatar
+                      id={managerOf(m.deal.ownerId).id}
+                      size={16}
+                      className="mr-1 align-[-0.25em]"
+                    />
                     {firstName(managerOf(m.deal.ownerId).id)} sees it first.
                     {asked[m.deal.id] != null ? ' Waiting on the rep.' : ''}
                   </span>

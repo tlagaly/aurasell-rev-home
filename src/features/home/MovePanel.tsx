@@ -7,6 +7,7 @@ import { cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { AnswerSheet } from './Ask'
 import { MoveWorkspace } from './MoveWorkspace'
+import { Avatar, CompanyMark } from '../../components/Marks'
 
 /**
  * Shaping a move happens in a panel beside the road, not below it. The road narrows and stays
@@ -85,11 +86,16 @@ function MoveSheet({ moveId }: { moveId: string }) {
               type="button"
               onClick={() => openDeal(move.deal.id)}
               id="move-title"
-              className="text-[16px] font-semibold hover:underline"
+              className="inline-flex items-center gap-2 text-[16px] font-semibold hover:underline"
             >
+              <CompanyMark name={move.deal.account} size={20} />
               {move.deal.account}
             </button>
-            <span className="text-[13px] text-ink-3">
+            <span className="inline-flex items-center gap-1.5 text-[13px] text-ink-3">
+              <span className="flex -space-x-1.5">
+                <Avatar id={owner} size={20} />
+                <Avatar id={managerOf(owner).id} size={20} />
+              </span>
               {firstName(owner)}’s deal on {firstName(managerOf(owner).id)}’s team. Closes{' '}
               {formatDay(move.snap.closeDay)}.
             </span>
