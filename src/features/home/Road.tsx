@@ -12,7 +12,7 @@ import {
   type Placed,
   type Stop,
 } from '../../data/road'
-import { countWord, cx, money } from '../../lib/format'
+import { cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { AskCard } from './AskCard'
 import { MoveWorkspace } from './MoveWorkspace'
@@ -46,7 +46,9 @@ export function Road() {
   const people = useMemo(() => unblocks(day, decisions), [day, decisions])
   const [ref, w] = useWidth<HTMLDivElement>()
   const span = Math.max(1, QUARTER_DAYS - day)
-  const pct = (d: number) => ((Math.min(d, QUARTER_DAYS) - day) / span) * FINISH
+  // Slipped deals sit just past the finish line, in Q2.
+  const pct = (d: number) =>
+    d > QUARTER_DAYS ? FINISH + 0.055 : ((Math.min(d, QUARTER_DAYS) - day) / span) * FINISH
   const xOf = (d: number) => pct(d) * w
   const moves = useMemo(() => movesFor(day, decisions), [day, decisions])
   const lift = moves.reduce((s, m) => s + m.lift, 0)
@@ -66,8 +68,8 @@ export function Road() {
             <h2 className="font-serif text-[24px] leading-tight">The road to Mar 31</h2>
             <p className="mt-1 text-[13px] text-night-ink">
               {moves.length
-                ? `A lane per manager. ${countWord(moves.length)} ${moves.length > 1 ? 'deals glow' : 'deal glows'}: only a VP can move ${moves.length > 1 ? 'them' : 'it'}, worth ${money(lift)}.`
-                : 'A lane per manager. Nothing needs a VP today. The managers have it.'}
+                ? `A lane per manager. The numbered ${moves.length > 1 ? 'deals are' : 'deal is'} yours to move, worth ${money(lift)}. Everything else is the managers’.`
+                : 'A lane per manager. Nothing needs you directly. Amber rings are commit that may be dead.'}
             </p>
           </div>
           <Legend />
@@ -156,8 +158,12 @@ function Legend() {
         <span className="h-3 w-3 rounded-full border border-night-ink" /> Best case
       </li>
       <li className="flex items-center gap-2">
-        <span className="h-3 w-3 rounded-full border border-dashed border-[#f2b45a]" /> Quiet a
-        month, may be out of date
+        <span className="h-3 w-3 rounded-full border-2 border-dashed border-[#f2b45a] shadow-[0_0_10px_rgb(242_180_90/0.6)]" />{' '}
+        Commit with no buyer reply in a month: may be dead
+      </li>
+      <li className="flex items-center gap-2">
+        <span className="h-3 w-3 rounded-full border border-dashed border-night-ink" /> Slipped to
+        Q2
       </li>
       <li className="flex items-center gap-2">
         <span className="h-3 w-3 rounded-full border-2 border-glow bg-[#2a2350]" /> Needs Maya
@@ -180,15 +186,24 @@ function LaneRow({
   measure?: React.RefObject<HTMLDivElement | null>
   openId: string | null
 }) {
-  const layout = layoutStops(lane.stops, xOf, LANE_H)
+  const layout = layoutStops(
+    lane.stops.filter((s) => s.kind !== 'slipped'),
+    xOf,
+    LANE_H,
+  )
   return (
     <>
       <div className="flex flex-col justify-center" style={{ height: LANE_H }}>
         <span className="text-[17px] font-semibold">{lane.name}</span>
         <span className="text-xs text-night-ink">
-          {money(lane.won)} in · {lane.calibration}
+          {money(lane.won)} won · {money(lane.onRoad)} to go
         </span>
-        <span className="mt-0.5 text-xs text-night-ink">{money(lane.onRoad)} on the road</span>
+        {lane.quiet > 0 ? (
+          <span className="mt-0.5 text-xs font-medium text-[#f2c98a]">
+            {money(lane.quiet)} of commit gone quiet
+          </span>
+        ) : null}
+        <span className="mt-0.5 text-[11px] text-night-ink">{lane.calibration}</span>
       </div>
       <div ref={measure} className="relative" style={{ height: LANE_H }}>
         <div
@@ -207,10 +222,10 @@ function LaneRow({
           aria-hidden
         />
         <div
-          className="absolute inset-y-3 right-0 flex items-center rounded-r-2xl bg-gradient-to-r from-ai-2/15 to-transparent pl-4 text-xs text-night-ink"
+          className="absolute inset-y-3 right-0 flex flex-col justify-end rounded-r-2xl bg-gradient-to-r from-ai-2/15 to-transparent pb-1.5 pl-3 text-[11px] leading-tight text-night-ink"
           style={{ left: `calc(${FINISH * 100}% + 8px)` }}
         >
-          Q2 {money(lane.nextQ)}
+          Q2 pipeline <span className="num font-semibold text-white">{money(lane.nextQ)}</span>
         </div>
         <ul aria-label={`${lane.name}’s team`}>
           {lane.stops.map((s) => (
@@ -218,7 +233,11 @@ function LaneRow({
               key={s.id}
               stop={s}
               left={pct(s.closeDay)}
-              place={layout.get(s.id) ?? { track: 0, label: null }}
+              place={
+                s.kind === 'slipped'
+                  ? { track: -1, label: 'above' }
+                  : (layout.get(s.id) ?? { track: 0, label: null })
+              }
               open={openId === s.id}
             />
           ))}
@@ -260,7 +279,7 @@ function StopMark({
         <button
           type="button"
           aria-expanded={open}
-          aria-label={`Shape this move: ${verb}, ${stop.account}, ${money(stop.amount)}`}
+          aria-label={`Shape this move: ${verb}, ${stop.account}, ${money(stop.amount)}${stop.rank ? `, number ${stop.rank}` : ''}`}
           onClick={() => openMove(open ? null : stop.id)}
           className={cx(
             'absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 bg-[#2a2350] text-[11px] font-bold text-white shadow-[0_0_24px_rgb(139_115_255/0.55)] transition-transform duration-[var(--dur-fast)] hover:scale-105',
@@ -269,6 +288,14 @@ function StopMark({
           style={{ width: r * 2, height: r * 2 }}
         >
           {money(stop.amount)}
+          {stop.rank ? (
+            <span
+              aria-hidden
+              className="absolute -top-1.5 -left-1.5 grid h-5 w-5 place-items-center rounded-full bg-glow text-[11px] font-bold text-night"
+            >
+              {stop.rank}
+            </span>
+          ) : null}
         </button>
       </li>
     )
@@ -278,16 +305,18 @@ function StopMark({
     stop.kind === 'commit'
       ? 'bg-[#e9e6ff] border-[#e9e6ff]'
       : stop.kind === 'quiet'
-        ? 'border-dashed border-[#f2b45a]'
-        : stop.kind === 'decided'
-          ? 'border-up bg-up/30'
-          : 'border-night-ink'
+        ? 'border-2 border-dashed border-[#f2b45a] bg-[#f2b45a]/10 shadow-[0_0_16px_rgb(242_180_90/0.55)]'
+        : stop.kind === 'slipped'
+          ? 'border-dashed border-night-ink'
+          : stop.kind === 'decided'
+            ? 'border-up bg-up/30'
+            : 'border-night-ink'
   return (
     <li className="absolute" style={style}>
       <button
         type="button"
         onClick={() => openDeal(stop.id)}
-        aria-label={`${stop.account}, ${money(stop.amount)}, closes ${formatDay(stop.closeDay)}${stop.kind === 'quiet' ? ', no buyer activity in a month, may be out of date' : ''}${stop.kind === 'decided' ? ', you made a move' : ''}`}
+        aria-label={`${stop.account}, ${money(stop.amount)}, closes ${formatDay(stop.closeDay)}${stop.kind === 'quiet' ? ', in commit with no buyer reply in a month, may be dead' : ''}${stop.kind === 'slipped' ? ', slipped out of this quarter' : ''}${stop.kind === 'decided' ? ', you made a move' : ''}`}
         className={cx(
           'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] transition-transform duration-[var(--dur-fast)] hover:scale-110',
           ring,
@@ -332,7 +361,7 @@ function MoveSheet({ moveId }: { moveId: string }) {
   return (
     <div
       ref={ref}
-      className="mt-4 overflow-hidden rounded-[var(--radius-card)] bg-surface text-ink ai-edge shadow-[var(--shadow-pop)]"
+      className="mt-4 overflow-hidden rounded-[var(--radius-card)] bg-surface text-ink shadow-[var(--shadow-pop)]"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 px-5 py-4">
         <div className="min-w-0">

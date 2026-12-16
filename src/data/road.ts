@@ -9,7 +9,7 @@ import { movesFor, type Move } from './moves'
 import { MANAGERS, firstName, managerOf } from './people'
 import type { Day, DealSnapshot, VpDecision } from './types'
 
-export type StopKind = 'move' | 'decided' | 'commit' | 'best' | 'quiet'
+export type StopKind = 'move' | 'decided' | 'commit' | 'best' | 'quiet' | 'slipped'
 
 export interface Stop {
   id: string
@@ -19,6 +19,8 @@ export interface Stop {
   closeDay: Day
   kind: StopKind
   move?: Move
+  /** The move's number in Start here, from 1. */
+  rank?: number
 }
 
 export interface Lane {
@@ -27,6 +29,8 @@ export interface Lane {
   won: number
   /** Open this quarter, as the AI sees it (commit and best case). */
   onRoad: number
+  /** AI commit with no buyer activity in a month: the lane's biggest risk. */
+  quiet: number
   nextQ: number
   /** How the manager's week-6 calls have landed, from past quarters. Fictional; averages to the managers' track record. */
   calibration: string
@@ -34,10 +38,10 @@ export interface Lane {
 }
 
 const CALIBRATION: Record<string, string> = {
-  priya: 'calls 9% high',
-  daniel: 'calls 7% high',
-  rosa: 'calls 12% high',
-  sam: 'calls 6% high',
+  priya: 'Calls run 9% high (4 qtrs)',
+  daniel: 'Calls run 7% high (4 qtrs)',
+  rosa: 'Calls run 12% high (4 qtrs)',
+  sam: 'Calls run 6% high (4 qtrs)',
 }
 
 /** Most stops a lane shows. The rest roll into the lane total. */
@@ -46,8 +50,15 @@ const PER_LANE = 7
 export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
   const d = Math.min(day, QUARTER_DAYS)
   const snaps = snapshots(d, decisions)
-  const quiet = new Set(dataHealth(d, decisions).map((h) => h.dealId))
-  const moves = new Map(movesFor(day, decisions).map((m) => [m.deal.id, m]))
+  const health = dataHealth(d, decisions)
+  const quiet = new Set(health.map((h) => h.dealId))
+  // Same rule as the headline's quiet commit, so the lanes add up to it.
+  const quietCommit = new Set(
+    health.filter((h) => h.issue.startsWith('In commit')).map((h) => h.dealId),
+  )
+  const list = movesFor(day, decisions)
+  const moves = new Map(list.map((m) => [m.deal.id, m]))
+  const rankOf = new Map(list.map((m, i) => [m.deal.id, i + 1]))
   const decided = new Set(decisions.map((x) => x.dealId))
 
   return MANAGERS.map((m) => {
@@ -60,6 +71,7 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
       .filter((s) => s.isOpen && s.closeDay > QUARTER_DAYS && s.closeDay <= QUARTER_DAYS + 91)
       .reduce((t, s) => t + s.amount, 0)
     const kindOf = (s: DealSnapshot): StopKind | null => {
+      if (s.closeDay > QUARTER_DAYS) return 'slipped'
       if (moves.has(s.deal.id)) return 'move'
       if (decided.has(s.deal.id)) return 'decided'
       const ai = s.calls.ai?.category
@@ -67,14 +79,25 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
       if (quiet.has(s.deal.id)) return 'quiet'
       return ai
     }
-    const stops = open
+    // Deals that slipped out of the quarter this quarter. They sit past the finish line so a
+    // deal that disappears from the quarter doesn't disappear from the page.
+    const slipped = mine
+      .filter(
+        (s) =>
+          s.isOpen && s.slips > 0 && s.closeDay > QUARTER_DAYS && s.closeDay <= QUARTER_DAYS + 91,
+      )
+      .sort((a, b) => Number(!!b.deal.hero) - Number(!!a.deal.hero) || b.amount - a.amount)
+      .slice(0, 1)
+    // Moves first, then the deals the story talks about, then quiet commit, then by size.
+    const weight = (x: { s: DealSnapshot; kind: StopKind }) =>
+      (x.kind === 'move' ? 8 : 0) + (x.s.deal.hero ? 4 : 0) + (x.kind === 'quiet' ? 2 : 0)
+    const inQuarter = open
       .map((s) => ({ s, kind: kindOf(s) }))
       .filter((x): x is { s: DealSnapshot; kind: StopKind } => x.kind !== null)
-      .sort(
-        (a, b) => Number(b.kind === 'move') - Number(a.kind === 'move') || b.s.amount - a.s.amount,
-      )
+      .sort((a, b) => weight(b) - weight(a) || b.s.amount - a.s.amount)
       .slice(0, PER_LANE)
-      .map(({ s, kind }) => ({
+    const stops = [...inQuarter, ...slipped.map((s) => ({ s, kind: 'slipped' as const }))].map(
+      ({ s, kind }) => ({
         id: s.deal.id,
         account: s.deal.account,
         rep: firstName(s.deal.ownerId),
@@ -82,12 +105,18 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
         closeDay: Math.max(day, s.closeDay),
         kind,
         move: moves.get(s.deal.id),
-      }))
+        rank: rankOf.get(s.deal.id),
+      }),
+    )
     const onRoad = open
       .filter((s) => s.calls.ai?.category === 'commit' || s.calls.ai?.category === 'best')
       .reduce((t, s) => t + s.amount, 0)
+    const quietSum = mine
+      .filter((s) => quietCommit.has(s.deal.id))
+      .reduce((t, s) => t + s.amount, 0)
     return {
       id: m.id,
+      quiet: quietSum,
       name: m.name.split(' ')[0]!,
       won,
       onRoad,
@@ -107,6 +136,7 @@ export function stopRadius(stop: Stop): number {
 /** The short label under or over a dot: first word of the account, plus a mark for state. */
 export function stopLabel(stop: Stop): string {
   const word = stop.account.split(' ')[0]!
+  if (stop.kind === 'slipped') return `${word} slipped`
   return word + (stop.kind === 'quiet' ? ' ?' : stop.kind === 'decided' ? ' ✓' : '')
 }
 

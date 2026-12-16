@@ -60,7 +60,9 @@ export function Prototype() {
   return (
     <div className="flex h-full">
       {highlight && (
-        <style>{`[data-note="${highlight}"]{outline:2px solid var(--color-ai);outline-offset:4px;border-radius:var(--radius-card);transition:outline-color var(--dur-med)}`}</style>
+        // A soft halo, not a stroke: the purple outline in the demo video was a recording
+        // artifact, not part of the product.
+        <style>{`[data-note="${highlight}"]{background-color:rgb(139 115 255 / 0.07);box-shadow:0 0 0 10px rgb(139 115 255 / 0.07);border-radius:var(--radius-card);transition:box-shadow var(--dur-med)}`}</style>
       )}
       {mode === 'story' && <StoryRail />}
       <div className="relative flex min-w-0 flex-1">
