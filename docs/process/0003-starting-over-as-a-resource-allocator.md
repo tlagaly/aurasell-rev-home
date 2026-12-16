@@ -113,3 +113,9 @@ Grading the home against the VP's jobs, two were thin: growing the managers, and
 ## Disagreement lives on the deal
 
 Tyler said "Where the calls disagree" felt disconnected, a list hanging under the changes. Those deals were already on the road, so the list is gone and the disagreement is marked where the deal sits: a half-filled dot, the rep's commit on one side and the AI's doubt on the other. On a move it's a small badge. The reason is one click away in the deal view, and the brief still names the one that matters most.
+
+## Shaping a move beside the road
+
+Clicking a move used to open the workspace under all the lanes. Tyler said it felt disconnected, and it would only get worse with a bigger team and a taller road. Now it opens in a panel beside the road. The road narrows but stays in view, the chosen deal stays ringed and scrolls into view, and picking another move swaps the panel in place. Escape or Close puts the road back to full width. In the story, where the rail takes the left side, the panel slides over instead.
+
+![The move panel beside the road](img/move-panel.png)
