@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { formatDay, weekdayOf } from '../data/calendar'
 import { VP } from '../data/people'
 import { cx } from '../lib/format'
-import { useStore, type Mode } from '../state/store'
+import { useStore } from '../state/store'
 import { Scrubber } from './Scrubber'
 
 const NAV = [
@@ -79,43 +79,6 @@ function Sidebar() {
   )
 }
 
-const MODES: { id: Mode; label: string; key: string }[] = [
-  { id: 'story', label: 'Story', key: 'S' },
-  { id: 'annotate', label: 'Notes', key: 'N' },
-  { id: 'explore', label: 'Explore', key: 'E' },
-]
-
-export function ModeSwitch() {
-  const mode = useStore((s) => s.mode)
-  const setMode = useStore((s) => s.setMode)
-  return (
-    <div
-      role="tablist"
-      aria-label="View mode"
-      className="flex shrink-0 rounded-full border border-line bg-canvas p-0.5"
-    >
-      {MODES.map((m) => (
-        <button
-          key={m.id}
-          role="tab"
-          aria-selected={mode === m.id}
-          type="button"
-          onClick={() => setMode(m.id)}
-          title={`${m.label} (${m.key})`}
-          className={cx(
-            'rounded-full px-3 py-1 text-xs font-medium transition-all duration-[var(--dur-fast)]',
-            mode === m.id
-              ? 'bg-surface text-ink shadow-[var(--shadow-card)]'
-              : 'text-ink-3 hover:text-ink-2',
-          )}
-        >
-          {m.label}
-        </button>
-      ))}
-    </div>
-  )
-}
-
 export function Shell({ children }: { children: ReactNode }) {
   const day = useStore((s) => s.day)
   return (
@@ -133,7 +96,6 @@ export function Shell({ children }: { children: ReactNode }) {
             </div>
           </div>
           <Scrubber />
-          <ModeSwitch />
         </header>
         <main className="@container min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
           {children}
