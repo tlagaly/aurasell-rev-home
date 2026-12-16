@@ -10,7 +10,7 @@ describe('ask the data', () => {
     expect(inspect).toContain('changed')
     expect(close).toContain('plan')
     expect(suggestionsFor(35, [])[0]!.q).toMatch(
-      /^Why is \w+’s commit \$[\d.]+[MK] above the AI\?$/,
+      /^Where do \w+’s team and the AI see \$[\d.]+[MK] of commit differently\?$/,
     )
   })
 

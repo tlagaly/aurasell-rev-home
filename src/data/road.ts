@@ -21,6 +21,8 @@ export interface Stop {
   move?: Move
   /** The move's number in Start here, from 1. */
   rank?: number
+  /** Short name for the road: the first word, or two when the first word repeats. */
+  short?: string
 }
 
 export interface Lane {
@@ -61,7 +63,7 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
   const rankOf = new Map(list.map((m, i) => [m.deal.id, i + 1]))
   const decided = new Set(decisions.map((x) => x.dealId))
 
-  return MANAGERS.map((m) => {
+  const lanes: Lane[] = MANAGERS.map((m) => {
     const mine = snaps.filter((s) => managerOf(s.deal.ownerId).id === m.id)
     const won = mine
       .filter((s) => s.stage === 'Closed Won' && s.closeDay <= QUARTER_DAYS)
@@ -125,6 +127,19 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
       stops,
     }
   })
+  // Different accounts can share a first word (Keystone Group, Keystone Systems). Where they
+  // do, the road uses two words so they don't read as the same deal.
+  const stops = lanes.flatMap((l) => l.stops)
+  const count = new Map<string, number>()
+  for (const st of stops) {
+    const w = st.account.split(' ')[0]!
+    count.set(w, (count.get(w) ?? 0) + 1)
+  }
+  for (const st of stops) {
+    const words = st.account.split(' ')
+    if ((count.get(words[0]!) ?? 0) > 1 && words[1]) st.short = `${words[0]} ${words[1]}`
+  }
+  return lanes
 }
 
 /** Circle radius in px. Area tracks the amount; moves are at least big enough to tap. */
@@ -135,7 +150,7 @@ export function stopRadius(stop: Stop): number {
 
 /** The short label under or over a dot: first word of the account, plus a mark for state. */
 export function stopLabel(stop: Stop): string {
-  const word = stop.account.split(' ')[0]!
+  const word = stop.short ?? stop.account.split(' ')[0]!
   if (stop.kind === 'slipped') return `${word} slipped`
   return word + (stop.kind === 'quiet' ? ' ?' : stop.kind === 'decided' ? ' ✓' : '')
 }

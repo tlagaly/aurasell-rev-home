@@ -92,9 +92,7 @@ export function NumberCard() {
                     />
                   </span>
                   <span className="text-right leading-tight">
-                    <span className="num block text-[13px] font-semibold">
-                      {money(r.value, { precise: true })}
-                    </span>
+                    <span className="num block text-[13px] font-semibold">{money(r.value)}</span>
                     <Track errors={r.rec.errors} />
                   </span>
                 </li>

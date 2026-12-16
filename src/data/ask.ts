@@ -208,7 +208,7 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
     const g = gaps[0]
     out.push({
       id: 'gap',
-      q: `Why is ${g.name}’s commit ${money(g.gap)} above the AI?`,
+      q: `Where do ${g.name}’s team and the AI see ${money(g.gap)} of commit differently?`,
       answer: () => {
         const shown = g.deals.slice(0, 3)
         const gaps: Gap[] = [
@@ -226,7 +226,7 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
             : []),
         ]
         return {
-          text: `${countWord(g.deals.length)} deal${g.deals.length > 1 ? 's' : ''} on ${g.name}’s team ${g.deals.length > 1 ? 'are' : 'is'} in commit and the AI disagrees. ${g.deals
+          text: `${countWord(g.deals.length)} deal${g.deals.length > 1 ? 's' : ''} on ${g.name}’s team ${g.deals.length > 1 ? 'are' : 'is'} in commit where the AI is less sure. Either could be right: the team may know things the AI can’t see. ${g.deals
             .slice(0, 3)
             .map(
               (s) =>
