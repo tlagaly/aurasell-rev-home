@@ -1,0 +1,25 @@
+{
+  "screens": [
+    {
+      "id": "week6-monday",
+      "day": 35,
+      "label": "Week 6, Monday morning. Inspect phase. Nothing on the road needs Maya."
+    },
+    {
+      "id": "week11-close",
+      "day": 71,
+      "label": "Week 11, Tuesday. Close phase, 15 days left. Three moves glow on the road."
+    },
+    {
+      "id": "week11-shape-move",
+      "day": 71,
+      "label": "Week 11 with the first glowing move open in the shaping workspace.",
+      "steps": [{ "click": "^Shape this move", "wait": 800 }]
+    },
+    {
+      "id": "account",
+      "day": 92,
+      "label": "After quarter end. Account phase, the story of the quarter for the CRO."
+    }
+  ]
+}
