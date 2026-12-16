@@ -16,9 +16,9 @@ export function Card({
   return (
     <section
       data-note={note}
+      data-ai={ai || undefined}
       className={cx(
-        'rounded-[var(--radius-card)] bg-surface shadow-[var(--shadow-card)]',
-        ai ? 'ai-edge' : 'border border-line',
+        'rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)]',
         className,
       )}
       {...rest}

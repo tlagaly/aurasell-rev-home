@@ -71,23 +71,37 @@ body,
   letter-spacing: -0.01em;
 }
 
-/* Gradient edge on anything the AI wrote or changed. */
-.ai-edge {
-  position: relative;
-  border-radius: var(--radius-card);
+/*
+ * The home is one night surface: the arc, the road and the detail under it. Cards below the
+ * road keep their markup and pick up dark tokens here, so there is one product, not two.
+ */
+.surface-night {
+  --color-canvas: #14162a;
+  --color-surface: #1a1c33;
+  --color-ink: #f2f1fa;
+  --color-ink-2: #c9c8dc;
+  --color-ink-3: #a6a5c2;
+  --color-line: #2b2c45;
+  --color-line-2: #3a3b58;
+  --color-ai: #a996ff;
+  --color-ai-wash: #2a2350;
+  --color-ai-ink: #cdbfff;
+  --color-up: #5fd39a;
+  --color-up-wash: #133126;
+  --color-down: #ff8f7a;
+  --color-down-wash: #3a1d1a;
+  --color-steady: #a9b6d3;
+  --color-caution: #f2c98a;
+  --color-caution-wash: #33280f;
+  --shadow-card: none;
+  color: var(--color-ink);
 }
-.ai-edge::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: var(--ai-edge);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
+/* Solid ink and signal fills flip to light on night, so their text flips to dark. */
+.surface-night :is(.bg-ink, .bg-up, .bg-ai) {
+  color: var(--color-night);
+}
+.surface-night .bg-ink .text-white\/70 {
+  color: rgb(14 16 32 / 0.7);
 }
 
 :focus-visible {

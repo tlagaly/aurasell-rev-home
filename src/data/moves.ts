@@ -61,6 +61,8 @@ export interface MoveSpec {
   lastTime: string
   /** What the AI can't see for this move, and who could fill it in. */
   blindSpot: { text: string; who: string }
+  /** The move in a few words, for the headline: what it takes and who it's with. */
+  hook: string
 }
 
 /** Hand-written for the story's deals. In the product these come from an agent's prep. */
@@ -117,6 +119,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     },
     checkFirst:
       'Diego, before I ask Elena to call their GC: has Halden actually said 2x fees would work, or is that our read?',
+    hook: 'one call between the lawyers',
     lastTime: 'Last time: Elena settled a cap with Corrigan’s GC in one call. Signed 6 days later.',
     blindSpot: {
       text: 'I only see our side of the redlines, not Halden’s internal notes.',
@@ -174,6 +177,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     },
     checkFirst:
       'Marcus, before I reach out to Ruth: do we have anything from Brightwater in writing that says budget is approved?',
+    hook: 'a CFO call only you can open',
     lastTime: 'Last time: a CFO call at Northwind in Q3. It closed 9 days later.',
     blindSpot: {
       text: 'I can’t see who else Brightwater is evaluating, or when their budget closes.',
@@ -229,6 +233,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     },
     checkFirst:
       'Sofia, before I approve the discount: have you floated the two-year term with Orbital, or is that still our idea?',
+    hook: 'a price decision only you can make',
     lastTime: 'Last time: 15% on a two-year term at Pinecrest held margin, and they renewed.',
     blindSpot: { text: 'I can’t see the competing quote Orbital mentioned.', who: 'Sofia' },
   },
@@ -254,6 +259,7 @@ export function movesFor(day: Day, decisions: readonly VpDecision[]): Move[] {
       spec: MOVE_SPECS[deal.id]!,
       lift: snap!.calls.ai?.category === 'commit' ? 0 : snap!.amount,
     }))
+    .sort((a, b) => b.lift - a.lift || a.snap.closeDay - b.snap.closeDay)
 }
 
 /** Where the quarter lands as it stands, and with the VP's open moves made. */
@@ -262,8 +268,29 @@ export function landing(day: Day, decisions: readonly VpDecision[]) {
   const t = totals(d, decisions)
   const asIs = day >= QUARTER_DAYS ? t.won : commitOf(t, 'ai')
   const moves = movesFor(day, decisions)
-  const lift = moves.reduce((s, m) => s + m.lift, 0)
-  return { won: t.won, asIs, withMoves: asIs + lift, lift, moves, quota: QUOTA }
+  // Round the parts before adding them, so the numbers on the page add up as written.
+  const r = (v: number) => Math.round(v / 1e5) * 1e5
+  const lift = r(moves.reduce((s, m) => s + m.lift, 0))
+  const quietIds = new Set(
+    dataHealth(d, decisions)
+      .filter((h) => h.issue.startsWith('In commit'))
+      .map((h) => h.dealId),
+  )
+  const quiet = snapshots(d, decisions)
+    .filter((s) => quietIds.has(s.deal.id))
+    .reduce((t2, s) => t2 + s.amount, 0)
+  const rounded = r(asIs)
+  return {
+    won: t.won,
+    asIs: rounded,
+    withMoves: rounded + lift,
+    lift,
+    /** AI commit with no buyer activity in a month. Counted in asIs. */
+    quiet,
+    low: rounded - quiet,
+    moves,
+    quota: QUOTA,
+  }
 }
 
 export interface Unblock {
@@ -343,7 +370,7 @@ export function arcHeadline(day: Day, decisions: readonly VpDecision[]) {
     const gap = QUOTA - l.asIs
     return gap > 0
       ? { before: `Landing at ${m(l.asIs)}, `, emph: `${m(gap)} short`, after: ' of plan.' }
-      : { before: `Landing at ${m(l.asIs)}. `, emph: 'Nothing needs you', after: ' today.' }
+      : { before: `Landing at ${m(l.asIs)}, `, emph: 'at plan', after: '.' }
   }
   const moves = `${countWord(n)} move${n > 1 ? 's' : ''}`
   if (l.asIs >= QUOTA)
@@ -357,7 +384,9 @@ export function arcHeadline(day: Day, decisions: readonly VpDecision[]) {
     emph: moves,
     after:
       l.withMoves >= QUOTA
-        ? ` get it to ${m(l.withMoves)}.`
+        ? l.withMoves === QUOTA
+          ? ' get it to plan.'
+          : ` get it to ${m(l.withMoves)}.`
         : ` get it to ${m(l.withMoves)}. Still short of plan.`,
   }
 }

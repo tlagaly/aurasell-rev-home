@@ -78,3 +78,14 @@ Tyler's next read: the home was still thinking in widgets and cards. He asked fo
 ## One place to start
 
 Tyler loved the road as a picture but said the pieces felt disparate, and at a glance he couldn't tell what to do. The fix ties them together with one numbered line under the headline: "Start here", then the moves as 1, 2, 3. The same numbers sit on the glowing dots on the road, and picking one opens it there. With no move to make, the line points at the one thing the phase says to look at first. Persona-agent tests are running in parallel and may change this.
+
+## The persona panel's first pass
+
+A panel of four simulated users (seasoned VP, first-time VP, front-line manager, CRO) tried the road. Nobody could say what to do first. What changed:
+
+- The headline is the brief: where it lands, then "Start here: Halden, one call between the lawyers, worth $540K, the biggest of the three." The moves are numbered 1 to 3 and carry the same numbers on the road.
+- The number is defensible. It's labeled as the AI forecast, the parts are rounded before they're added so they sum as written, and it shows a range and the $2.4M of quiet commit it counts.
+- Risk glows too. Quiet commit is an amber ring on the road, totaled per lane, and named as the biggest risk under the headline with an ask for the managers.
+- Deals that slipped out of the quarter (Kestrel) sit past the finish line instead of vanishing.
+- The "what changed" list now adds up to the brief's total.
+- The whole home is one night surface. The purple outline strokes are gone: Tyler pointed out they were an artifact of the demo video, not part of the product.

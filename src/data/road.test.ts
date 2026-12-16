@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { QUARTER_DAYS } from './calendar'
-import { movesFor } from './moves'
+import { landing, movesFor } from './moves'
 import { layoutStops, roadFor, stopRadius, type Stop } from './road'
 
 describe('the road', () => {
@@ -16,8 +16,13 @@ describe('the road', () => {
     for (const l of lanes)
       for (const s of l.stops) {
         expect(s.closeDay).toBeGreaterThanOrEqual(71)
-        expect(s.closeDay).toBeLessThanOrEqual(QUARTER_DAYS)
+        if (s.kind !== 'slipped') expect(s.closeDay).toBeLessThanOrEqual(QUARTER_DAYS)
+        else expect(s.closeDay).toBeGreaterThan(QUARTER_DAYS)
       }
+    // A deal that slipped out of the quarter stays on the page, past the finish line.
+    expect(lanes.find((l) => l.name === 'Priya')!.stops.some((s) => s.id === 'kestrel')).toBe(true)
+    // The lanes' quiet commit adds up to the headline's.
+    expect(lanes.reduce((t, l) => t + l.quiet, 0)).toBe(landing(71, []).quiet)
   })
 
   it('marks a deal decided once Maya has acted on it', () => {

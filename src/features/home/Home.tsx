@@ -31,7 +31,7 @@ export function Home() {
   const onRoad = phase !== 'account'
 
   return (
-    <div>
+    <div className="surface-night min-h-full bg-night">
       <ArcBand />
       {onRoad ? <Road /> : null}
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-6 p-6 @4xl:grid-cols-12 @4xl:px-8">
@@ -49,10 +49,11 @@ export function Home() {
               </motion.div>
             ) : null}
           </AnimatePresence>
+          {Context ? null : <BriefCard />}
           <InMotion />
         </div>
         <div className="grid min-w-0 grid-cols-1 content-start gap-6 @4xl:col-span-5">
-          <BriefCard />
+          {Context ? <BriefCard /> : null}
           {onRoad ? null : <AskCard />}
           <NumberCard />
         </div>

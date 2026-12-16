@@ -1,16 +1,20 @@
 import { useMemo } from 'react'
-import { formatDay, phaseOf, type Phase } from '../../data/calendar'
-import { RESOURCE, movesFor } from '../../data/moves'
-import { firstName } from '../../data/people'
+import { formatDay, lastForecastCall, phaseOf, type Phase } from '../../data/calendar'
+import { landing } from '../../data/moves'
+import { roadFor } from '../../data/road'
 import { money } from '../../lib/format'
 import { useStore } from '../../state/store'
 
 /** With no move to make, the one place the phase says to look first. */
-const LOOK_FIRST: Record<Phase, { text: string; note: string } | null> = {
-  reset: { text: 'Check there’s enough pipeline for next quarter', note: 'coverage' },
-  inspect: { text: 'Read what changed since the last forecast call', note: 'changes' },
-  close: null,
-  account: { text: 'See whose calls held up this quarter', note: 'calibration' },
+function lookFirst(phase: Phase, day: number): { text: string; note: string } | null {
+  if (phase === 'reset') return { text: 'whether there’s enough pipeline for Q2', note: 'coverage' }
+  if (phase === 'inspect')
+    return {
+      text: `what changed since the ${formatDay(lastForecastCall(day))} call`,
+      note: 'changes',
+    }
+  if (phase === 'account') return { text: 'whose calls held up this quarter', note: 'calibration' }
+  return null
 }
 
 function scrollToNote(note: string) {
@@ -18,70 +22,106 @@ function scrollToNote(note: string) {
   el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 
+const listJoin = (xs: string[]) =>
+  xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`
+
+function Num({ n }: { n: number }) {
+  return (
+    <span className="mr-1.5 inline-grid h-5 w-5 translate-y-[-1px] place-items-center rounded-full bg-glow align-middle text-[11px] font-bold text-night">
+      {n}
+    </span>
+  )
+}
+
 /**
- * One line that answers "what do I do?" before anything else. The moves are numbered here
- * and carry the same numbers on the road, so the headline, the list and the map read as one
- * thing. Pick one and it opens on the road.
+ * The brief and the instruction in one place, under the headline: what to do first and why,
+ * then the biggest risk. The moves carry the same numbers on the road, so the headline, this
+ * line and the map read as one thing.
  */
 export function StartHere() {
   const day = useStore((s) => s.day)
   const decisions = useStore((s) => s.decisions)
   const asked = useStore((s) => s.asked)
   const openMove = useStore((s) => s.openMove)
-  const moves = useMemo(() => movesFor(day, decisions), [day, decisions])
-  const look = LOOK_FIRST[phaseOf(day)]
+  const showToast = useStore((s) => s.showToast)
+  const l = useMemo(() => landing(day, decisions), [day, decisions])
+  const lanes = useMemo(() => roadFor(day, decisions), [day, decisions])
+  const phase = phaseOf(day)
+  const look = lookFirst(phase, day)
+  const moves = l.moves
+  const quietOwners = lanes.filter((x) => x.quiet > 0).map((x) => x.name)
 
   if (moves.length === 0 && !look) return null
 
+  const first = moves[0]
+  const name = (i: number) => {
+    const m = moves[i]!
+    return (
+      <button
+        type="button"
+        onClick={() => openMove(m.deal.id)}
+        aria-label={`Move ${i + 1}: ${m.deal.account}`}
+        className="font-semibold text-white underline decoration-glow/50 decoration-2 underline-offset-4 hover:decoration-glow"
+      >
+        <Num n={i + 1} />
+        {m.deal.account.split(' ')[0]}
+      </button>
+    )
+  }
+
   return (
-    <nav aria-label="Start here" className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-      <span className="text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
-        Start here
-      </span>
-      {moves.length ? (
-        <ol className="flex flex-wrap gap-2">
-          {moves.map((m, i) => {
-            const waiting = asked[m.deal.id] != null
-            return (
-              <li key={m.deal.id}>
-                <button
-                  type="button"
-                  onClick={() => openMove(m.deal.id)}
-                  className="group flex items-center gap-2.5 rounded-full border border-glow/40 bg-white/[0.06] py-1.5 pr-4 pl-1.5 text-left text-[13px] transition-colors duration-[var(--dur-fast)] hover:border-glow hover:bg-white/10"
-                >
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-glow text-[12px] font-bold text-night">
-                    {i + 1}
-                  </span>
-                  <span className="font-semibold text-glow">{RESOURCE[m.resource].label}</span>
-                  <span className="text-white">{m.deal.account.split(' ')[0]}</span>
-                  <span className="text-night-ink">
-                    {waiting
-                      ? `waiting on ${firstName(m.deal.ownerId)}`
-                      : `by ${formatDay(m.snap.closeDay)}`}
-                  </span>
-                  {m.lift ? (
-                    <span className="num font-semibold text-white">+{money(m.lift)}</span>
-                  ) : null}
-                </button>
-              </li>
-            )
-          })}
-        </ol>
-      ) : look ? (
-        <button
-          type="button"
-          onClick={() => scrollToNote(look.note)}
-          className="flex items-center gap-2.5 rounded-full border border-glow/40 bg-white/[0.06] py-1.5 pr-4 pl-1.5 text-[13px] text-white hover:border-glow hover:bg-white/10"
-        >
-          <span className="grid h-6 w-6 place-items-center rounded-full bg-glow text-[12px] font-bold text-night">
-            1
-          </span>
-          {look.text}
-          <span aria-hidden className="text-glow">
-            ↓
-          </span>
-        </button>
+    <div data-note="start" aria-label="Start here" role="region" className="mt-4 max-w-[760px]">
+      <p className="text-[17px] leading-relaxed text-white">
+        <span className="mr-2 text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
+          Start here
+        </span>
+        {first ? (
+          <>
+            {name(0)}: {first.spec.hook}
+            {first.lift ? `, worth ${money(first.lift)}` : ''}
+            {moves.length > 1 ? ', the biggest of the three' : ''}.
+            {asked[first.deal.id] != null ? ' You asked the rep to confirm first.' : ''}
+            {moves.length > 1 ? (
+              <>
+                {' '}
+                Then {name(1)}
+                {moves.length > 2 ? <> and {name(2)}</> : null}.
+              </>
+            ) : null}
+          </>
+        ) : look ? (
+          <>
+            Nothing needs you directly. Read{' '}
+            <button
+              type="button"
+              onClick={() => scrollToNote(look.note)}
+              className="font-semibold text-white underline decoration-glow/50 decoration-2 underline-offset-4 hover:decoration-glow"
+            >
+              <Num n={1} />
+              {look.text}
+            </button>
+            .
+          </>
+        ) : null}
+      </p>
+      {l.quiet > 0 && phase !== 'account' ? (
+        <p className="mt-1.5 text-[14px] leading-relaxed text-[#f2c98a]">
+          <span className="font-semibold">Biggest risk:</span> {money(l.quiet)} of commit has had no
+          buyer reply in a month
+          {l.lift > 0 && l.quiet > l.lift ? ', more than the moves add' : ''}.{' '}
+          <button
+            type="button"
+            onClick={() =>
+              showToast(
+                `Asked ${listJoin(quietOwners)} to confirm their quiet commit by Thursday. Answers will show on the road.`,
+              )
+            }
+            className="font-semibold underline decoration-[#f2c98a]/50 underline-offset-4 hover:decoration-[#f2c98a]"
+          >
+            Ask {listJoin(quietOwners) || 'the managers'} to confirm it
+          </button>
+        </p>
       ) : null}
-    </nav>
+    </div>
   )
 }

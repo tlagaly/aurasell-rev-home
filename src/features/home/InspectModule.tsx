@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { formatDay, lastForecastCall } from '../../data/calendar'
-import { changesBetween, snapshots, type ChangeKind } from '../../data/forecast'
+import { changesBetween, commitOf, snapshots, totals, type ChangeKind } from '../../data/forecast'
 import { firstName } from '../../data/people'
 import { inQuarter } from '../../data/replay'
 import { Card, CardHeader, Pill } from '../../components/ui'
@@ -27,12 +27,19 @@ export function ChangesCard() {
     () => changesBetween(since, day, decisions),
     [since, day, decisions],
   )
+  // The same total the brief quotes, so the list adds up to it.
+  const delta = useMemo(
+    () =>
+      commitOf(totals(day, decisions), 'manager') - commitOf(totals(since, decisions), 'manager'),
+    [since, day, decisions],
+  )
+  const rest = delta - shown.reduce((t, c) => t + c.impact, 0)
 
   return (
     <Card note="changes">
       <CardHeader
         title={`Since the ${formatDay(since)} forecast call`}
-        meta={heldBack ? `${heldBack} small changes held back` : undefined}
+        meta={`${shown.length} changes that matter · ${signedMoney(delta)} to the managers’ commit`}
       />
       {shown.length === 0 ? (
         <p className="px-5 pb-5 text-[13px] text-ink-2">
@@ -40,7 +47,7 @@ export function ChangesCard() {
         </p>
       ) : (
         <ul className="px-2 pb-2">
-          {shown.slice(0, 6).map((c) => (
+          {shown.map((c) => (
             <li key={c.dealId}>
               <button
                 type="button"
@@ -67,6 +74,20 @@ export function ChangesCard() {
               </button>
             </li>
           ))}
+          <li className="grid grid-cols-[96px_1fr_auto] items-center gap-3 border-t border-line px-3 pt-2.5 pb-1 text-xs text-ink-2">
+            <span />
+            <span>
+              {heldBack
+                ? `${heldBack} small changes held back, and other updates`
+                : 'Other updates'}
+            </span>
+            <span className="num font-semibold">{rest ? signedMoney(rest) : '–'}</span>
+          </li>
+          <li className="grid grid-cols-[96px_1fr_auto] items-center gap-3 px-3 pt-1 pb-2.5 text-[13px] font-semibold">
+            <span />
+            <span>Total, as in the brief</span>
+            <span className="num">{signedMoney(delta)}</span>
+          </li>
         </ul>
       )}
     </Card>

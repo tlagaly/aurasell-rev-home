@@ -24,14 +24,17 @@ describe('moves', () => {
     const l = landing(71, [])
     expect(l.asIs).toBeLessThan(QUOTA)
     expect(l.withMoves).toBeGreaterThanOrEqual(QUOTA)
-    expect(l.lift).toBe(l.moves.reduce((s, m) => s + m.lift, 0))
+    // Parts are rounded to $100K before adding, so the page's numbers add up as written.
+    expect(l.lift).toBe(Math.round(l.moves.reduce((s, m) => s + m.lift, 0) / 1e5) * 1e5)
+    expect(l.withMoves).toBe(l.asIs + l.lift)
+    expect(l.low).toBe(l.asIs - l.quiet)
   })
 
   it('says it in one sentence, with the part that needs her split out', () => {
     expect(arcHeadline(71, [])).toEqual({
       before: 'Landing at $13.0M. ',
       emph: 'Three moves',
-      after: ' get it to $14.1M.',
+      after: ' get it to plan.',
     })
     expect(arcHeadline(92, []).before).toMatch(/^The quarter closed at \$13\.0M/)
   })

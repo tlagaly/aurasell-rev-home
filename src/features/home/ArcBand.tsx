@@ -9,9 +9,9 @@ import {
   weekOf,
 } from '../../data/calendar'
 import { dealById } from '../../data/dataset'
-import { dataHealth, snapshots, trajectory } from '../../data/forecast'
+import { trajectory } from '../../data/forecast'
 import { arcHeadline, landing } from '../../data/moves'
-import { countWord, money } from '../../lib/format'
+import { money } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { StartHere } from './StartHere'
 
@@ -27,16 +27,6 @@ export function ArcBand() {
   const head = useMemo(() => arcHeadline(day, decisions), [day, decisions])
   const l = useMemo(() => landing(day, decisions), [day, decisions])
   const after = day > QUARTER_DAYS
-  const stale = useMemo(() => {
-    const ids = new Set(
-      dataHealth(day, decisions)
-        .filter((h) => h.issue.startsWith('In commit'))
-        .map((h) => h.dealId),
-    )
-    return snapshots(day, decisions)
-      .filter((s) => ids.has(s.deal.id))
-      .reduce((t, s) => t + s.amount, 0)
-  }, [day, decisions])
   const { label, cue } = PHASES.find((p) => p.id === phase)!
 
   return (
@@ -70,30 +60,33 @@ export function ArcBand() {
           </h1>
           <div data-note="number" className="text-right">
             <p className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
-              {after ? 'Closed won' : 'Landing'}
+              {after ? 'Closed won' : 'AI forecast, as it stands'}
             </p>
             <p className="num mt-1 text-[clamp(30px,3.6cqw,46px)] leading-none font-semibold tracking-[-0.02em]">
               {money(after ? l.won : l.asIs)}
-              {!after && l.lift > 0 ? (
-                <>
-                  <span className="mx-2 font-light text-night-dim">→</span>
-                  <span className="text-glow">{money(l.withMoves)}</span>
-                </>
-              ) : null}
             </p>
-            <p className="mt-1.5 text-xs text-night-ink">
-              {after
-                ? `Plan was ${money(l.quota)}.`
-                : l.lift > 0
-                  ? `As it stands, then with ${countWord(l.moves.length).toLowerCase()} move${l.moves.length > 1 ? 's' : ''}.`
-                  : `Plan is ${money(l.quota)}.`}
-            </p>
-            {!after && stale > 0 ? (
-              <p className="mt-1 text-xs text-glow/90">
-                {money(stale)} of commit has gone a month without buyer activity. Treat this as
-                high.
-              </p>
-            ) : null}
+            {after ? (
+              <p className="mt-1.5 text-xs text-night-ink">Plan was {money(l.quota)}.</p>
+            ) : (
+              <>
+                {l.lift > 0 ? (
+                  <p className="num mt-1.5 text-[15px] font-semibold text-glow">
+                    + up to {money(l.lift)} if the moves land
+                  </p>
+                ) : null}
+                <p className="num mt-1 text-xs text-night-ink">
+                  {l.quiet > 0 || l.lift > 0
+                    ? `Range ${money(l.low)} to ${money(l.withMoves)}. Plan ${money(l.quota)}.`
+                    : `Plan ${money(l.quota)}.`}
+                </p>
+                {l.quiet > 0 ? (
+                  <p className="mt-1 text-xs text-[#f2c98a]">
+                    {money(l.asIs)} counts {money(l.quiet)} of quiet commit. Without it,{' '}
+                    {money(l.low)}.
+                  </p>
+                ) : null}
+              </>
+            )}
           </div>
         </div>
         <StartHere />
