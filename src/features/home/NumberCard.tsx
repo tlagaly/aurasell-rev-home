@@ -1,13 +1,11 @@
 import { useMemo } from 'react'
 import { PAST_QUARTERS, TRACK_RECORDS } from '../../data/calibration'
-import { QUARTER_DAYS, QUOTA, phaseOf } from '../../data/calendar'
-import { commitOf, totals, trajectory, vpCallAt } from '../../data/forecast'
+import { QUARTER_DAYS, phaseOf } from '../../data/calendar'
+import { commitOf, totals, vpCallAt } from '../../data/forecast'
 import { Card, CardHeader } from '../../components/ui'
-import { cx, money, pct } from '../../lib/format'
-import { useAnimatedNumber } from '../../lib/useAnimatedNumber'
+import { cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { SERIES } from './series'
-import { TrajectoryChart } from './TrajectoryChart'
 
 function Track({ errors }: { errors: number[] }) {
   // How far each past week-6 call landed from the result, summarized in plain words.
@@ -26,12 +24,8 @@ export function NumberCard() {
   const decisions = useStore((s) => s.decisions)
   const d = Math.min(day, QUARTER_DAYS)
   const t = useMemo(() => totals(d, decisions), [d, decisions])
-  const points = useMemo(() => trajectory(d, decisions), [d, decisions])
   const closed = phaseOf(day) === 'account'
   const vp = vpCallAt(day, decisions) ?? 0
-  const headline = closed ? t.won : vp
-  const shown = useAnimatedNumber(headline)
-  const wonShown = useAnimatedNumber(t.won)
 
   const callers = [
     { key: 'vp' as const, value: vp },
@@ -41,45 +35,14 @@ export function NumberCard() {
   ]
 
   return (
-    <Card note="number">
+    <Card note="callers">
       <CardHeader
-        title={closed ? 'Where we landed' : 'The number'}
-        meta={closed ? 'Final' : 'Your call, updated Thursdays'}
+        title="Who’s calling what"
+        meta={closed ? 'Final calls vs result' : 'Commit calls today, with track record'}
       />
-      <div className="flex items-end justify-between gap-4 px-5">
-        <div>
-          <div className="num text-[40px] leading-none font-semibold tracking-[-0.03em]">
-            {money(shown, { precise: true })}
-          </div>
-          <div className="mt-1.5 text-xs text-ink-2">
-            <span className="num font-medium text-ink">{pct(headline / QUOTA)}</span> of{' '}
-            {money(QUOTA)} plan
-          </div>
-        </div>
-        <div className="text-right text-xs leading-5 text-ink-2">
-          <div>
-            Closed{' '}
-            <span className="num font-semibold text-up">{money(wonShown, { precise: true })}</span>
-          </div>
-          {!closed && (
-            <div>
-              To go{' '}
-              <span className="num font-medium text-ink">
-                {money(Math.max(0, QUOTA - t.won), { precise: true })}
-              </span>
-            </div>
-          )}
-        </div>
-      </div>
-      <div className="px-3 pt-3">
-        <TrajectoryChart points={points} day={day} />
-      </div>
-      <div
-        data-note="callers"
-        className="mx-5 mt-1 mb-4 overflow-hidden rounded-xl border border-line"
-      >
-        <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 bg-canvas px-3 py-1.5 text-[10.5px] font-medium tracking-wide text-ink-3 uppercase">
-          <span>Commit call</span>
+      <div className="mx-5 mb-4 overflow-hidden rounded-xl border border-line">
+        <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 bg-canvas px-3 py-1.5 text-[11px] font-medium text-ink-3">
+          <span>Caller</span>
           <span className="text-right">{closed ? 'Final' : 'Today'}</span>
           <span title={`Week-6 call vs result, ${PAST_QUARTERS[0]} to ${PAST_QUARTERS.at(-1)}`}>
             Track record

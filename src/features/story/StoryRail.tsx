@@ -11,6 +11,7 @@ const BW = {
   lever: 'exec-call' as const,
   day: 71,
   reason: 'CFO has never met us. I can open that door.',
+  shaped: ['Who joins: Just me', 'The ask: 30-minute call', 'Copied Rosa'],
 }
 
 /** Applies a step's state to the live prototype. */
@@ -18,6 +19,7 @@ export function applyStep(step: Step) {
   const s = useStore.getState()
   if (step.day !== undefined) s.setDay(step.day)
   if (step.deal !== undefined) s.openDeal(step.deal)
+  s.openMove(step.move ?? null)
   if (step.decisions === 'clear') s.setDecisions([])
   if (step.decisions === 'brightwater' && !s.decisions.some((d) => d.dealId === 'brightwater'))
     s.setDecisions([...s.decisions, BW])

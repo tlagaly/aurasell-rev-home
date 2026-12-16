@@ -93,4 +93,6 @@ export interface VpDecision {
   lever: Lever
   day: Day
   reason: string
+  /** How the VP shaped the move before sending: choices made and assumptions corrected. */
+  shaped?: string[]
 }

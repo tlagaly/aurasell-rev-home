@@ -127,7 +127,20 @@ const PRINCIPLES = [
 
 export function PrinciplesPage() {
   return (
-    <Page eyebrow="The idea" title="A home that tells the story of the quarter as it unfolds.">
+    <Page eyebrow="The idea" title="A home that tells Maya where to spend herself.">
+      <div className="mb-6 rounded-2xl bg-night p-6 text-white">
+        <p className="text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
+          The defining decision
+        </p>
+        <p className="mt-2 font-serif text-[22px] leading-snug">
+          A VP doesn’t need the nitty gritty. She needs to know where her time, her title and her
+          authority change an outcome, and where her people are stuck.
+        </p>
+        <p className="mt-3 text-[14px] leading-relaxed text-night-ink">
+          So the home is a resource allocator, framed by the quarter as one arc. The five principles
+          below keep it honest.
+        </p>
+      </div>
       <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
         {PRINCIPLES.map(([t, d], i) => (
           <li key={t} className="grid grid-cols-[48px_1fr] items-baseline bg-surface px-6 py-5">
@@ -163,9 +176,9 @@ const BETS = [
     stop: 'Reps game the calls or managers ask to hide it.',
   },
   {
-    bet: 'VP decisions with a reason close more deals',
-    test: 'Decision queue with approvals, compared against matched deals without a decision.',
-    go: 'Decided deals close or slip less, and most decisions carry a reason.',
+    bet: 'Shaping a move beats approving one',
+    test: 'Moves with the check-and-shape step, compared against matched deals without a VP move.',
+    go: 'Decided deals close or slip less, and VPs correct the AI on at least some moves.',
     stop: 'Reasons go unwritten, or the queue gets muted.',
   },
   {

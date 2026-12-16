@@ -1,0 +1,55 @@
+# 0003. Starting over as a resource allocator
+
+Dec 16, 2026
+
+## Intent
+
+Version 1 went live and Tyler saw it for the first time. The verdict was blunt: it reused too many of Aurasell's current patterns, looked stale, was hard to scan, and nothing on it said what to focus on. The goal of this round was to find a direction with one clear focal point, and a reason for being that isn't "a better dashboard."
+
+## Input from Tyler
+
+- "This is the first time I'm seeing the prototype, and I absolutely hate it." It was a card grid with a brief on top, and that's still a dashboard.
+- Earlier direction that v1 hadn't honored: the leader home is a new surface, so be ambitious and don't be bound by what exists.
+- After three mockups, he asked to step back to the persona: what is her day like, what does she prioritize, how does she 10x her impact?
+- The answer that became the organizing idea, in his words: she should "focus herself on the biggest impact by leveraging what she offers vs the opportunity and then stepping in to help when needed... she doesn't need the nitty gritty, she needs to know what she needs to spend her resources on."
+- He called "resource allocator" a defining decision for the walkthrough.
+- He also set a hard rule for the action UX: the data has to be trustworthy, and it can't be "press accept and go." There has to be a real human-in-the-loop step, not a yes/no prompt.
+
+## AI's role
+
+- Mocked up three directions as static pages, all showing the same moment (week 11, $3.6M to go) so they could be compared fairly: A, the note (a chief-of-staff sentence and three moves); B, the arc (the quarter as one trajectory with two landing cones); C, one at a time (a triage flow).
+- Recommended a hybrid, B as the frame with the moves below it. Tyler picked that.
+- Rebuilt the home around it in one PR: the arc band, "Where to spend yourself" with moves tagged by the resource they spend (your title, your authority, unblock), "Your people" for where the team is stuck, and the shaping step.
+- Rewrote the story steps and design notes to match. The deal view no longer approves in place. It links to the move.
+
+![The three directions](img/direction-b-arc.png)
+
+## The human-in-the-loop step
+
+The shaping step replaces "approve and send" with four parts:
+
+1. **Check what I assumed.** Each move lists the claims behind it, each with a source. The AI flags its own weak evidence ("budget is approved" came only from the champion). Each claim gets Right, Not sure, or Wrong. Wrong asks for a one-line correction, which is kept with the decision.
+2. **Shape the move.** The VP's judgment is in the choices: how much discount and for what, who joins the call, what the GC can offer. Each choice says what it costs ("above your usual limit").
+3. **Read the draft.** It's rewritten as she shapes the move, and she can edit it by hand. It goes through the manager by default.
+4. **One line on why.** It's required, kept with the deal, and checked against the outcome six days later.
+
+If any claim is marked Not sure, the main action changes to "Ask Marcus first," so the move becomes a question to the rep before anything reaches a buyer. Nothing can be sent until every claim has been checked.
+
+![Shaping a move](img/shape-the-move.png)
+
+## Guardrails that caught something
+
+- **Evidence from the future.** The first build offered the Halden move on Feb 8, citing redlines from Feb 17 to Feb 25. Each move now has a `from` day, the first day its evidence exists, and a unit test covers it.
+- **Accessibility.** The principles page grew long enough to scroll, and axe flagged the scroller as unreachable by keyboard. It's now a focusable region.
+- **Invented details in the mockups.** A few dates and quotes were placeholders. They were checked against the event logs before going into code.
+
+## Decision and tradeoff
+
+- **Chosen:** the home is a resource allocator, framed by the quarter as one arc. It shows where Maya's time, title and authority change an outcome, and where her people are stuck. Detail is one click away.
+- **Given up:** the always-visible data health card, the standalone trajectory chart and the decision queue card. Each was folded into the arc or the moves.
+- **Cost:** shaping takes about a minute instead of one click. That's on purpose. That minute is what keeps the data honest, and it's the bet to test first (see the release page).
+
+## Evidence
+
+- PR: feat(home): rebuild the home as a resource allocator
+- Screens: `img/resource-allocator-home.png`, `img/shape-the-move.png`, `img/direction-*.png`

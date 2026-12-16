@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo } from 'react'
 import { QUARTER_DAYS, formatDay, phaseOf } from '../../data/calendar'
 import { dealById } from '../../data/dataset'
 import { CATEGORY_LABEL, describe } from '../../data/describe'
@@ -8,6 +8,7 @@ import { eventApplies, snapshot } from '../../data/replay'
 import type { Category, Deal, VpDecision } from '../../data/types'
 import { AiMark, Pill } from '../../components/ui'
 import { cx, money } from '../../lib/format'
+import { movesFor } from '../../data/moves'
 import { useStore } from '../../state/store'
 
 const PATTERN_LABEL = {
@@ -68,83 +69,11 @@ function Calls({ deal }: { deal: Deal }) {
   )
 }
 
-function Composer({ deal, onDone }: { deal: Deal; onDone: () => void }) {
-  const lever = deal.hero!.lever!
-  const decide = useStore((s) => s.decide)
-  const [draft, setDraft] = useState(lever.draft)
-  const [reason, setReason] = useState('')
-  const mgr = managerOf(deal.ownerId)
-  const reasonRef = useRef<HTMLInputElement>(null)
-  useEffect(() => reasonRef.current?.focus(), [])
-  const approve = () => {
-    decide({ dealId: deal.id, lever: lever.kind, reason: reason.trim() || lever.hint })
-    onDone()
-  }
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-      className="ai-edge mt-3 bg-surface p-4"
-      data-note="composer"
-    >
-      <div className="flex items-center gap-2 text-xs text-ai-ink">
-        <AiMark />
-        <span className="font-medium">Drafted by the deal agent</span>
-        <span className="text-ink-3">· edit anything</span>
-      </div>
-      <label className="sr-only" htmlFor="draft">
-        Draft
-      </label>
-      <textarea
-        id="draft"
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-        rows={5}
-        className="mt-2 w-full resize-none rounded-lg border border-line bg-canvas/60 p-3 text-[13px] leading-relaxed text-ink outline-none focus:border-ai/50"
-      />
-      <p className="mt-2 text-xs text-ink-2">
-        Goes through {mgr.name.split(' ')[0]} ({mgr.team} manager), with {firstName(deal.ownerId)}{' '}
-        copied. Nothing is sent until you approve.
-      </p>
-      <label htmlFor="reason" className="mt-4 block text-xs font-medium text-ink">
-        Why?{' '}
-        <span className="font-normal text-ink-3">
-          One line, kept with the deal so the team can learn what works.
-        </span>
-      </label>
-      <input
-        id="reason"
-        ref={reasonRef}
-        value={reason}
-        onChange={(e) => setReason(e.target.value)}
-        onKeyDown={(e) => e.key === 'Enter' && approve()}
-        placeholder={lever.hint}
-        className="mt-1.5 w-full rounded-lg border border-line px-3 py-2 text-[13px] outline-none placeholder:text-ink-3 focus:border-ai/50"
-      />
-      <div className="mt-4 flex items-center justify-end gap-2">
-        <button
-          type="button"
-          onClick={onDone}
-          className="rounded-full px-4 py-2 text-[13px] font-medium text-ink-2 hover:bg-canvas"
-        >
-          Not now
-        </button>
-        <button
-          type="button"
-          onClick={approve}
-          className="rounded-full bg-ai px-5 py-2 text-[13px] font-semibold text-white shadow-[var(--shadow-card)] transition-transform duration-[var(--dur-fast)] hover:-translate-y-px"
-        >
-          Approve and send
-        </button>
-      </div>
-    </motion.div>
-  )
-}
-
 function Lever({ deal, decision }: { deal: Deal; decision?: VpDecision }) {
   const day = useStore((s) => s.day)
-  const [composing, setComposing] = useState(false)
+  const decisions = useStore((s) => s.decisions)
+  const openDeal = useStore((s) => s.openDeal)
+  const openMove = useStore((s) => s.openMove)
   const lever = deal.hero?.lever
   if (!lever) return null
   if (decision) {
@@ -156,6 +85,13 @@ function Lever({ deal, decision }: { deal: Deal; decision?: VpDecision }) {
           <span className="font-medium">{lever.label}</span> on {formatDay(decision.day)}.
         </p>
         <p className="mt-1 text-[13px] text-ink-2">“{decision.reason}”</p>
+        {decision.shaped?.length ? (
+          <ul className="mt-2 list-disc pl-4 text-xs text-ink-3">
+            {decision.shaped.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        ) : null}
         <div
           className={cx(
             'mt-3 rounded-lg p-3 text-[13px]',
@@ -174,22 +110,28 @@ function Lever({ deal, decision }: { deal: Deal; decision?: VpDecision }) {
       </section>
     )
   }
+  const move = movesFor(day, decisions).find((m) => m.deal.id === deal.id)
   return (
     <section data-note="lever" className="rounded-xl border border-ai/25 bg-ai-wash/50 p-4">
       <h3 className="text-xs font-semibold tracking-wide text-ai-ink uppercase">
         Where you can help
       </h3>
       <p className="mt-2 font-serif text-[16px] leading-snug text-ink">{lever.why}</p>
-      {!composing ? (
+      {move ? (
         <button
           type="button"
-          onClick={() => setComposing(true)}
+          onClick={() => {
+            openDeal(null)
+            openMove(deal.id)
+          }}
           className="mt-3 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-transform duration-[var(--dur-fast)] hover:-translate-y-px"
         >
-          {lever.label}
+          Shape this move
         </button>
       ) : (
-        <Composer deal={deal} onDone={() => setComposing(false)} />
+        <p className="mt-2 text-[13px] text-ink-2">
+          Not a move yet. It shows up on your home when the evidence is there.
+        </p>
       )}
     </section>
   )
