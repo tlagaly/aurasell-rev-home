@@ -174,6 +174,13 @@ export const NOTES: Note[] = [
     principle: 'Calibration, not judgment',
     evidence: 'Hypothesis',
   },
+  {
+    id: 'ask',
+    title: 'No empty chat box',
+    body: 'An empty prompt makes the VP do the hard part: knowing what to ask. These questions are written from her own numbers and change with the phase, like "Why is Priya’s commit $1.7M above the AI?" Every answer lists its sources. Typed questions fall back to the closest one the data can answer.',
+    principle: 'Proactive, not reactive',
+    evidence: 'Hypothesis',
+  },
 ]
 
 export const NOTE_BY_ID = new Map(NOTES.map((n) => [n.id, n]))

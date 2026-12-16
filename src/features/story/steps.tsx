@@ -190,6 +190,7 @@ export const STEPS: Step[] = [
     day: 35,
     deal: null,
     highlight: 'health',
+    tryIt: 'Pick a suggested question under the brief. Each answer lists its sources.',
   },
   {
     chapter: 'Act on a deal',

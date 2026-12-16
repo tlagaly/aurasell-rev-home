@@ -107,3 +107,20 @@ test.describe('Act on a deal and close the loop', () => {
     ).toEqual([])
   })
 })
+
+test.describe('Ask the data', () => {
+  test('suggested questions answer with sources, and typed ones fall back', async ({ page }) => {
+    await page.goto('./prototype?mode=explore&day=71')
+    const ask = page.locator('[data-note="ask"]')
+    await ask.getByRole('button', { name: /What gets us from/ }).click()
+    await expect(ask.getByText(/Three moves worth/)).toBeVisible()
+    await expect(ask.getByText('Sources')).toBeVisible()
+    await ask.getByLabel('Ask a question').fill('how do we reach plan')
+    await ask.getByRole('button', { name: 'Ask', exact: true }).click()
+    await expect(ask.getByText(/Closest question I can answer/)).toBeVisible()
+    const results = await new AxeBuilder({ page }).include('[data-note="ask"]').analyze()
+    expect(
+      results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+    ).toEqual([])
+  })
+})
