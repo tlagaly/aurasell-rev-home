@@ -127,3 +127,5 @@ Tyler felt Ask was hidden at the bottom of the page. A first try pinned it as a 
 ## The brief opens the page
 
 Tyler said the morning brief felt buried. It sat at the bottom, under the road, after the page had already made its case. But the brief is the page's opening voice: what moved, what it means, what to do. So it now sits at the top beside the arc, right under the AI forecast number, as one column of type on the night canvas rather than a box. It shows three lines and keeps the rest one tap away, so it reads at a glance and doesn't push the chart around. Closed loops ("You acted on Halden six days ago...") come first, because seeing a decision pay off is the point of the brief late in the quarter.
+
+![The brief beside the forecast at the top of the page](img/brief-top.png)
