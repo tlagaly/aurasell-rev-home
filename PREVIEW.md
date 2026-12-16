@@ -16,3 +16,4 @@ In review now:
 - #38 No mode switch; timeline split into stages
 - #39 Maya's call on the arc; subheadline back
 - #40 Mar 31 zoom zone; brief + Worth asking in one card; tighter rail
+- #41 feat/chart-overlay: forecast cone + chart filter chips
