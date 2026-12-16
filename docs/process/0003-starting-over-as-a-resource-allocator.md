@@ -139,3 +139,5 @@ With the page on one canvas, Tyler brought cards back, but only where they group
 Tyler then flagged the calls card as wasted space: the change list ran tall with two-line rows, and "Who's calling what" ended halfway. The list became a bridge from the last call's commit to today's, one thin bar per change, labels inline and the reason in a tooltip. The calls side got a little more air and one plain takeaway: corrected for track record, where the four calls really land. Both halves now end together.
 
 ![The bridge beside the calls](img/bridge.png)
+
+Last, Tyler split both pairs into their own cards: the morning brief and Worth asking side by side, and the bridge beside who's calling what. Four cards, two rows, everything else still on the canvas. After quarter end, how close each call was moved under who's calling what, so the CRO draft and the calls end together.

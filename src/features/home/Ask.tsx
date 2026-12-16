@@ -36,79 +36,76 @@ export function TodayBand() {
       aria-labelledby="today-title"
       className="@container mx-auto max-w-[1320px] px-6 pt-2 pb-8 @4xl:px-8"
     >
-      <div className="card-night px-6 pt-5 pb-6 @4xl:px-7">
-        <div className="flex flex-wrap items-baseline gap-x-2 text-xs text-night-ink">
-          <h2
-            id="today-title"
-            className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-glow uppercase"
-          >
-            <AiMark /> Today
-          </h2>
-          <span>
-            · Morning brief from {AI_NAME} · {weekdayOf(day)} {formatDay(day)}, 7:52 AM
-          </span>
-        </div>
-        <div className="mt-4 grid gap-x-14 gap-y-8 @4xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <BriefCard />
-          <div data-note="ask" className="min-w-0">
-            <h3 className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
-              Worth asking
+      <h2 id="today-title" className="sr-only">
+        Today
+      </h2>
+      <div className="grid items-stretch gap-5 @4xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="card-night min-w-0 px-6 pt-5 pb-6 @4xl:px-7">
+          <div className="mb-4 flex flex-wrap items-baseline gap-x-2 text-xs text-night-ink">
+            <h3 className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
+              <AiMark /> Morning brief
             </h3>
-            <ul className="mt-3 grid gap-2" aria-label="Suggested questions">
-              {options.map((o) => {
-                const on = openAsk?.id === o.id && !openAsk.typed
-                const conf = o.answer().confidence
-                return (
-                  <li key={o.id}>
-                    <button
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => askAbout(on ? null : { q: o.q, id: o.id, typed: false })}
-                      className={cx(
-                        'group flex w-full items-center justify-between gap-4 rounded-xl px-4 py-3 text-left transition-colors duration-[var(--dur-fast)]',
-                        on
-                          ? 'bg-[#2a2350]'
-                          : 'bg-gradient-to-r from-ai-2/20 to-ai-2/[0.05] hover:from-ai-2/30',
-                      )}
-                    >
-                      <span className="min-w-0">
-                        <span className="block font-serif text-[16px] leading-snug text-white">
-                          {o.q}
-                        </span>
-                        <span className="mt-0.5 block text-[11.5px] text-night-ink">
-                          {conf} confidence
-                        </span>
-                      </span>
-                      <span className="shrink-0 text-[12px] font-semibold text-glow">
-                        {on ? 'Showing' : 'Ask →'}
-                      </span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-            <form
-              onSubmit={submit}
-              className="mt-2 flex items-center gap-2 rounded-xl border border-night-line px-3 focus-within:border-glow/60"
-            >
-              <span className="text-glow" aria-hidden>
-                <AiMark />
-              </span>
-              <input
-                aria-label="Ask a question"
-                placeholder="Or ask Aurasell anything"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                className="min-w-0 flex-1 bg-transparent py-2.5 text-[13.5px] text-white outline-none placeholder:text-night-ink"
-              />
-              <button
-                type="submit"
-                className="text-[13px] font-semibold text-glow hover:text-white"
-              >
-                Ask
-              </button>
-            </form>
+            <span>
+              · {AI_NAME} · {weekdayOf(day)} {formatDay(day)}, 7:52 AM
+            </span>
           </div>
+          <BriefCard />
+        </div>
+        <div data-note="ask" className="card-night min-w-0 px-6 pt-5 pb-6">
+          <h3 className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
+            <AiMark /> Worth asking
+          </h3>
+          <ul className="mt-3 grid gap-2" aria-label="Suggested questions">
+            {options.map((o) => {
+              const on = openAsk?.id === o.id && !openAsk.typed
+              const conf = o.answer().confidence
+              return (
+                <li key={o.id}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => askAbout(on ? null : { q: o.q, id: o.id, typed: false })}
+                    className={cx(
+                      'group flex w-full items-center justify-between gap-4 rounded-xl px-4 py-3 text-left transition-colors duration-[var(--dur-fast)]',
+                      on
+                        ? 'bg-[#2a2350]'
+                        : 'bg-gradient-to-r from-ai-2/20 to-ai-2/[0.05] hover:from-ai-2/30',
+                    )}
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-serif text-[16px] leading-snug text-white">
+                        {o.q}
+                      </span>
+                      <span className="mt-0.5 block text-[11.5px] text-night-ink">
+                        {conf} confidence
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-[12px] font-semibold text-glow">
+                      {on ? 'Showing' : 'Ask →'}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+          <form
+            onSubmit={submit}
+            className="mt-2 flex items-center gap-2 rounded-xl border border-night-line px-3 focus-within:border-glow/60"
+          >
+            <span className="text-glow" aria-hidden>
+              <AiMark />
+            </span>
+            <input
+              aria-label="Ask a question"
+              placeholder="Or ask Aurasell anything"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-[13.5px] text-white outline-none placeholder:text-night-ink"
+            />
+            <button type="submit" className="text-[13px] font-semibold text-glow hover:text-white">
+              Ask
+            </button>
+          </form>
         </div>
       </div>
     </section>
