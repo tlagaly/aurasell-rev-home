@@ -15,6 +15,10 @@ Type: Inter for UI with tabular numerals. The written brief uses Source Serif 4 
 
 Motion: 120ms for hovers and presses, 220ms for panels, 420ms for layout changes, one easing curve `cubic-bezier(0.2, 0, 0, 1)`, springs for the scrubber. Reduced motion is respected.
 
+## Amendment, Dec 16
+
+The axe check in CI failed the first versions of the muted text, up and caution colors on contrast. They are now `#696c80`, `#177a4f` and `#93600f`, and every text pairing is 4.5:1 or better.
+
 ## Consequences
 
 All values live in `src/styles/index.css`. Components never use raw hex values.

@@ -20,7 +20,7 @@ function useQuarter() {
       { who: 'Managers', value: commitOf(wk, 'manager') },
       { who: 'Reps', value: commitOf(wk, 'rep') },
     ].map((c) => ({ ...c, error: (c.value - end.won) / end.won }))
-    // Deals that were in commit on week 6 and slipped or lost by quarter end.
+    // Deals that were in commit at the Feb 4 call and slipped or lost by quarter end.
     let slipped = 0
     let slippedValue = 0
     for (const d of DEALS) {
@@ -65,7 +65,7 @@ export function StoryDraftCard() {
             {money(QUOTA)} plan.
           </p>
           <p>
-            <strong>How close we were.</strong> At week 6 the AI called{' '}
+            <strong>How close we were.</strong> At the Feb 4 forecast call the AI called{' '}
             {money(ai.value, { precise: true })} and the reps’ roll-up was{' '}
             {money(reps.value, { precise: true })}. The AI landed within {pct(Math.abs(ai.error))}.
             The reps ran {pct(reps.error)} high, in line with the last four quarters, so we’ll keep
@@ -90,7 +90,7 @@ export function StoryDraftCard() {
           </p>
           <p>
             <strong>What we learned.</strong> {slipped} deals worth {money(slippedValue)} were in
-            commit at week 6 and didn’t close. The two biggest patterns were the same as last
+            commit on Feb 4 and didn’t close. The two biggest patterns were the same as last
             quarter: single-threaded deals, and deals that went quiet after a good call. Kestrel was
             pulled early by Priya, which is the behavior we want more of.
           </p>
@@ -118,7 +118,7 @@ export function CalibrationCard() {
   return (
     <Card note="calibration">
       <CardHeader
-        title="How close were the week-6 calls?"
+        title="How close were the Feb 4 calls?"
         meta={`Against ${money(end.won, { precise: true })} closed`}
       />
       <ul className="px-5 pb-4">

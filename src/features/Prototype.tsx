@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Shell } from '../components/Shell'
 import { Toast } from '../components/Toast'
 import { LAST_DAY } from '../data/calendar'
@@ -30,6 +30,23 @@ function useShortcuts() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+}
+
+function SmallScreenNotice() {
+  const [hidden, setHidden] = useState(false)
+  if (hidden) return null
+  return (
+    <div className="fixed inset-x-3 bottom-3 z-50 rounded-2xl bg-nav p-4 text-[13px] text-white shadow-[var(--shadow-pop)] lg:hidden">
+      This prototype is built for a laptop screen. It works here, but it’s cramped.
+      <button
+        type="button"
+        onClick={() => setHidden(true)}
+        className="ml-2 font-semibold underline"
+      >
+        Got it
+      </button>
+    </div>
+  )
 }
 
 export function Prototype() {
@@ -68,6 +85,7 @@ export function Prototype() {
       <DealDrawer />
       <NotesOverlay />
       <Toast />
+      <SmallScreenNotice />
     </div>
   )
 }

@@ -45,7 +45,7 @@ test.describe('Story and notes', () => {
     await page.goto('./prototype?mode=explore&day=92')
     await expect(page.locator('[data-note="story-draft"]').getByText(/Q1 closed at/)).toBeVisible()
     await expect(
-      page.getByRole('heading', { name: /How close were the week-6 calls/ }),
+      page.getByRole('heading', { name: /How close were the Feb 4 calls/ }),
     ).toBeVisible()
   })
 
