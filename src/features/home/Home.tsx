@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { phaseOf, type Phase } from '../../data/calendar'
+import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { AccountModule } from './AccountModule'
 import { ArcBand } from './ArcBand'
@@ -34,10 +35,22 @@ export function Home() {
     <div className="surface-night min-h-full bg-night">
       <ArcBand />
       {onRoad ? <Road /> : null}
-      <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-6 p-6 @4xl:grid-cols-12 @4xl:px-8">
-        <div className="grid min-w-0 grid-cols-1 content-start gap-6 @4xl:col-span-7">
-          <AnimatePresence mode="wait" initial={false}>
-            {Context ? (
+      {/*
+        One band under the road, read left to right: what the AI noticed, what the phase
+        calls for, and who's calling what. No boxes, just columns and hairlines.
+      */}
+      <div
+        className={cx(
+          'mx-auto grid max-w-[1320px] grid-cols-1 gap-x-10 px-6 pt-2 pb-10 @4xl:px-8',
+          Context ? '@4xl:grid-cols-3' : '@4xl:grid-cols-[7fr_5fr]',
+        )}
+      >
+        <div className="min-w-0 px-5">
+          <BriefCard />
+        </div>
+        {Context ? (
+          <div className="min-w-0 px-5">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={phase}
                 initial={{ opacity: 0, y: 12 }}
@@ -47,15 +60,17 @@ export function Home() {
               >
                 <Context />
               </motion.div>
-            ) : null}
-          </AnimatePresence>
-          {Context ? null : <BriefCard />}
-          <InMotion />
-        </div>
-        <div className="grid min-w-0 grid-cols-1 content-start gap-6 @4xl:col-span-5">
-          {Context ? <BriefCard /> : null}
-          {onRoad ? null : <AskCard />}
+            </AnimatePresence>
+          </div>
+        ) : null}
+        <div className="grid min-w-0 content-start px-5">
           <NumberCard />
+          <InMotion />
+          {onRoad ? null : (
+            <div className="mt-6">
+              <AskCard dark />
+            </div>
+          )}
         </div>
       </div>
     </div>

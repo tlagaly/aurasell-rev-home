@@ -3,8 +3,8 @@
  * they're expected to close, sized by amount. Quiet deals are marked as possibly out of date,
  * and the moves that need Maya sit on the road where they block.
  */
-import { QUARTER_DAYS } from './calendar'
-import { dataHealth, snapshots } from './forecast'
+import { QUARTER_DAYS, lastForecastCall } from './calendar'
+import { changesBetween, dataHealth, snapshots } from './forecast'
 import { movesFor, type Move } from './moves'
 import { MANAGERS, firstName, managerOf } from './people'
 import type { Day, DealSnapshot, VpDecision } from './types'
@@ -21,6 +21,8 @@ export interface Stop {
   move?: Move
   /** The move's number in Start here, from 1. */
   rank?: number
+  /** How it moved since the last forecast call, if it did. */
+  moved?: 'up' | 'down'
   /** Short name for the road: the first word, or two when the first word repeats. */
   short?: string
 }
@@ -130,6 +132,17 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
   // Different accounts can share a first word (Keystone Group, Keystone Systems). Where they
   // do, the road uses two words so they don't read as the same deal.
   const stops = lanes.flatMap((l) => l.stops)
+  // Movement since the last forecast call, shown on the deal itself instead of in a list.
+  const since = lastForecastCall(d)
+  if (since < d) {
+    const moved = new Map(
+      changesBetween(since, d, decisions).shown.map((c) => [c.dealId, c.impact] as const),
+    )
+    for (const st of stops) {
+      const m = moved.get(st.id)
+      if (m) st.moved = m > 0 ? 'up' : 'down'
+    }
+  }
   const count = new Map<string, number>()
   for (const st of stops) {
     const w = st.account.split(' ')[0]!
@@ -152,7 +165,8 @@ export function stopRadius(stop: Stop): number {
 export function stopLabel(stop: Stop): string {
   const word = stop.short ?? stop.account.split(' ')[0]!
   if (stop.kind === 'slipped') return `${word} slipped`
-  return word + (stop.kind === 'quiet' ? ' ?' : stop.kind === 'decided' ? ' ✓' : '')
+  const arrow = stop.moved === 'up' ? ' ↑' : stop.moved === 'down' ? ' ↓' : ''
+  return word + arrow + (stop.kind === 'quiet' ? ' ?' : stop.kind === 'decided' ? ' ✓' : '')
 }
 
 export type Placed = { track: number; label: 'above' | 'below' | null }
