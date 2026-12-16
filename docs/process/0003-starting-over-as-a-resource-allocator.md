@@ -188,3 +188,9 @@ Tyler cut the Story / Notes / Explore switch from the header: the prototype shou
 He also found the quarter timeline too quiet. The phases now carry the weight: bigger labels, the current phase in a filled violet pill, past phases darker than future ones, a thicker track and a larger handle.
 
 ![The quarter timeline with the current phase as a pill](img/timeline.png)
+
+## The call, on the arc
+
+The range bar under the number floated on its own, and with Start here gone the headline looked bare. Maya's call now lives where the arc ends: a short band at Mar 31 for where the four calls likely land, a diamond for her call, and an amber tick for the commit that has gone quiet, all labeled beside "as it stands" and "with the moves". The number above keeps one quiet line: her call and plan. Under the headline, one line says what to do about it ("Find out what's real in the quiet commit first. Then three deals need you.").
+
+![The likely range and Maya's call at the end of the arc](img/call-on-the-arc.png)
