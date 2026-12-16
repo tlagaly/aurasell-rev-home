@@ -69,7 +69,7 @@ export function Road() {
             <p className="mt-1 text-[13px] text-night-ink">
               {moves.length
                 ? `A lane per manager. The numbered ${moves.length > 1 ? 'deals are' : 'deal is'} yours to move, worth ${money(lift)}. Everything else is the managers’.`
-                : 'A lane per manager. Nothing needs you directly. Amber rings are commit that may be dead.'}
+                : 'A lane per manager. Nothing needs you in a deal. Amber rings are commit that may be dead.'}
             </p>
           </div>
           <Legend />

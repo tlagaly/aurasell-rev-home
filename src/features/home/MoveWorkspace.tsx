@@ -27,11 +27,13 @@ export function MoveWorkspace({ move }: { move: Move }) {
   const [params, setParams] = useState<Record<string, string>>(() =>
     Object.fromEntries(spec.options.map((o) => [o.id, o.default])),
   )
-  const [viaManager, setViaManager] = useState(true)
+  // The manager is always in. Maya can hold the send until the manager has seen it.
+  const [hold, setHold] = useState(false)
+  const rep = firstName(owner)
   const [edited, setEdited] = useState<string | null>(null)
   const [reason, setReason] = useState('')
 
-  const suggested = spec.draft(params, { cc: viaManager ? mgr : null })
+  const suggested = spec.draft(params, { cc: mgr })
   const draft = edited ?? suggested
   const checked = spec.assumptions.filter((a) => checks[a.id]).length
   const allChecked = checked === spec.assumptions.length
@@ -44,7 +46,8 @@ export function MoveWorkspace({ move }: { move: Move }) {
     ...spec.options.map(
       (o) => `${o.label}: ${o.choices.find((c) => c.id === params[o.id])!.label}`,
     ),
-    ...(viaManager ? [`Copied ${mgr}`] : []),
+    `Copied ${mgr} and ${rep}`,
+    ...(hold ? [`Held for ${mgr}’s OK`] : []),
     ...wrong.map((a) => `Corrected “${a.claim}”${fixes[a.id] ? ` to “${fixes[a.id]}”` : ''}`),
     ...(edited ? ['Edited the draft'] : []),
   ]
@@ -122,7 +125,9 @@ export function MoveWorkspace({ move }: { move: Move }) {
             <button
               type="button"
               onClick={() =>
-                showToast(`Asked ${spec.blindSpot.who}. Their answer will show up on this move.`)
+                showToast(
+                  `Asked ${spec.blindSpot.who}, with ${mgr} copied. Their answer will show up on this move.`,
+                )
               }
               className="shrink-0 rounded-full border border-line-2 bg-surface px-2.5 py-1 text-xs font-semibold text-ink hover:bg-canvas"
             >
@@ -180,14 +185,11 @@ export function MoveWorkspace({ move }: { move: Move }) {
             <label className="flex items-center gap-2 text-[13px] text-ink-2">
               <input
                 type="checkbox"
-                checked={viaManager}
-                onChange={(e) => {
-                  setViaManager(e.target.checked)
-                  setEdited(null)
-                }}
+                checked={hold}
+                onChange={(e) => setHold(e.target.checked)}
                 className="h-4 w-4 accent-[var(--color-ai)]"
               />
-              Loop in {mgr}
+              Hold until {mgr} has seen it
             </label>
           </div>
 
@@ -195,7 +197,7 @@ export function MoveWorkspace({ move }: { move: Move }) {
             <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-ink-3">
               <span>
                 To <b className="font-semibold text-ink">{spec.to}</b>
-                {viaManager ? ` · cc ${mgr}` : ''}
+                {` · cc ${mgr} (manager), ${rep} (rep)`}
               </span>
               {edited ? (
                 <button
@@ -260,7 +262,7 @@ export function MoveWorkspace({ move }: { move: Move }) {
                 onClick={() => decide({ dealId: deal.id, lever: lever.kind, reason, shaped })}
                 className="rounded-xl bg-ink px-4 py-2.5 text-[14px] font-semibold text-white disabled:opacity-40"
               >
-                Send to {toName}
+                {hold ? `Send to ${mgr} first` : `Send to ${toName}`}
               </button>
             )}
             <span className="text-xs text-ink-3">

@@ -177,7 +177,7 @@ export const NOTES: Note[] = [
   {
     id: 'ask',
     title: 'No empty chat box',
-    body: 'An empty prompt makes the VP do the hard part: knowing what to ask. These questions are written from her own numbers and change with the phase, like "Why is Priya’s commit $1.7M above the AI?" Every answer lists its sources, how sure it is, and what it can’t see, with a person to ask. Typed questions fall back to the closest one the data can answer.',
+    body: 'An empty prompt makes the VP do the hard part: knowing what to ask. These questions are written from her own numbers and change with the phase, like "Where do Priya’s team and the AI see $1.7M of commit differently?" (worded so it doesn’t assume the AI is right) Every answer lists its sources, how sure it is, and what it can’t see, with a person to ask. Typed questions fall back to the closest one the data can answer.',
     principle: 'Honest about gaps',
     evidence: 'Hypothesis',
   },

@@ -97,7 +97,8 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
           { id: '2x', label: '2x fees' },
           { id: 'elena', label: 'Her call', note: 'Elena decides on the call' },
         ],
-        default: '2x',
+        // The 2x claim rests on weak evidence, so the default leaves it to Elena.
+        default: 'elena',
       },
       {
         id: 'when',

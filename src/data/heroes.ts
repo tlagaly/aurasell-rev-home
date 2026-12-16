@@ -163,7 +163,7 @@ export const HEROES: Deal[] = [
     ownerId: 'ethan',
     industry: 'Food & beverage',
     hero: {
-      headline: 'Gone quiet for 13 days after a great demo. The close date has moved twice.',
+      headline: 'Quiet since a great demo on Jan 22. The close date has moved twice.',
       pattern: 'gone-quiet',
       aiReasoning: [
         'Last buyer reply was Jan 22, right after a strong exec demo. Nothing since.',
@@ -183,7 +183,7 @@ export const HEROES: Deal[] = [
         tone: 'positive',
         text: 'Exec demo. VP Finance: “This is exactly what we need.”',
       },
-      call(31, 'ai', 'ai', 'best', 'No buyer reply in 13 days after a positive demo.'),
+      call(31, 'ai', 'ai', 'best', 'No buyer reply since a positive demo on Jan 22.'),
       { day: 36, by: 'ethan', type: 'close', closeDay: 81 },
       call(
         44,
