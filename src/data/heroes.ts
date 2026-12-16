@@ -73,6 +73,7 @@ export const HEROES: Deal[] = [
       lever: {
         kind: 'exec-call',
         label: 'Ask for a CFO call',
+        hint: 'CFO has never met us. I can open that door.',
         why: 'Their CFO has never been on a call. A VP-to-CFO conversation is the fastest way to multi-thread before Mar 31.',
         draft:
           'Hi Ruth, I lead sales at Ledgerline. Dana and her team have done a lot of work with Marcus on the AP rollout, and I wanted to make sure you have what you need from us before quarter end. Would 30 minutes this week work to walk through the business case and timing? Marcus will join, and I’ll keep it tight.',
@@ -216,6 +217,7 @@ export const HEROES: Deal[] = [
       lever: {
         kind: 'discount',
         label: 'Approve 15% discount',
+        hint: 'Two-year term makes 15% worth it.',
         why: 'Paper is ready. The only open item is a price decision only you can make.',
         draft:
           'Approving 15% for Orbital Media on a 2-year term, conditional on signature by Mar 31. Sofia, please send the revised order form today and loop in Daniel.',
@@ -263,6 +265,7 @@ export const HEROES: Deal[] = [
       lever: {
         kind: 'legal',
         label: 'Set up a GC-to-GC call',
+        hint: 'One clause, four rounds. Lawyers should just talk.',
         why: 'One clause has bounced four times. A 20-minute call between the lawyers usually ends it.',
         draft:
           'Elena, could you get 20 minutes with Halden’s GC this week on the liability cap? We can go to 2x fees if it closes the point. Diego has the history. Priya and I are around if you need us.',
