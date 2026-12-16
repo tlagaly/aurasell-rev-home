@@ -27,8 +27,8 @@ export function Home() {
   const meta = PHASES.find((p) => p.id === phase)!
 
   return (
-    <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-5 p-6 xl:grid-cols-12">
-      <div className="grid content-start gap-5 xl:col-span-7">
+    <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-5 p-6 @4xl:grid-cols-12">
+      <div className="grid min-w-0 grid-cols-1 content-start gap-5 @4xl:col-span-7">
         <BriefCard />
         <div data-note="phase" className="flex items-baseline gap-3 px-1 pt-1">
           <h2 className="text-[11px] font-semibold tracking-wide text-ai uppercase">
@@ -48,7 +48,7 @@ export function Home() {
           </motion.div>
         </AnimatePresence>
       </div>
-      <div className="grid content-start gap-5 xl:col-span-5">
+      <div className="grid min-w-0 grid-cols-1 content-start gap-5 @4xl:col-span-5">
         <NumberCard />
         <HealthCard />
       </div>
