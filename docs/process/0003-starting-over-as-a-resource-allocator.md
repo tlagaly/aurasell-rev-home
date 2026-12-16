@@ -135,3 +135,7 @@ Tyler said the morning brief felt buried at the bottom. A first fix put it besid
 With the page on one canvas, Tyler brought cards back, but only where they group things that answer one question. "Today" is a card: the brief and the questions worth asking. Under the road, what changed since the last call and who's calling what share one card, split by a hairline, since both are about how far to trust the number. Everything else (the arc, the road, the off-road notes) stays on the open canvas. The rule went from "no boxes" to "a box means these belong together."
 
 ![Today and the calls band as the only two cards](img/cards-sparingly.png)
+
+Tyler then flagged the calls card as wasted space: the change list ran tall with two-line rows, and "Who's calling what" ended halfway. The list became a bridge from the last call's commit to today's, one thin bar per change, labels inline and the reason in a tooltip. The calls side got a little more air and one plain takeaway: corrected for track record, where the four calls really land. Both halves now end together.
+
+![The bridge beside the calls](img/bridge.png)

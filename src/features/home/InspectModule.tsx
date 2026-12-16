@@ -2,8 +2,8 @@ import { useMemo } from 'react'
 import { formatDay, lastForecastCall } from '../../data/calendar'
 import { changesBetween, commitOf, totals, type ChangeKind } from '../../data/forecast'
 import { firstName } from '../../data/people'
-import { Card, CardHeader, Pill } from '../../components/ui'
-import { signedMoney } from '../../lib/format'
+import { Card, CardHeader } from '../../components/ui'
+import { cx, money, signedMoney } from '../../lib/format'
 import { useStore } from '../../state/store'
 
 const KIND_LABEL: Record<ChangeKind, string> = {
@@ -33,6 +33,7 @@ export function ChangesCard() {
     [since, day, decisions],
   )
   const rest = delta - shown.reduce((t, c) => t + c.impact, 0)
+  const start = useMemo(() => commitOf(totals(since, decisions), 'manager'), [since, decisions])
 
   return (
     <Card note="changes">
@@ -45,49 +46,30 @@ export function ChangesCard() {
           Nothing material has moved since the call.
         </p>
       ) : (
-        <ul className="px-2 pb-2">
-          {shown.map((c) => (
-            <li key={c.dealId}>
-              <button
-                type="button"
-                onClick={() => openDeal(c.dealId)}
-                className="grid w-full grid-cols-[96px_1fr_auto] items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors duration-[var(--dur-fast)] hover:bg-canvas"
-              >
-                <Pill tone={c.impact > 0 ? 'up' : c.impact < 0 ? 'down' : 'neutral'}>
-                  {KIND_LABEL[c.kind]}
-                </Pill>
-                <span className="min-w-0">
-                  <span className="block truncate text-[13px] font-medium">{c.account}</span>
-                  <span className="block truncate text-xs text-ink-2">
-                    {firstName(c.by)} · {formatDay(c.day)}
-                    {c.detail.includes(': ')
-                      ? ` · ${c.detail.split(': ').slice(1).join(': ')}`
-                      : ''}
-                  </span>
-                </span>
-                <span
-                  className={`num text-[13px] font-semibold ${c.impact > 0 ? 'text-up' : c.impact < 0 ? 'text-down' : 'text-ink-3'}`}
-                >
-                  {c.impact ? signedMoney(c.impact) : '–'}
-                </span>
-              </button>
-            </li>
-          ))}
-          <li className="grid grid-cols-[96px_1fr_auto] items-center gap-3 border-t border-line px-3 pt-2.5 pb-1 text-xs text-ink-2">
-            <span />
-            <span>
-              {heldBack
-                ? `${heldBack} small changes held back, and other updates`
-                : 'Other updates'}
-            </span>
-            <span className="num font-semibold">{rest ? signedMoney(rest) : '–'}</span>
-          </li>
-          <li className="grid grid-cols-[96px_1fr_auto] items-center gap-3 px-3 pt-1 pb-2.5 text-[13px] font-semibold">
-            <span />
-            <span>Total, as in the brief</span>
-            <span className="num">{signedMoney(delta)}</span>
-          </li>
-        </ul>
+        <Bridge
+          start={start}
+          end={start + delta}
+          since={since}
+          steps={[
+            ...shown.map((c) => ({
+              id: c.dealId,
+              label: c.account,
+              kind: KIND_LABEL[c.kind],
+              value: c.impact,
+              title: `${KIND_LABEL[c.kind]} · ${firstName(c.by)} · ${formatDay(c.day)}${
+                c.detail.includes(': ') ? ` · ${c.detail.split(': ').slice(1).join(': ')}` : ''
+              }`,
+            })),
+            {
+              id: 'rest',
+              label: heldBack ? `${heldBack} small changes, other updates` : 'Other updates',
+              kind: '',
+              value: rest,
+              title: 'Changes under $100K are held back unless they match a known pattern.',
+            },
+          ]}
+          onOpen={openDeal}
+        />
       )}
     </Card>
   )
@@ -98,6 +80,118 @@ export function InspectModule() {
   return (
     <div className="grid gap-5">
       <ChangesCard />
+    </div>
+  )
+}
+
+interface Step {
+  id: string
+  label: string
+  kind: string
+  value: number
+  title: string
+}
+
+/**
+ * A bridge from the last call's commit to today's, one thin bar per change. It reads in one
+ * pass: where the number started, what pushed it up or down, and where it is now. Each deal
+ * opens on click; the reason sits in its tooltip.
+ */
+function Bridge({
+  start,
+  end,
+  since,
+  steps,
+  onOpen,
+}: {
+  start: number
+  end: number
+  since: number
+  steps: Step[]
+  onOpen: (id: string) => void
+}) {
+  const rows = steps.map((s, i) => {
+    const from = start + steps.slice(0, i).reduce((t, x) => t + x.value, 0)
+    return { ...s, from, to: from + s.value }
+  })
+  const values = [start, end, ...rows.flatMap((r) => [r.from, r.to])]
+  const span = Math.max(...values) - Math.min(...values) || 1
+  const lo = Math.min(...values) - span * 0.35
+  const hi = Math.max(...values) + span * 0.04
+  const pct = (v: number) => ((v - lo) / (hi - lo)) * 100
+  const bar = (a: number, b: number) => ({
+    left: `${pct(Math.min(a, b))}%`,
+    width: `${Math.max(0.6, Math.abs(pct(b) - pct(a)))}%`,
+  })
+  const row = 'grid grid-cols-[minmax(0,15rem)_minmax(0,1fr)_4.5rem] items-center gap-3 px-3'
+
+  return (
+    <div className="px-2 pt-1 pb-3 text-[12.5px]">
+      <div className={cx(row, 'py-1 font-semibold')}>
+        <span className="truncate">{formatDay(since)} call, managers’ commit</span>
+        <span className="relative h-3.5">
+          <span className="absolute inset-y-0 rounded-sm bg-white/25" style={bar(lo, start)} />
+        </span>
+        <span className="num text-right">{money(start)}</span>
+      </div>
+      <ul>
+        {rows.map((r) => {
+          const tone = r.value > 0 ? 'up' : r.value < 0 ? 'down' : 'none'
+          const inner = (
+            <>
+              <span className="min-w-0 truncate">
+                {r.label}
+                {r.kind ? <span className="ml-1.5 text-ink-3">{r.kind.toLowerCase()}</span> : null}
+              </span>
+              <span className="relative h-3.5">
+                <span
+                  className={cx(
+                    'absolute inset-y-0 rounded-sm',
+                    tone === 'up' ? 'bg-up' : tone === 'down' ? 'bg-down' : 'bg-white/20',
+                  )}
+                  style={bar(r.from, r.to)}
+                />
+              </span>
+              <span
+                className={cx(
+                  'num text-right font-semibold',
+                  tone === 'up' ? 'text-up' : tone === 'down' ? 'text-down' : 'text-ink-3',
+                )}
+              >
+                {r.value ? signedMoney(r.value) : '–'}
+              </span>
+            </>
+          )
+          return (
+            <li key={r.id}>
+              {r.id === 'rest' ? (
+                <div title={r.title} className={cx(row, 'py-1 text-ink-2')}>
+                  {inner}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  title={r.title}
+                  onClick={() => onOpen(r.id)}
+                  className={cx(
+                    row,
+                    'w-full rounded-md py-1 text-left transition-colors duration-[var(--dur-fast)] hover:bg-white/5',
+                  )}
+                >
+                  {inner}
+                </button>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      <div className={cx(row, 'mt-1 border-t border-line py-1.5 font-semibold')}>
+        <span className="truncate">Today, as in the brief</span>
+        <span className="relative h-3.5">
+          <span className="absolute inset-y-0 rounded-sm bg-white/70" style={bar(lo, end)} />
+        </span>
+        <span className="num text-right">{money(end)}</span>
+      </div>
     </div>
   )
 }
