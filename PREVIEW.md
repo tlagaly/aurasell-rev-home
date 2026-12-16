@@ -13,3 +13,4 @@ In review now:
 - #35 Audit fixes: Maya's call with a range, moves as upside, one quiet rule, manager hold on
 - #36 Night scheme back, with Maya's call as a range bar
 - #37 Right rail: Needs you + quarter health
+- #38 No mode switch; louder quarter timeline
