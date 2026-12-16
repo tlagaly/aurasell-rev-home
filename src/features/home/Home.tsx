@@ -4,7 +4,7 @@ import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { AccountModule } from './AccountModule'
 import { ArcBand } from './ArcBand'
-import { AskBand } from './Ask'
+import { TodayBand } from './Ask'
 import { InspectModule } from './InspectModule'
 import { InMotion } from './MoveWorkspace'
 import { NumberCard } from './NumberCard'
@@ -33,7 +33,7 @@ export function Home() {
   return (
     <div className="surface-night min-h-full bg-night">
       <ArcBand />
-      <AskBand />
+      <TodayBand />
       {onRoad ? <Road /> : null}
       {/*
         One band under the road: what the phase calls for, and who's calling what. The brief

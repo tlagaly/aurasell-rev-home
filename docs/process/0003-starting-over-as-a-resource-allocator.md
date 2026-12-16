@@ -124,8 +124,8 @@ Clicking a move used to open the workspace under all the lanes. Tyler said it fe
 
 Tyler felt Ask was hidden at the bottom of the page. A first try pinned it as a floating bar, but it blended in, its width fought the layout, and the app already has a universal Ask Aurasell chat, so a second chat competed with it. The useful part was never the input box. It was the questions written from Maya's own numbers. So the questions now sit in the page, right above the road, as three tiles under "Worth asking today", each with its confidence. An answer opens in the side panel, the same place a move does, with what it can't see and its sources. A typed question hands off to Ask Aurasell instead of starting a second chat.
 
-## The brief opens the page
+## One block for today
 
-Tyler said the morning brief felt buried. It sat at the bottom, under the road, after the page had already made its case. But the brief is the page's opening voice: what moved, what it means, what to do. So it now sits at the top beside the arc, right under the AI forecast number, as one column of type on the night canvas rather than a box. It shows three lines and keeps the rest one tap away, so it reads at a glance and doesn't push the chart around. Closed loops ("You acted on Halden six days ago...") come first, because seeing a decision pay off is the point of the brief late in the quarter.
+Tyler said the morning brief felt buried at the bottom. A first fix put it beside the arc, under the number, but that made the top lopsided, and it still sat apart from "Worth asking today". Both answer the same question: what needs me today? So they're now one block, right under the arc and above the road, with one header. The brief is on the left, three lines with the rest one tap away. The questions worth asking are on the right as a short list, with the box to ask Aurasell anything under them. Answers still open beside the road. Closed loops ("You acted on Halden six days ago...") lead the brief late in the quarter, so a decision paying off is never behind the toggle.
 
-![The brief beside the forecast at the top of the page](img/brief-top.png)
+![Today: the brief and the questions worth asking in one block](img/today.png)

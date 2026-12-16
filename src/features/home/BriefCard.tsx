@@ -1,10 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useMemo, useState } from 'react'
 import { briefFor } from '../../data/brief'
-import { formatDay, weekdayOf } from '../../data/calendar'
-import { AI_NAME } from '../../data/people'
 import { RichText } from '../../components/RichText'
-import { AiMark } from '../../components/ui'
 import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 
@@ -18,8 +15,9 @@ const DOT = {
 
 /**
  * A short written brief, like a sharp chief of staff at 8am: what moved, what it means,
- * what to do. Every line cites its evidence (principle 5, proactive not reactive). It sits at
- * the top, beside the arc and under the number, because it's the page's opening voice.
+ * what to do. Every line cites its evidence (principle 5, proactive not reactive). It shares
+ * one block with the questions worth asking (see TodayBand), since both answer "what needs
+ * me today?".
  */
 export function BriefCard() {
   const day = useStore((s) => s.day)
@@ -35,17 +33,8 @@ export function BriefCard() {
   const hidden = brief.lines.length - SHOWN
 
   return (
-    <div data-note="brief" data-ai className="border-t border-night-line pt-4">
+    <div data-note="brief" data-ai className="min-w-0">
       <div>
-        <div className="flex flex-wrap items-center gap-x-2 text-xs text-night-ink">
-          <AiMark />
-          <span className="text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
-            Morning brief
-          </span>
-          <span>
-            · {AI_NAME} · {weekdayOf(day)} {formatDay(day)}, 7:52 AM
-          </span>
-        </div>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={key}
@@ -54,10 +43,8 @@ export function BriefCard() {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
           >
-            <h2 className="mt-2 text-[14px] leading-snug font-semibold text-white">
-              {brief.headline}
-            </h2>
-            <ul className="mt-3 space-y-2.5">
+            <h2 className="font-serif text-[22px] leading-snug text-white">{brief.headline}</h2>
+            <ul className="mt-4 space-y-3">
               {lines.map((l, i) => (
                 <motion.li
                   key={i}
