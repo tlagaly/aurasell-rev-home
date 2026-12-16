@@ -1,3 +1,4 @@
+import { TRACK_RECORDS } from '../../data/calibration'
 import { useMemo } from 'react'
 import { QUARTER_DAYS, QUOTA, formatDay } from '../../data/calendar'
 import { DEALS, dealById } from '../../data/dataset'
@@ -46,6 +47,8 @@ export function StoryDraftCard() {
   const showToast = useStore((s) => s.showToast)
   const ai = calls.find((c) => c.who === 'AI')!
   const reps = calls.find((c) => c.who === 'Reps')!
+  const repRec = TRACK_RECORDS.find((r) => r.caller === 'rep')!
+  const repsUsual = repRec.errors.reduce((a, b) => a + b, 0) / repRec.errors.length
   const wonFromDecisions = decided.filter((d) => d.won)
   return (
     <Card ai note="story-draft" className="overflow-hidden">
@@ -68,8 +71,8 @@ export function StoryDraftCard() {
             <strong>How close we were.</strong> At the Feb 4 forecast call the AI called{' '}
             {money(ai.value, { precise: true })} and the reps’ roll-up was{' '}
             {money(reps.value, { precise: true })}. The AI landed within {pct(Math.abs(ai.error))}.
-            The reps ran {pct(reps.error)} high, in line with the last four quarters, so we’ll keep
-            weighting their calls by track record.
+            The reps ran {pct(reps.error)} high, {reps.error < repsUsual ? 'better than' : 'about'}{' '}
+            their usual {pct(repsUsual)}, so we’ll keep weighting their calls by track record.
           </p>
           <p>
             <strong>What moved it.</strong>{' '}

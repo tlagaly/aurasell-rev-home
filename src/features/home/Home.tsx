@@ -14,7 +14,8 @@ import { Road } from './Road'
 const CONTEXT: Record<Phase, (() => React.JSX.Element) | null> = {
   reset: ResetModule,
   inspect: InspectModule,
-  close: null,
+  // The bridge since the last call stays in close week, when changes matter most.
+  close: InspectModule,
   account: StoryDraftCard,
 }
 

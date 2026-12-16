@@ -13,7 +13,7 @@ test.describe('Act on a deal and close the loop', () => {
     const shape = page.locator('[data-note="shape"]')
 
     // Nothing goes out until every assumption is checked and there's a reason.
-    const send = shape.getByRole('button', { name: 'Send to Ruth' })
+    const send = shape.getByRole('button', { name: 'Send to Rosa first' })
     await expect(send).toBeDisabled()
     for (const group of await shape.getByRole('radiogroup').all()) {
       await group.getByRole('radio', { name: 'Right' }).click()
@@ -68,7 +68,7 @@ test.describe('Act on a deal and close the loop', () => {
     await shape.getByLabel("What's actually true?").fill('They met once in January')
     await groups[2]!.getByRole('radio', { name: 'Right' }).click()
     await shape.getByLabel('Reason, one line').fill('Lawyers should just talk.')
-    await shape.getByRole('button', { name: 'Send to Elena' }).click()
+    await shape.getByRole('button', { name: 'Send to Priya first' }).click()
     await expect(
       page.locator('[data-note="decisions"]').getByText(/They met once in January/),
     ).toBeVisible()
