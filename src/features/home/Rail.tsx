@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { QUARTER_DAYS, formatDay, lastForecastCall, phaseOf, type Phase } from '../../data/calendar'
 import { coverage, dataHealth, totals } from '../../data/forecast'
-import { landing, movesFor, unblocks } from '../../data/moves'
+import { RESOURCE, landing, movesFor, unblocks } from '../../data/moves'
 import { firstName, managerOf } from '../../data/people'
 import { Q2_NEED, roadFor } from '../../data/road'
 import { cx, money } from '../../lib/format'
@@ -101,7 +101,7 @@ export function Rail() {
           </h2>
           <ol className="mt-3 grid gap-2">
             {showQuiet ? (
-              <Item n={++n} tone="caution">
+              <Item n={++n} tone="caution" tag="First">
                 <p className="font-semibold">
                   {money(l.quiet)} of commit has had no buyer reply in a month
                 </p>
@@ -118,7 +118,7 @@ export function Rail() {
               </Item>
             ) : null}
             {moves.map((m, i) => (
-              <Item key={m.deal.id} n={++n}>
+              <Item key={m.deal.id} n={++n} tag={RESOURCE[m.resource].label}>
                 <button
                   type="button"
                   onClick={() => openMove(m.deal.id)}
@@ -165,7 +165,7 @@ export function Rail() {
               )
             })}
             {n === 0 && look ? (
-              <Item n={++n}>
+              <Item n={++n} tag="Today">
                 <p className="font-semibold">Nothing needs you in a deal.</p>
                 <ActionLink onClick={() => scrollToNote(look.note)}>{look.text} →</ActionLink>
               </Item>
@@ -230,24 +230,23 @@ function Item({
   children: React.ReactNode
 }) {
   return (
-    <li className="card-night flex gap-3 px-3.5 py-3 text-[13px] leading-snug">
+    <li className="card-night px-3.5 py-3 text-[13px] leading-snug">
+      {/* The number sits inline with the first line, so the copy runs to the card edge. */}
       <span
         className={cx(
-          'mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold text-night',
+          'float-left mt-px mr-2 grid h-[18px] w-[18px] place-items-center rounded-full text-[10.5px] font-bold text-night',
           tone === 'caution' ? 'bg-amber' : 'bg-glow',
         )}
         aria-hidden
       >
         {n}
       </span>
-      <div className="min-w-0 flex-1">
-        {tag ? (
-          <span className="mb-1 inline-block text-[10.5px] font-semibold tracking-[0.08em] text-night-ink uppercase">
-            {tag}
-          </span>
-        ) : null}
-        {children}
-      </div>
+      {tag ? (
+        <span className="mb-1 block pt-px text-[10.5px] font-semibold tracking-[0.08em] text-night-ink uppercase">
+          {tag}
+        </span>
+      ) : null}
+      <div className="min-w-0">{children}</div>
     </li>
   )
 }

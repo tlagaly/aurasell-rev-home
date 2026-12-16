@@ -194,3 +194,11 @@ He also found the quarter timeline too quiet. A first pass made it louder (bold 
 The range bar under the number floated on its own, and with Start here gone the headline looked bare. Maya's call now lives where the arc ends: a short band at Mar 31 for where the four calls likely land, a diamond for her call, and an amber tick for the commit that has gone quiet, all labeled beside "as it stands" and "with the moves". The number above keeps one quiet line: her call and plan. Under the headline, one line says what to do about it ("Find out what's real in the quiet commit first. Then three deals need you.").
 
 ![The likely range and Maya's call at the end of the arc](img/call-on-the-arc.png)
+
+## A zoom on Mar 31
+
+Putting the call on the arc's last pixel crushed everything together: the calls sit within a couple of million of each other on a $16M scale. Quarter end now gets its own zone to the right of the arc, on its own zoomed scale. The likely band is tall enough to read, and plan, the moves, the AI forecast, Maya's call and the quiet commit each sit at their real height, labeled with leader lines. A dotted connector runs from the arc's end into the zone, so it reads as a zoom, not a second chart.
+
+The same round, the brief and Worth asking became one card again (stacked, a hairline between), and every brief line now leads with its fact in bold behind a short tag ("Since Thursday", "AI disagrees", "Gone quiet"). Scan the bold and you have the brief. The rail's numbers sit inline with each item's tag, so the copy runs to the card edge.
+
+![Mar 31, zoomed](img/landing-zone.png)

@@ -115,18 +115,198 @@ export function ArcBand() {
   )
 }
 
-/** Labels at the quarter's edge, nudged apart so none overlap. */
-function EndLabels({ x, items }: { x: number; items: { y: number; text: string; cls: string }[] }) {
-  const GAP = 15
-  const sorted = [...items].sort((a, b) => a.y - b.y)
+/**
+ * Mar 31, zoomed in: one vertical scale from just under the downside to just over plan. The
+ * likely band is tall enough to read, and Maya's call, the AI forecast, plan, the moves and the
+ * quiet commit each sit at their real height, labeled on the right with leader lines.
+ */
+function LandingZone({
+  x0,
+  y0,
+  left,
+  top,
+  bottom,
+  l,
+  call,
+}: {
+  x0: number
+  y0: number
+  left: number
+  top: number
+  bottom: number
+  l: ReturnType<typeof landing>
+  call: ReturnType<typeof likelyRange>
+}) {
+  const vals = [l.low, call.lo, call.hi, l.asIs, l.quota, l.withMoves, call.vp || l.asIs]
+  const lo = Math.min(...vals)
+  const hi = Math.max(...vals)
+  const padV = (hi - lo) * 0.12 + 100_000
+  const Z = (v: number) =>
+    top + 14 + (1 - (v - (lo - padV)) / (hi - lo + 2 * padV)) * (bottom - top - 14)
+  const ax = left + 30 // the zone's axis
+  const lx = ax + 48 // where labels start
+
+  type Mark = { y: number; text: string; cls: string; from: number }
+  const marks: Mark[] = [
+    { y: Z(l.quota), text: `Plan ${money(l.quota)}`, cls: 'fill-night-ink', from: ax + 22 },
+    ...(l.lift > 0
+      ? [
+          {
+            y: Z(l.withMoves),
+            text: `${money(l.withMoves)} with the moves`,
+            cls: 'fill-glow font-semibold',
+            from: ax - 12,
+          },
+        ]
+      : []),
+    {
+      y: Z(l.asIs),
+      text: `${money(l.asIs)} AI forecast`,
+      cls: 'fill-ai-ink font-semibold',
+      from: ax + 5,
+    },
+    ...(call.vp > 0
+      ? [
+          {
+            y: Z(call.vp),
+            text: `${money(call.vp)} your call`,
+            cls: 'fill-ink font-semibold',
+            from: ax + 7,
+          },
+        ]
+      : []),
+    {
+      y: Z((call.lo + call.hi) / 2),
+      text: `Likely ${money(call.lo)}–${money(call.hi)}`,
+      cls: 'fill-night-ink',
+      from: ax + 10,
+    },
+    ...(l.quiet > 0
+      ? [
+          {
+            y: Z(l.low + l.quiet / 2),
+            text: `${money(l.quiet)} gone quiet`,
+            cls: 'fill-caution',
+            from: ax + 16,
+          },
+        ]
+      : []),
+  ]
+  // Spread the labels so none overlap, keeping each as close to its mark as it can.
+  const GAP = 17
+  const sorted = [...marks].sort((a, b) => a.y - b.y)
   const ys: number[] = []
-  sorted.forEach((it, i) => ys.push(i ? Math.max(it.y, ys[i - 1]! + GAP) : it.y))
+  sorted.forEach((m, i) => ys.push(i ? Math.max(m.y, ys[i - 1]! + GAP) : m.y))
+  const over = ys.length ? ys[ys.length - 1]! - (bottom - 2) : 0
+  if (over > 0)
+    for (let i = ys.length - 1; i >= 0; i--)
+      ys[i] = Math.min(
+        ys[i]!,
+        (i < ys.length - 1 ? ys[i + 1]! : bottom - 2) - (i < ys.length - 1 ? GAP : 0),
+      )
+
   return (
-    <g fontSize="12">
-      {sorted.map((it, i) => (
-        <text key={it.text} x={x} y={ys[i]! + 4} className={it.cls}>
-          {it.text}
-        </text>
+    <g data-note="call" fontSize="12">
+      {/* the zone */}
+      <rect
+        x={left}
+        y={top}
+        width={64}
+        height={bottom - top}
+        rx={10}
+        fill="var(--color-ink)"
+        fillOpacity="0.03"
+        stroke="var(--color-night-line)"
+      />
+      <text x={left + 32} y={top - 4} textAnchor="middle" className="fill-night-dim" fontSize="10">
+        Mar 31
+      </text>
+      {/* zoom connector from the arc's end */}
+      <path
+        d={`M${x0 + 6},${y0} C${x0 + 24},${y0} ${left - 16},${Z(l.asIs)} ${ax - 6},${Z(l.asIs)}`}
+        fill="none"
+        stroke="var(--color-ai-2)"
+        strokeOpacity="0.45"
+        strokeDasharray="2 3"
+      />
+      {/* plan */}
+      <line
+        x1={left + 6}
+        x2={left + 58}
+        y1={Z(l.quota)}
+        y2={Z(l.quota)}
+        stroke="var(--color-night-ink)"
+        strokeDasharray="3 3"
+      />
+      {/* likely band */}
+      <rect
+        x={ax - 9}
+        y={Z(call.hi)}
+        width={18}
+        height={Math.max(4, Z(call.lo) - Z(call.hi))}
+        rx={9}
+        fill="var(--color-ai-2)"
+        fillOpacity="0.28"
+        stroke="var(--color-ai-2)"
+        strokeOpacity="0.55"
+      />
+      {/* quiet commit: the part of the AI forecast with no buyer reply in a month */}
+      {l.quiet > 0 ? (
+        <rect
+          x={ax + 13}
+          y={Z(l.asIs)}
+          width={4}
+          height={Math.max(3, Z(l.low) - Z(l.asIs))}
+          rx={2}
+          className="fill-amber"
+        />
+      ) : null}
+      {/* the moves, above the forecast */}
+      {l.lift > 0 ? (
+        <>
+          <line
+            x1={ax - 14}
+            x2={ax - 14}
+            y1={Z(l.asIs)}
+            y2={Z(l.withMoves) + 4}
+            stroke="var(--color-glow)"
+            strokeWidth="2"
+            strokeDasharray="3 3"
+          />
+          <path d={`M${ax - 18} ${Z(l.withMoves) + 6} l4 -6 l4 6 z`} fill="var(--color-glow)" />
+        </>
+      ) : null}
+      {/* AI forecast */}
+      <circle
+        cx={ax}
+        cy={Z(l.asIs)}
+        r={5}
+        fill="var(--color-ai-2)"
+        stroke="var(--color-night)"
+        strokeWidth="1.5"
+      />
+      {/* Maya's call */}
+      {call.vp > 0 ? (
+        <path
+          d={`M${ax} ${Z(call.vp) - 7} l7 7 l-7 7 l-7 -7 z`}
+          fill="var(--color-ink)"
+          stroke="var(--color-night)"
+          strokeWidth="1.5"
+        />
+      ) : null}
+      {/* labels with leader lines */}
+      {sorted.map((m, i) => (
+        <g key={m.text}>
+          <path
+            d={`M${m.from + 3},${m.y} L${lx - 12},${m.y} L${lx - 4},${ys[i]!}`}
+            fill="none"
+            stroke="var(--color-night-ink)"
+            strokeOpacity="0.35"
+          />
+          <text x={lx} y={ys[i]! + 4} className={m.cls}>
+            {m.text}
+          </text>
+        </g>
       ))}
     </g>
   )
@@ -153,7 +333,10 @@ function ArcChart() {
   const call = useMemo(() => likelyRange(day, decisions), [day, decisions])
   const [ref, W] = useWidth<HTMLDivElement>()
   const H = 230
-  const pad = { l: 44, r: W < 640 ? 16 : 150, t: 18, b: 26 }
+  // At quarter end the outcome gets its own zoomed scale on the right: the calls and the range
+  // sit within a few million of each other and would crush into a few pixels on the arc.
+  const zone = W >= 760 && day < QUARTER_DAYS
+  const pad = { l: 44, r: W < 640 ? 16 : zone ? 290 : 150, t: 18, b: 26 }
   const max = 16e6
   const X = (d: number) => pad.l + (d / QUARTER_DAYS) * (W - pad.l - pad.r)
   const Y = (v: number) => pad.t + (1 - v / max) * (H - pad.t - pad.b)
@@ -304,77 +487,15 @@ function ArcChart() {
           </g>
         ) : null}
 
-        {/*
-          Where it lands, at the quarter's edge: the likely band (the four calls corrected for
-          track record), quiet commit in amber, Maya's call as a diamond. One column, so the
-          number and the arc read as one thing.
-        */}
-        {open ? (
-          <g data-note="call">
-            <rect
-              x={x1 - 7}
-              y={Y(call.hi)}
-              width={14}
-              height={Math.max(4, Y(call.lo) - Y(call.hi))}
-              rx={7}
-              fill="var(--color-ai-2)"
-              fillOpacity="0.35"
-              stroke="var(--color-ai-2)"
-              strokeOpacity="0.5"
-            />
-            {l.quiet > 0 ? (
-              <line
-                x1={x1 - 13}
-                x2={x1 - 13}
-                y1={Y(l.asIs)}
-                y2={Y(l.low)}
-                stroke="var(--color-amber)"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            ) : null}
-            {call.vp > 0 ? (
-              <path
-                d={`M${x1} ${Y(call.vp) - 6} l6 6 l-6 6 l-6 -6 z`}
-                fill="var(--color-ink)"
-                stroke="var(--color-night)"
-                strokeWidth="1.5"
-              />
-            ) : null}
-          </g>
-        ) : null}
-        {open && labels ? (
-          <EndLabels
-            x={x1 + 14}
-            items={[
-              ...(l.lift > 0
-                ? [
-                    {
-                      y: Y(l.withMoves),
-                      text: `${money(l.withMoves)} with the moves`,
-                      cls: 'fill-glow font-semibold',
-                    },
-                  ]
-                : []),
-              { y: Y(l.asIs), text: `${money(l.asIs)} as it stands`, cls: 'fill-night-ink' },
-              ...(call.vp > 0
-                ? [
-                    {
-                      y: Y(call.vp),
-                      text: `Your call ${money(call.vp)}`,
-                      cls: 'fill-ink font-semibold',
-                    },
-                  ]
-                : []),
-              {
-                y: Y((call.lo + call.hi) / 2),
-                text: `Likely ${money(call.lo)}–${money(call.hi)}`,
-                cls: 'fill-ai-ink',
-              },
-              ...(l.quiet > 0
-                ? [{ y: Y(l.low), text: `${money(l.quiet)} gone quiet`, cls: 'fill-caution' }]
-                : []),
-            ]}
+        {open && zone ? (
+          <LandingZone
+            x0={x1}
+            y0={Y(l.asIs)}
+            left={x1 + 44}
+            top={pad.t}
+            bottom={H - pad.b}
+            l={l}
+            call={call}
           />
         ) : null}
 
