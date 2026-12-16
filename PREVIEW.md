@@ -11,3 +11,4 @@ In review now:
 - #33 Four cards: brief, Worth asking, the bridge since the last call, who is calling what
 - #34 Aurasell look: light canvas, sans type, app nav, Ask Aurasell button
 - #35 Audit fixes: Maya's call with a range, moves as upside, one quiet rule, manager hold on
+- #36 Focus Mode night sky behind white panels, and Maya's call as a range bar
