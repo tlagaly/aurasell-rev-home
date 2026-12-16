@@ -282,8 +282,8 @@ export const STEPS: Step[] = [
     title: 'How I’d release and validate it',
     body: (
       <p>
-        A concept is a set of bets. Here’s how I’d test them in order, and what would change my
-        mind.
+        A small team moves a quarter at a time. Here’s what ships in one quarter, what would change
+        my mind, and what decides the next bet.
       </p>
     ),
     page: ReleasePage,

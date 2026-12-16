@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { QUOTA } from './calendar'
-import { MOVE_SPECS, arcHeadline, landing, movesFor } from './moves'
+import { MOVE_SPECS, arcHeadline, landing, movesFor, unblocks } from './moves'
 import type { VpDecision } from './types'
 
 const BW: VpDecision = { dealId: 'brightwater', lever: 'exec-call', day: 71, reason: 'test' }
@@ -48,5 +48,12 @@ describe('moves', () => {
     for (const spec of Object.values(MOVE_SPECS)) {
       expect(spec.assumptions.some((a) => a.shaky)).toBe(true)
     }
+  })
+  it('brings product in only when open deals wait on a feature, in the back half', () => {
+    expect(unblocks(35, []).some((u) => u.tag === 'Product')).toBe(false)
+    const p = unblocks(71, []).find((u) => u.tag === 'Product')!
+    expect(p.dealIds.length).toBeGreaterThan(0)
+    expect(p.title).toMatch(/wait on the NetSuite sync/)
+    expect(unblocks(92, []).some((u) => u.tag === 'Product')).toBe(false)
   })
 })

@@ -58,16 +58,24 @@ export function MovesPanel() {
                 data-note="health"
                 className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--radius-card)] border border-line bg-surface px-4 py-3"
               >
-                <span className="rounded-full bg-caution-wash px-2.5 py-1 text-[11px] font-semibold text-caution">
-                  Data gap
+                <span
+                  className={cx(
+                    'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap',
+                    u.tag === 'Product' ? 'bg-ai-wash text-ai-ink' : 'bg-caution-wash text-caution',
+                  )}
+                >
+                  {u.tag}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[14px] font-semibold">{u.title}</span>
                   <span className="block text-[13px] text-ink-2">
-                    {u.managers.length > 2
-                      ? `Spread across ${countWord(u.managers.length).toLowerCase()} teams`
-                      : `On ${u.managers.join(' and ')}’s team${u.managers.length > 1 ? 's' : ''}`}
-                    . {u.ask}.
+                    {u.tag === 'Product'
+                      ? null
+                      : u.managers.length > 2
+                        ? `Spread across ${countWord(u.managers.length).toLowerCase()} teams`
+                        : `On ${u.managers.join(' and ')}’s team${u.managers.length > 1 ? 's' : ''}`}
+                    {u.tag === 'Product' ? '' : '. '}
+                    {u.ask}.
                   </span>
                 </span>
                 <AskButton label={`Ask ${u.who.split(' ')[0]}`} who={u.who} />
@@ -150,6 +158,7 @@ function MoveRow({
             </span>
           </div>
           <p className="mt-1.5 text-[14px] leading-snug text-ink-2">{lever.why}</p>
+          <p className="mt-1 text-[12.5px] text-ink-3">{move.spec.lastTime}</p>
           {askedOn != null ? (
             <p className="mt-1.5 text-[13px] text-caution">
               Waiting on {firstName(owner)} to confirm. Asked {formatDay(askedOn)}.

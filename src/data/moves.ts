@@ -8,10 +8,10 @@
  */
 import { decisionQueue } from './brief'
 import { PHASE_START, QUARTER_DAYS, QUOTA } from './calendar'
-import { commitOf, dataHealth, totals } from './forecast'
-import { firstName, managerOf } from './people'
+import { commitOf, dataHealth, snapshots, totals } from './forecast'
+import { managerOf } from './people'
 import type { Day, Deal, DealSnapshot, Lever, VpDecision } from './types'
-import { countWord } from '../lib/format'
+import { countWord, money } from '../lib/format'
 
 /** What the VP spends on a move. */
 export type Resource = 'title' | 'authority' | 'unblock'
@@ -57,6 +57,8 @@ export interface MoveSpec {
   draft: (p: Record<string, string>, ctx: { cc: string | null }) => string
   /** The question to ask the rep first, when the VP isn't sure of the evidence. */
   checkFirst: string
+  /** The last time a move like this was made, and what happened. Decisions with memory. */
+  lastTime: string
 }
 
 /** Hand-written for the story's deals. In the product these come from an agent's prep. */
@@ -113,6 +115,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     },
     checkFirst:
       'Diego, before I ask Elena to call their GC: has Halden actually said 2x fees would work, or is that our read?',
+    lastTime: 'Last time: Elena settled a cap with Corrigan’s GC in one call. Signed 6 days later.',
   },
   brightwater: {
     from: 45,
@@ -165,6 +168,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     },
     checkFirst:
       'Marcus, before I reach out to Ruth: do we have anything from Brightwater in writing that says budget is approved?',
+    lastTime: 'Last time: a CFO call at Northwind in Q3. It closed 9 days later.',
   },
   orbital: {
     from: 60,
@@ -215,6 +219,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     },
     checkFirst:
       'Sofia, before I approve the discount: have you floated the two-year term with Orbital, or is that still our idea?',
+    lastTime: 'Last time: 15% on a two-year term at Pinecrest held margin, and they renewed.',
   },
 }
 
@@ -250,21 +255,63 @@ export function landing(day: Day, decisions: readonly VpDecision[]) {
   return { won: t.won, asIs, withMoves: asIs + lift, lift, moves, quota: QUOTA }
 }
 
-/** People who are stuck, and who could unstick them. No deal detail, just the ask. */
-export function unblocks(day: Day, decisions: readonly VpDecision[]) {
+export interface Unblock {
+  id: string
+  tag: 'Data gap' | 'Product'
+  who: string
+  title: string
+  ask: string
+  managers: string[]
+  dealIds: string[]
+}
+
+/** The feature some open deals are waiting on, from the release schedule. Fictional. */
+export const BLOCKING_FEATURE = { name: 'the NetSuite sync', ships: 'Apr 6', beta: 'Mar 26' }
+
+/**
+ * People who are stuck, and who could unstick them. No deal detail, just the ask. Product
+ * shows up only where it touches revenue: deals waiting on a feature that ships too late.
+ */
+export function unblocks(day: Day, decisions: readonly VpDecision[]): Unblock[] {
+  const out: Unblock[] = []
+  if (day >= 50 && day <= QUARTER_DAYS) {
+    const waiting = snapshots(day, decisions)
+      .filter(
+        (s) =>
+          s.isOpen &&
+          !s.deal.hero &&
+          s.closeDay <= QUARTER_DAYS &&
+          (s.calls.ai?.category === 'best' || s.calls.ai?.category === 'pipeline'),
+      )
+      .sort((x, y) => y.amount - x.amount)
+      .slice(0, 3)
+    if (waiting.length) {
+      const sum = waiting.reduce((t, s) => t + s.amount, 0)
+      const f = BLOCKING_FEATURE
+      out.push({
+        id: 'feature',
+        tag: 'Product',
+        who: 'Jordan in Product',
+        title: `${countWord(waiting.length)} deals worth ${money(sum)} wait on ${f.name}`,
+        ask: `It ships ${f.ships}, after quarter end. Jordan in Product could open a beta to them by ${f.beta}`,
+        managers: [...new Set(waiting.map((s) => managerOf(s.deal.ownerId).name.split(' ')[0]!))],
+        dealIds: waiting.map((s) => s.deal.id),
+      })
+    }
+  }
   const stale = dataHealth(day, decisions)
-  if (stale.length === 0) return []
-  return [
-    {
+  if (stale.length) {
+    out.push({
       id: 'stale-commits',
+      tag: 'Data gap',
       who: 'Kai in RevOps',
       title: `${stale.length} commit deal${stale.length > 1 ? 's have' : ' has'} no buyer contact logged`,
       ask: `Kai in RevOps can check ${stale.length > 1 ? 'them' : 'it'} with the managers before Thursday`,
-      owners: [...new Set(stale.map((s) => firstName(s.ownerId)))],
       managers: [...new Set(stale.map((s) => managerOf(s.ownerId).name.split(' ')[0]!))],
       dealIds: stale.map((s) => s.dealId),
-    },
-  ]
+    })
+  }
+  return out
 }
 
 /** The one sentence at the top of the home. Split so the part that needs her can stand out. */

@@ -279,21 +279,35 @@ export function ReleasePage() {
   return (
     <Page
       eyebrow="Release and validation"
-      title="Ship the trust first, then the actions, then the memory."
+      title="One quarter. Trust first, then moves, then memory."
     >
       <ol className="grid gap-3 md:grid-cols-4">
         {[
           [
-            '1',
+            'Weeks 1-3',
             'Read-only brief',
             'Brief, what changed and data health, for design-partner VPs. Cites every line.',
           ],
-          ['2', 'Calls side by side', 'Track records, private to each person and their manager.'],
-          ['3', 'Shaped moves', 'Check, shape and give a reason. Nothing sends without the VP.'],
-          ['4', 'Closed loop', 'Follow-ups, then the phase-aware home and the story upward.'],
+          [
+            'Weeks 4-6',
+            'Calls side by side',
+            'Track records, private to each person and their manager.',
+          ],
+          [
+            'Weeks 7-10',
+            'Shaped moves',
+            'Check, shape and give a reason. Nothing sends without the VP.',
+          ],
+          [
+            'Weeks 11-13',
+            'Closed loop',
+            'Follow-ups, then the phase-aware home and the story upward.',
+          ],
         ].map(([n, t, d]) => (
           <li key={n} className="rounded-2xl border border-line bg-surface p-4">
-            <span className="num font-serif text-[22px] text-ai">{n}</span>
+            <span className="text-[11px] font-semibold tracking-[0.1em] text-ai uppercase">
+              {n}
+            </span>
             <span className="mt-1 block text-[14px] font-semibold">{t}</span>
             <span className="mt-1 block text-[13px] leading-snug text-ink-2">{d}</span>
           </li>
@@ -332,16 +346,19 @@ export function ReleasePage() {
               The team rollup and a discount and approval matrix, to know what only a VP can do.
             </li>
             <li>Contract and redline status from legal tools, for the unblock moves.</li>
+            <li>The release schedule from Product, for deals waiting on a feature.</li>
           </ul>
         </div>
-        <div className="rounded-2xl border border-line bg-surface p-5">
-          <h2 className="text-[15px] font-semibold">With more time</h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-ink-2">
-            <li>Talk to five VPs and CROs. The leader voice in public research is thin.</li>
-            <li>The manager’s version of this home, and how moves hand off between them.</li>
-            <li>Mobile, for the VP between meetings.</li>
-            <li>Pipeline generation for next quarter, which this concept only touches.</li>
+        <div className="rounded-2xl bg-night p-5 text-white">
+          <h2 className="text-[15px] font-semibold">Decide at quarter end</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-night-ink">
+            <li>Do VPs open it every morning without a reminder?</li>
+            <li>Do reps answer a move within a day?</li>
+            <li>Did the home beat the side spreadsheet on the number?</li>
           </ul>
+          <p className="mt-3 text-[13px] text-white">
+            Yes: next quarter is the manager’s version. No: fix trust before adding anything.
+          </p>
         </div>
       </div>
     </Page>

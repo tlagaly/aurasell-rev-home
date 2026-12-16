@@ -44,14 +44,14 @@ export const NOTES: Note[] = [
   {
     id: 'callers',
     title: 'Calibration as a track record, not a leaderboard',
-    body: 'Rep, manager, AI and VP calls sit side by side, each scored against what actually closed in past quarters. Honest calls earn credibility, optimism stops looking good, and the AI earns trust the same way people do.',
+    body: 'Each caller gets two dots: today’s call, and where their track record says it usually lands. The gap is the picture of trust, readable at a glance. Honest calls earn credibility, optimism stops looking good, and the AI earns trust the same way people do.',
     principle: 'Calibration, not judgment',
     evidence: 'Hypothesis',
   },
   {
     id: 'health',
     title: 'Unblock the team, not their deals',
-    body: '"Every month before our forecast review it’s the same ritual: pull the report, don’t trust it, spend half a day fixing the same handful of things." Stale commits show up as a count and an ask for RevOps, not as a list of deals for the VP to chase.',
+    body: '"Every month before our forecast review it’s the same ritual: pull the report, don’t trust it, spend half a day fixing the same handful of things." Stale commits show up as a count and an ask for RevOps, not as a list of deals for the VP to chase. Product shows up only where it touches revenue: deals waiting on a feature, with the ship date from the release schedule. No roadmap on the home.',
     principle: 'Resource allocator',
     evidence: 'Observed',
   },
