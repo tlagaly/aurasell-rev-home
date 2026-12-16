@@ -13,7 +13,6 @@ import { trajectory } from '../../data/forecast'
 import { arcHeadline, landing } from '../../data/moves'
 import { money } from '../../lib/format'
 import { useStore } from '../../state/store'
-import { BriefCard } from './BriefCard'
 import { StartHere } from './StartHere'
 
 /**
@@ -51,62 +50,54 @@ export function ArcBand() {
           </span>
         </p>
 
-        {/*
-          Two columns: the story of the quarter on the left (headline, what to do, the arc),
-          the number and the morning brief on the right, as the page's opening voice.
-        */}
-        <div className="mt-3 grid gap-x-12 gap-y-6 @5xl:grid-cols-[minmax(0,1fr)_380px]">
-          <div className="min-w-0">
-            <h1 className="max-w-[760px] font-serif text-[clamp(26px,3.2cqw,40px)] leading-[1.12] font-normal tracking-[-0.01em]">
-              {head.before}
-              <em className="text-glow not-italic underline decoration-ai-2/60 decoration-2 underline-offset-[6px]">
-                {head.emph}
-              </em>
-              {head.after}
-            </h1>
-            <StartHere />
-            <ArcChart />
-          </div>
-          <div className="grid content-start gap-5">
-            <div data-note="number">
-              <p className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
-                {after ? 'Closed won' : 'AI forecast, as it stands'}
-              </p>
-              <p className="num mt-1 text-[clamp(30px,3.6cqw,46px)] leading-none font-semibold tracking-[-0.02em]">
-                {money(after ? l.won : l.asIs)}
-              </p>
-              {after ? (
-                <p className="mt-1.5 text-xs text-night-ink">Plan was {money(l.quota)}.</p>
-              ) : (
-                <>
-                  {l.lift > 0 ? (
-                    <p className="num mt-1.5 text-[15px] font-semibold text-glow">
-                      + up to {money(l.lift)} if the moves land
-                    </p>
-                  ) : null}
-                  <p className="num mt-1 text-xs text-night-ink">
-                    {l.quiet > 0 || l.lift > 0
-                      ? [
-                          l.quiet > 0 ? `Downside ${money(l.low)}` : null,
-                          l.lift > 0 ? `With the moves ${money(l.withMoves)}` : null,
-                          `Plan ${money(l.quota)}`,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')
-                      : `Plan ${money(l.quota)}.`}
+        <div className="mt-3 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+          <h1 className="max-w-[760px] font-serif text-[clamp(26px,3.2cqw,40px)] leading-[1.12] font-normal tracking-[-0.01em]">
+            {head.before}
+            <em className="text-glow not-italic underline decoration-ai-2/60 decoration-2 underline-offset-[6px]">
+              {head.emph}
+            </em>
+            {head.after}
+          </h1>
+          <div data-note="number" className="text-right">
+            <p className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
+              {after ? 'Closed won' : 'AI forecast, as it stands'}
+            </p>
+            <p className="num mt-1 text-[clamp(30px,3.6cqw,46px)] leading-none font-semibold tracking-[-0.02em]">
+              {money(after ? l.won : l.asIs)}
+            </p>
+            {after ? (
+              <p className="mt-1.5 text-xs text-night-ink">Plan was {money(l.quota)}.</p>
+            ) : (
+              <>
+                {l.lift > 0 ? (
+                  <p className="num mt-1.5 text-[15px] font-semibold text-glow">
+                    + up to {money(l.lift)} if the moves land
                   </p>
-                  {l.quiet > 0 ? (
-                    <p className="mt-1 text-xs text-[#f2c98a]">
-                      {money(l.asIs)} counts {money(l.quiet)} of quiet commit. Without it,{' '}
-                      {money(l.low)}.
-                    </p>
-                  ) : null}
-                </>
-              )}
-            </div>
-            <BriefCard />
+                ) : null}
+                <p className="num mt-1 text-xs text-night-ink">
+                  {l.quiet > 0 || l.lift > 0
+                    ? [
+                        l.quiet > 0 ? `Downside ${money(l.low)}` : null,
+                        l.lift > 0 ? `With the moves ${money(l.withMoves)}` : null,
+                        `Plan ${money(l.quota)}`,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')
+                    : `Plan ${money(l.quota)}.`}
+                </p>
+                {l.quiet > 0 ? (
+                  <p className="mt-1 text-xs text-[#f2c98a]">
+                    {money(l.asIs)} counts {money(l.quiet)} of quiet commit. Without it,{' '}
+                    {money(l.low)}.
+                  </p>
+                ) : null}
+              </>
+            )}
           </div>
         </div>
+        <StartHere />
+
+        <ArcChart />
       </div>
     </section>
   )
