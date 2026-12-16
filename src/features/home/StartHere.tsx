@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { formatDay, lastForecastCall, phaseOf, type Phase } from '../../data/calendar'
 import { landing } from '../../data/moves'
+import { firstName, managerOf } from '../../data/people'
 import { roadFor } from '../../data/road'
 import { money } from '../../lib/format'
 import { useStore } from '../../state/store'
@@ -69,57 +70,81 @@ export function StartHere() {
     )
   }
 
+  const askFirst = l.quiet > 0 && phase !== 'account' && moves.length > 0 && l.quiet > l.lift
+  const who = listJoin(quietOwners) || 'the managers'
+  const ask = (
+    <button
+      type="button"
+      onClick={() =>
+        showToast(
+          `Asked ${listJoin(quietOwners)} which quiet commit is real, by Thursday. Answers will show on the road.`,
+        )
+      }
+      className="font-semibold text-[#f2c98a] underline decoration-[#f2c98a]/50 underline-offset-4 hover:decoration-[#f2c98a]"
+    >
+      Ask {who}
+    </button>
+  )
+  const label = (text: string) => (
+    <span className="mr-2 text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
+      {text}
+    </span>
+  )
+  const movesLine = first ? (
+    <>
+      {name(0)}: {first.spec.hook}
+      {first.lift ? `, worth ${money(first.lift)}` : ''}.{' '}
+      {firstName(managerOf(first.deal.ownerId).id)} is in.
+      {asked[first.deal.id] != null ? ' You asked the rep to confirm first.' : ''}
+      {moves.length > 1 ? (
+        <>
+          {' '}
+          Then {name(1)}
+          {moves.length > 2 ? <> and {name(2)}</> : null}.
+        </>
+      ) : null}
+    </>
+  ) : null
+
   return (
-    <div data-note="start" aria-label="Start here" role="region" className="mt-4 max-w-[760px]">
-      <p className="text-[17px] leading-relaxed text-white">
-        <span className="mr-2 text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
-          Start here
-        </span>
-        {first ? (
-          <>
-            {name(0)}: {first.spec.hook}
-            {first.lift ? `, worth ${money(first.lift)}` : ''}
-            {moves.length > 1 ? ', the biggest of the three' : ''}.
-            {asked[first.deal.id] != null ? ' You asked the rep to confirm first.' : ''}
-            {moves.length > 1 ? (
-              <>
-                {' '}
-                Then {name(1)}
-                {moves.length > 2 ? <> and {name(2)}</> : null}.
-              </>
-            ) : null}
-          </>
-        ) : look ? (
-          <>
-            Nothing needs you directly. Read{' '}
-            <button
-              type="button"
-              onClick={() => scrollToNote(look.note)}
-              className="font-semibold text-white underline decoration-glow/50 decoration-2 underline-offset-4 hover:decoration-glow"
-            >
-              <Num n={1} />
-              {look.text}
-            </button>
-            .
-          </>
-        ) : null}
-      </p>
-      {l.quiet > 0 && phase !== 'account' ? (
-        <p className="mt-1.5 text-[14px] leading-relaxed text-[#f2c98a]">
-          <span className="font-semibold">Biggest risk:</span> {money(l.quiet)} of commit has had no
-          buyer reply in a month
-          {l.lift > 0 && l.quiet > l.lift ? ', more than the moves add' : ''}.{' '}
+    <div data-note="start" aria-label="Start here" role="region" className="mt-4 max-w-[780px]">
+      {askFirst ? (
+        <p className="text-[16px] leading-relaxed text-[#f2c98a]">
+          {label('First')}
+          {money(l.quiet)} of commit has had no buyer reply in a month
+          {moves.length ? ', more than the moves add' : ''}. {ask} which of it is real, by Thursday.
+          Managers only, no reps.
+        </p>
+      ) : null}
+      {movesLine ? (
+        <p
+          className={
+            askFirst
+              ? 'mt-1.5 text-[16px] leading-relaxed text-white'
+              : 'text-[17px] leading-relaxed text-white'
+          }
+        >
+          {label(askFirst ? 'Then' : 'Start here')}
+          {movesLine}
+        </p>
+      ) : look ? (
+        <p className="mt-1.5 text-[16px] leading-relaxed text-white">
+          {label(askFirst ? 'Then' : 'Start here')}
+          Nothing needs you in a deal. Read{' '}
           <button
             type="button"
-            onClick={() =>
-              showToast(
-                `Asked ${listJoin(quietOwners)} to confirm their quiet commit by Thursday. Answers will show on the road.`,
-              )
-            }
-            className="font-semibold underline decoration-[#f2c98a]/50 underline-offset-4 hover:decoration-[#f2c98a]"
+            onClick={() => scrollToNote(look.note)}
+            className="font-semibold text-white underline decoration-glow/50 decoration-2 underline-offset-4 hover:decoration-glow"
           >
-            Ask {listJoin(quietOwners) || 'the managers'} to confirm it
+            {look.text}
           </button>
+          .
+        </p>
+      ) : null}
+      {!askFirst && l.quiet > 0 && phase !== 'account' ? (
+        <p className="mt-1.5 text-[14px] leading-relaxed text-[#f2c98a]">
+          <span className="font-semibold">Also:</span> {money(l.quiet)} of commit has had no buyer
+          reply in a month. {ask} which of it is real.
         </p>
       ) : null}
     </div>

@@ -119,7 +119,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     },
     checkFirst:
       'Diego, before I ask Elena to call their GC: has Halden actually said 2x fees would work, or is that our read?',
-    hook: 'one call between the lawyers',
+    hook: 'you get Elena on with their GC, one call between the lawyers',
     lastTime: 'Last time: Elena settled a cap with Corrigan’s GC in one call. Signed 6 days later.',
     blindSpot: {
       text: 'I only see our side of the redlines, not Halden’s internal notes.',
@@ -177,7 +177,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     },
     checkFirst:
       'Marcus, before I reach out to Ruth: do we have anything from Brightwater in writing that says budget is approved?',
-    hook: 'a CFO call only you can open',
+    hook: 'you open a call with their CFO, which only a VP can',
     lastTime: 'Last time: a CFO call at Northwind in Q3. It closed 9 days later.',
     blindSpot: {
       text: 'I can’t see who else Brightwater is evaluating, or when their budget closes.',
@@ -233,7 +233,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     },
     checkFirst:
       'Sofia, before I approve the discount: have you floated the two-year term with Orbital, or is that still our idea?',
-    hook: 'a price decision only you can make',
+    hook: 'you make the price call, which only a VP can',
     lastTime: 'Last time: 15% on a two-year term at Pinecrest held margin, and they renewed.',
     blindSpot: { text: 'I can’t see the competing quote Orbital mentioned.', who: 'Sofia' },
   },
@@ -303,6 +303,9 @@ export interface Unblock {
   dealIds: string[]
 }
 
+const listNames = (xs: string[]) =>
+  xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`
+
 /** The feature some open deals are waiting on, from the release schedule. Fictional. */
 export const BLOCKING_FEATURE = { name: 'the NetSuite sync', ships: 'Apr 6', beta: 'Mar 26' }
 
@@ -330,7 +333,7 @@ export function unblocks(day: Day, decisions: readonly VpDecision[]): Unblock[] 
         id: 'feature',
         tag: 'Product',
         who: 'Jordan in Product',
-        title: `${countWord(waiting.length)} deals worth ${money(sum)} wait on ${f.name}`,
+        title: `${listNames(waiting.map((w) => w.deal.account.split(' ')[0]!))} (${money(sum)}) wait on ${f.name}`,
         ask: `It ships ${f.ships}, after quarter end. Jordan in Product could open a beta to them by ${f.beta}`,
         managers: [...new Set(waiting.map((s) => managerOf(s.deal.ownerId).name.split(' ')[0]!))],
         dealIds: waiting.map((s) => s.deal.id),

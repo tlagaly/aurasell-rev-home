@@ -76,7 +76,13 @@ export function ArcBand() {
                 ) : null}
                 <p className="num mt-1 text-xs text-night-ink">
                   {l.quiet > 0 || l.lift > 0
-                    ? `Range ${money(l.low)} to ${money(l.withMoves)}. Plan ${money(l.quota)}.`
+                    ? [
+                        l.quiet > 0 ? `Downside ${money(l.low)}` : null,
+                        l.lift > 0 ? `With the moves ${money(l.withMoves)}` : null,
+                        `Plan ${money(l.quota)}`,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')
                     : `Plan ${money(l.quota)}.`}
                 </p>
                 {l.quiet > 0 ? (
