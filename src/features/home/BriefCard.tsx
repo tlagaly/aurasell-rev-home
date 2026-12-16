@@ -44,7 +44,7 @@ export function BriefCard() {
             transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
           >
             <h2 className="font-serif text-[22px] leading-snug text-white">{brief.headline}</h2>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 max-w-[920px] space-y-3">
               {lines.map((l, i) => (
                 <motion.li
                   key={i}
