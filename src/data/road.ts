@@ -26,6 +26,8 @@ export interface Stop {
   moved?: 'up' | 'down'
   /** Short name for the road: the first word, or two when the first word repeats. */
   short?: string
+  /** The rep calls it commit and the AI doesn't: where a VP's question is worth most. */
+  disputed?: boolean
 }
 
 export interface Lane {
@@ -68,6 +70,9 @@ function callsFor(id: string): Lane['calls'] {
   }
 }
 
+const disputed = (s: DealSnapshot) =>
+  s.calls.rep?.category === 'commit' && !!s.calls.ai && s.calls.ai.category !== 'commit'
+
 /** Most stops a lane shows. The rest roll into the lane total. */
 const PER_LANE = 7
 
@@ -99,7 +104,7 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
       if (moves.has(s.deal.id)) return 'move'
       if (decided.has(s.deal.id)) return 'decided'
       const ai = s.calls.ai?.category
-      if (ai !== 'commit' && ai !== 'best') return null
+      if (ai !== 'commit' && ai !== 'best') return disputed(s) ? 'best' : null
       if (quiet.has(s.deal.id)) return 'quiet'
       return ai
     }
@@ -114,7 +119,10 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
       .slice(0, 1)
     // Moves first, then the deals the story talks about, then quiet commit, then by size.
     const weight = (x: { s: DealSnapshot; kind: StopKind }) =>
-      (x.kind === 'move' ? 8 : 0) + (x.s.deal.hero ? 4 : 0) + (x.kind === 'quiet' ? 2 : 0)
+      (x.kind === 'move' ? 8 : 0) +
+      (x.s.deal.hero ? 4 : 0) +
+      (disputed(x.s) ? 3 : 0) +
+      (x.kind === 'quiet' ? 2 : 0)
     const inQuarter = open
       .map((s) => ({ s, kind: kindOf(s) }))
       .filter((x): x is { s: DealSnapshot; kind: StopKind } => x.kind !== null)
@@ -130,6 +138,7 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
         kind,
         move: moves.get(s.deal.id),
         rank: rankOf.get(s.deal.id),
+        disputed: kind !== 'slipped' && disputed(s),
       }),
     )
     const onRoad = open

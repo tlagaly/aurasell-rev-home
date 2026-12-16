@@ -86,3 +86,12 @@ describe('coaching and Q2 on the road', () => {
     expect(unblocks(35, []).find((u) => u.tag === 'Coaching')?.who).toBe('Rosa')
   })
 })
+
+describe('disagreement on the road', () => {
+  it('marks deals where the rep says commit and the AI does not, on the deal itself', () => {
+    const stops = roadFor(35, []).flatMap((l) => l.stops)
+    const bw = stops.find((s) => s.id === 'brightwater')
+    expect(bw?.disputed).toBe(true)
+    for (const s of stops.filter((x) => x.disputed)) expect(s.kind).not.toBe('commit')
+  })
+})

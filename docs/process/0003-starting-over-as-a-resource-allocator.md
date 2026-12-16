@@ -109,3 +109,7 @@ Grading the home against the VP's jobs, two were thin: growing the managers, and
 - Past the finish line, each lane's Q2 pipeline has a small bar against what it should carry into Apr 1, with a tick for where it should be today. Behind pace turns amber. The benchmark is fictional and stated in code.
 
 ![Coaching and Q2 on the road](img/coach-and-q2.png)
+
+## Disagreement lives on the deal
+
+Tyler said "Where the calls disagree" felt disconnected, a list hanging under the changes. Those deals were already on the road, so the list is gone and the disagreement is marked where the deal sits: a half-filled dot, the rep's commit on one side and the AI's doubt on the other. On a move it's a small badge. The reason is one click away in the deal view, and the brief still names the one that matters most.
