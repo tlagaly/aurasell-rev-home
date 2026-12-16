@@ -62,7 +62,15 @@ export interface HeroInfo {
   headline: string
   pattern?: SlipPattern
   /** Where the VP's weight could change the outcome, if anywhere. */
-  lever?: { kind: Lever; label: string; why: string; draft: string; outcome: string }
+  lever?: {
+    kind: Lever
+    label: string
+    why: string
+    /** A one-line reason the VP might give, used as the input's placeholder. */
+    hint: string
+    draft: string
+    outcome: string
+  }
   /** Why the AI's call differs from the rep's, with evidence. */
   aiReasoning?: string[]
 }

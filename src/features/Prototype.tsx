@@ -4,6 +4,7 @@ import { Toast } from '../components/Toast'
 import { LAST_DAY } from '../data/calendar'
 import { useStore } from '../state/store'
 import { useUrlState } from '../state/useUrlState'
+import { DealDrawer } from './deal/DealDrawer'
 import { Home } from './home/Home'
 
 function useShortcuts() {
@@ -33,6 +34,7 @@ export function Prototype() {
       <Shell>
         <Home />
       </Shell>
+      <DealDrawer />
       <Toast />
     </div>
   )
