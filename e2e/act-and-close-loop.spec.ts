@@ -130,9 +130,9 @@ test.describe('Ask the data', () => {
     ).toEqual([])
   })
 
-  test('start here numbers the moves and opens one on the road', async ({ page }) => {
+  test('the rail numbers what needs Maya and opens a move in its place', async ({ page }) => {
     await page.goto('./prototype?mode=explore&day=71')
-    const start = page.getByRole('region', { name: 'Start here' })
+    const start = page.getByRole('region', { name: 'Needs you' })
     await expect(start.getByRole('button', { name: /^Move \d: / })).toHaveCount(3)
     await expect(start.getByText(/\$2\.4M of commit has had no buyer reply/)).toBeVisible()
     await start.getByRole('button', { name: 'Move 1: Halden Manufacturing' }).click()

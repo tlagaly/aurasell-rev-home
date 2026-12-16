@@ -14,7 +14,6 @@ import { likelyRange } from '../../data/call'
 import { arcHeadline, landing } from '../../data/moves'
 import { money } from '../../lib/format'
 import { useStore } from '../../state/store'
-import { StartHere } from './StartHere'
 
 /**
  * The frame of the home: the quarter as one arc. Where it's been, where it lands as it
@@ -75,7 +74,6 @@ export function ArcBand() {
               </em>
               {head.after}
             </h1>
-            <StartHere />
           </div>
           <div data-note="number" className="text-right">
             <p className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
@@ -122,13 +120,16 @@ function CallBar(p: {
   lo: number
   hi: number
 }) {
-  const W = 300
+  const W = 320
   const pad = 6
   const vals = [p.low, p.lo, p.vp || p.ai, p.ai]
   const max = Math.max(p.quota, p.hi, p.ai + p.lift)
   const min = Math.min(...vals) - (max - Math.min(...vals)) * 0.04
   const x = (v: number) => pad + ((v - min) / (max - min)) * (W - pad * 2)
   const y = 30
+  // When Maya's call sits near plan, plan's label drops under the line so they don't collide.
+  const crowded = p.vp > 0 && Math.abs(x(p.quota) - x(p.vp)) < 90
+  const H = crowded ? 56 : 46
   const summary = [
     p.vp > 0 ? `Your call ${money(p.vp)}.` : null,
     `Likely ${money(p.lo)} to ${money(p.hi)}, once each call is corrected for its track record.`,
@@ -139,8 +140,8 @@ function CallBar(p: {
     .filter(Boolean)
     .join(' ')
   return (
-    <figure className="mt-2 ml-auto w-[300px]" title={summary}>
-      <svg viewBox={`0 0 ${W} 46`} width={W} height={46} role="img" aria-label={summary}>
+    <figure className="mt-2 ml-auto w-[320px]" title={summary}>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={summary}>
         <line x1={pad} x2={W - pad} y1={y} y2={y} className="stroke-line-2" strokeWidth={2} />
         {/* likely range */}
         <rect
@@ -184,7 +185,12 @@ function CallBar(p: {
           className="stroke-ink-3"
           strokeWidth={1.5}
         />
-        <text x={x(p.quota)} y={y - 13} textAnchor="end" className="num fill-ink-3 text-[10px]">
+        <text
+          x={x(p.quota)}
+          y={crowded ? y + 22 : y - 13}
+          textAnchor="end"
+          className="num fill-ink-3 text-[10px]"
+        >
           Plan {money(p.quota)}
         </text>
         {/* AI forecast */}
@@ -208,7 +214,7 @@ function CallBar(p: {
           </>
         ) : null}
       </svg>
-      <figcaption className="num -mt-0.5 flex justify-end gap-3 text-[11px] text-night-ink">
+      <figcaption className="num -mt-0.5 flex justify-end gap-2.5 text-[11px] whitespace-nowrap text-night-ink">
         <span>
           <span className="mr-1 inline-block h-2 w-3 rounded-full border border-ai-2/40 bg-ai-wash align-middle" />
           Likely {money(p.lo)}–{money(p.hi)}

@@ -172,3 +172,11 @@ Tyler pushed on two things. Maya's call had turned into a paragraph, and the hea
 He then asked to try the app's Focus Mode language: a night sky behind white panels. It popped too much, and the top felt wrong boxed in a card. So the home went back to the original night scheme: the arc open on the canvas, the road open below it, dark cards only for Today and the calls. The app's nav, Ask Aurasell button and one sans typeface stayed. The lesson: matching the app's chrome matters more than matching its page color.
 
 ![Back on the night surface](img/back-to-night.png)
+
+## A rail for what needs her
+
+Tyler asked for a right-side panel: what needs Maya's attention, and an overall read on pipeline, progress and data integrity. The rail now holds both. "Needs you" is one numbered list in priority order: quiet commit first, then the moves, then the people who are stuck (Product, RevOps, coaching). Each item has one action. Under it, "Quarter health" gives three reads (progress, pipeline, data integrity), each with a plain status and a "Built from" line that says what went into it and what it can't see. No single black-box score.
+
+A move or an answer opens in the same spot and closing it brings the rail back, so there's never more than one right panel. Start here and Off the road moved into the rail, which left the top of the page to the headline and the number.
+
+![The Needs you rail beside the home](img/right-rail.png)
