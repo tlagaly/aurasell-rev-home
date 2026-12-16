@@ -59,7 +59,7 @@ export const STEPS: Step[] = [
   },
   {
     chapter: 'The idea',
-    title: 'Five principles, one drum beat',
+    title: 'Six principles, one drum beat',
     body: (
       <>
         <p>
@@ -67,8 +67,8 @@ export const STEPS: Step[] = [
           snapshots get massaged by the people who own them. The forecast is the sales world’s OKR.
         </p>
         <p>
-          So the home should tell the story of the quarter as it unfolds. Five principles came out
-          of that.
+          So the home should tell the story of the quarter as it unfolds. Six principles came out of
+          that.
         </p>
       </>
     ),

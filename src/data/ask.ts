@@ -12,21 +12,48 @@ import {
   commitOf,
   coverage,
   dataHealth,
+  quietDays,
   snapshots,
   totals,
   vpCallAt,
 } from './forecast'
 import { landing } from './moves'
-import { managerOf } from './people'
+import { firstName, managerOf } from './people'
 import { snapshot } from './replay'
 import type { Day, DealSnapshot, VpDecision } from './types'
 import { countWord, money } from '../lib/format'
+
+export interface Gap {
+  /** What the AI can't see, or can't vouch for, said plainly. */
+  text: string
+  /** Who could fill it in. */
+  who?: string
+}
 
 export interface Answer {
   /** Plain sentences. [[dealId]] renders as a link to the deal. */
   text: string
   sources: string[]
+  /** How sure the answer is, given the gaps. */
+  confidence: 'High' | 'Medium' | 'Low'
+  gaps: Gap[]
 }
+
+/** Stale deals behind an answer become gaps with a person to ask, not silent guesses. */
+function staleGaps(ids: string[], day: Day): Gap[] {
+  return ids
+    .map((id) => DEALS.find((d) => d.id === id)!)
+    .map((d) => ({ d, q: quietDays(d, day) }))
+    .filter(({ q }) => q >= 14)
+    .slice(0, 2)
+    .map(({ d, q }) => ({
+      text: `No activity logged on [[${d.id}]] in ${q} days. This may be out of date.`,
+      who: firstName(d.ownerId),
+    }))
+}
+
+const sure = (gaps: Gap[], base: Answer['confidence'] = 'High'): Answer['confidence'] =>
+  gaps.length === 0 ? base : gaps.length === 1 && base === 'High' ? 'Medium' : 'Low'
 
 export interface Suggestion {
   id: string
@@ -75,6 +102,13 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
             'Open opportunities closing this quarter, CRM, this morning',
             'Coverage at week 2 in the last four quarters',
           ],
+          confidence: 'Medium',
+          gaps: [
+            {
+              text: 'Early-stage deals often have placeholder amounts and close dates, so coverage may read high.',
+              who: 'the managers',
+            },
+          ],
         }
       },
     })
@@ -84,6 +118,12 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
       answer: () => ({
         text: LAST_QUARTER_SLIPS.map((s) => `${s.cause}: ${s.count} deals. ${s.note}`).join(' '),
         sources: ['Q4 FY26 slipped deals, grouped by buyer evidence at the time of the slip'],
+        confidence: 'Medium',
+        gaps: [
+          {
+            text: 'Two of the slips had no loss reason logged, so they’re grouped by my best read.',
+          },
+        ],
       }),
     })
     out.push({
@@ -92,6 +132,8 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
       answer: () => ({
         text: TRACK_RECORDS.map((r) => `${r.label}: ${r.summary}`).join(' '),
         sources: ['Week-6 calls against the result, Q1 FY26 to Q4 FY26'],
+        confidence: 'High',
+        gaps: [],
       }),
     })
     return out
@@ -125,6 +167,13 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
         return {
           text: `${countWord(slipped.length)} deals worth ${money(slipped.reduce((t, x) => t + x.a!.amount, 0))} were in commit on Feb 4 and didn’t close by Mar 31. The biggest were ${list(slipped.slice(0, 3).map((x) => x.d.id))}.${open.length ? ` ${list(open)} needed a VP move that wasn’t made.` : ' Every deal that needed a VP move got one.'}`,
           sources: ['Commit on Thu Feb 4 against closed-won at Mar 31', 'Decisions log'],
+          confidence: 'Medium',
+          gaps: [
+            {
+              text: 'Loss reasons are missing on some slipped deals, so “why” is partly my read.',
+              who: 'the managers',
+            },
+          ],
         }
       },
     })
@@ -145,6 +194,8 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
         return {
           text: `${ranked[0]![0]} called ${money(ranked[0]![1])} against ${money(end.won)} closed. ${ranked.at(-1)![0]} were furthest off at ${money(ranked.at(-1)![1])}.`,
           sources: ['Calls as submitted on Thu Feb 4', 'Closed-won at quarter end'],
+          confidence: 'High',
+          gaps: [],
         }
       },
     })
@@ -158,16 +209,35 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
     out.push({
       id: 'gap',
       q: `Why is ${g.name}’s commit ${money(g.gap)} above the AI?`,
-      answer: () => ({
-        text: `${countWord(g.deals.length)} deal${g.deals.length > 1 ? 's' : ''} on ${g.name}’s team ${g.deals.length > 1 ? 'are' : 'is'} in commit and the AI disagrees. ${g.deals
-          .slice(0, 3)
-          .map(
-            (s) =>
-              `[[${s.deal.id}]] (${money(s.amount)}): ${s.calls.ai?.reason ?? `the AI has it at ${s.calls.ai?.category === 'best' ? 'best case' : 'pipeline'}.`}`,
-          )
-          .join(' ')}`,
-        sources: ['Manager and AI forecast categories, today', 'AI reasoning on each deal'],
-      }),
+      answer: () => {
+        const shown = g.deals.slice(0, 3)
+        const gaps: Gap[] = [
+          ...staleGaps(
+            shown.map((s) => s.deal.id),
+            day,
+          ),
+          ...(shown.some((s) => !s.calls.ai?.reason)
+            ? [
+                {
+                  text: `I can’t see why ${g.name}’s team called some of these commit. No note was logged.`,
+                  who: g.name,
+                },
+              ]
+            : []),
+        ]
+        return {
+          text: `${countWord(g.deals.length)} deal${g.deals.length > 1 ? 's' : ''} on ${g.name}’s team ${g.deals.length > 1 ? 'are' : 'is'} in commit and the AI disagrees. ${g.deals
+            .slice(0, 3)
+            .map(
+              (s) =>
+                `[[${s.deal.id}]] (${money(s.amount)}): ${s.calls.ai?.reason ?? `the AI has it at ${s.calls.ai?.category === 'best' ? 'best case' : 'pipeline'}.`}`,
+            )
+            .join(' ')}`,
+          sources: ['Manager and AI forecast categories, today', 'AI reasoning on each deal'],
+          confidence: sure(gaps),
+          gaps,
+        }
+      },
     })
   }
 
@@ -187,6 +257,12 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
                 .join(' ')}${heldBack ? ` ${countWord(heldBack)} small changes held back.` : ''}`
             : 'Nothing material has moved since the call.',
           sources: [`Every commit change from ${formatDay(since)} to ${formatDay(day)}`],
+          confidence: 'High',
+          gaps: [
+            {
+              text: 'This only sees changes logged in the CRM. Anything said on a call but not entered is missing.',
+            },
+          ],
         }
       },
     })
@@ -195,15 +271,33 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
     out.push({
       id: 'plan',
       q: `What gets us from ${money(l.asIs)} to plan?`,
-      answer: () => ({
-        text: l.moves.length
-          ? `${countWord(l.moves.length)} moves worth ${money(l.lift)}: ${list(l.moves.map((m) => m.deal.id))}. Made together, they land the quarter at ${money(l.withMoves)}${l.withMoves >= QUOTA ? ', above plan.' : `, still ${money(QUOTA - l.withMoves)} short.`}`
-          : `No VP moves are open. The landing is ${money(l.asIs)} against a ${money(QUOTA)} plan.`,
-        sources: [
-          'AI forecast today',
-          'Deals where the next step needs VP authority or an exec contact',
-        ],
-      }),
+      answer: () => {
+        const stale = dataHealth(day, decisions).filter((h) => h.issue.startsWith('In commit'))
+        const staleValue = stale.reduce(
+          (t, h) =>
+            t + (snapshots(day, decisions).find((s) => s.deal.id === h.dealId)?.amount ?? 0),
+          0,
+        )
+        const gaps: Gap[] = stale.length
+          ? [
+              {
+                text: `${countWord(stale.length)} commit deals worth ${money(staleValue)} have no buyer activity in a month, so the landing could be high by up to that much.`,
+                who: 'Kai in RevOps',
+              },
+            ]
+          : []
+        return {
+          text: l.moves.length
+            ? `${countWord(l.moves.length)} moves worth ${money(l.lift)}: ${list(l.moves.map((m) => m.deal.id))}. Made together, they land the quarter at ${money(l.withMoves)}${l.withMoves >= QUOTA ? ', above plan.' : `, still ${money(QUOTA - l.withMoves)} short.`}`
+            : `No VP moves are open. The landing is ${money(l.asIs)} against a ${money(QUOTA)} plan.`,
+          sources: [
+            'AI forecast today',
+            'Deals where the next step needs VP authority or an exec contact',
+          ],
+          confidence: sure(gaps),
+          gaps,
+        }
+      },
     })
   }
 
@@ -219,6 +313,15 @@ export function suggestionsFor(day: Day, decisions: readonly VpDecision[]): Sugg
           ? `${list(quiet.map((h) => h.dealId))} ${quiet.length > 1 ? 'have' : 'has'} had no buyer activity for a month or more. Going quiet after a good call was behind four of last quarter’s slips.`
           : 'None right now. Every commit deal has recent buyer activity.',
         sources: ['Email and calendar activity on commit deals', 'Q4 FY26 slip analysis'],
+        confidence: 'Medium',
+        gaps: [
+          {
+            text: 'Quiet in the CRM isn’t always quiet with the buyer. Texts and calls from a rep’s phone don’t show up here.',
+            who: quiet[0]
+              ? firstName(DEALS.find((d) => d.id === quiet[0]!.dealId)!.ownerId)
+              : undefined,
+          },
+        ],
       }
     },
   })

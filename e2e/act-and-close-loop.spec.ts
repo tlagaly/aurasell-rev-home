@@ -115,6 +115,8 @@ test.describe('Ask the data', () => {
     await ask.getByRole('button', { name: /What gets us from/ }).click()
     await expect(ask.getByText(/Three moves worth/)).toBeVisible()
     await expect(ask.getByText('Sources')).toBeVisible()
+    await expect(ask.getByText('What I can’t see')).toBeVisible()
+    await expect(ask.getByRole('button', { name: 'Ask Kai in RevOps' })).toBeVisible()
     await ask.getByLabel('Ask a question').fill('how do we reach plan')
     await ask.getByRole('button', { name: 'Ask', exact: true }).click()
     await expect(ask.getByText(/Closest question I can answer/)).toBeVisible()

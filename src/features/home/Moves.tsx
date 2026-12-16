@@ -207,6 +207,7 @@ function MoveRow({
 export function MoveWorkspace({ move }: { move: Move }) {
   const decide = useStore((s) => s.decide)
   const askFirst = useStore((s) => s.askFirst)
+  const showToast = useStore((s) => s.showToast)
   const { deal, spec } = move
   const lever = deal.hero!.lever!
   const owner = deal.ownerId
@@ -301,6 +302,23 @@ export function MoveWorkspace({ move }: { move: Move }) {
               </li>
             ))}
           </ul>
+          <div className="mt-2.5 flex items-start justify-between gap-3 rounded-xl border border-dashed border-caution/50 bg-caution-wash/30 p-3">
+            <p className="text-[13px] leading-snug text-ink-2">
+              <span className="block text-[11px] font-semibold tracking-wide text-caution uppercase">
+                What I can’t see
+              </span>
+              {spec.blindSpot.text}
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                showToast(`Asked ${spec.blindSpot.who}. Their answer will show up on this move.`)
+              }
+              className="shrink-0 rounded-full border border-line-2 bg-surface px-2.5 py-1 text-xs font-semibold text-ink hover:bg-canvas"
+            >
+              Ask {spec.blindSpot.who}
+            </button>
+          </div>
           {wrong.length ? (
             <p className="mt-3 text-[13px] text-ink-2">
               Corrections go on the deal. The move counts as less certain until the buyer confirms.

@@ -15,6 +15,7 @@ type Asked = { q: string; s: Suggestion | null; typed: boolean }
 export function AskCard() {
   const day = useStore((s) => s.day)
   const decisions = useStore((s) => s.decisions)
+  const showToast = useStore((s) => s.showToast)
   const options = useMemo(() => suggestionsFor(day, decisions), [day, decisions])
   const [asked, setAsked] = useState<Asked | null>(null)
   const [text, setText] = useState('')
@@ -79,6 +80,51 @@ export function AskCard() {
                 <p className="mt-2 font-serif text-[15.5px] leading-[1.55] text-ink">
                   <RichText text={answer.text} />
                 </p>
+                <p className="mt-2 text-xs text-ink-3">
+                  Confidence:{' '}
+                  <span
+                    className={cx(
+                      'font-semibold',
+                      answer.confidence === 'High'
+                        ? 'text-up'
+                        : answer.confidence === 'Medium'
+                          ? 'text-caution'
+                          : 'text-down',
+                    )}
+                  >
+                    {answer.confidence}
+                  </span>
+                </p>
+                {answer.gaps.length ? (
+                  <div className="mt-3 rounded-lg border border-caution/30 bg-caution-wash/40 p-3">
+                    <p className="text-[11px] font-semibold tracking-wide text-caution uppercase">
+                      What I can’t see
+                    </p>
+                    <ul className="mt-1.5 space-y-2">
+                      {answer.gaps.map((g) => (
+                        <li
+                          key={g.text}
+                          className="flex items-start justify-between gap-3 text-[13px] text-ink-2"
+                        >
+                          <span>
+                            <RichText text={g.text} />
+                          </span>
+                          {g.who ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                showToast(`Asked ${g.who}. Their answer will update this.`)
+                              }
+                              className="shrink-0 rounded-full border border-line-2 bg-surface px-2.5 py-1 text-xs font-semibold text-ink hover:bg-canvas"
+                            >
+                              Ask {g.who}
+                            </button>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
                 <p className="mt-3 text-[11px] font-semibold tracking-wide text-ink-3 uppercase">
                   Sources
                 </p>

@@ -20,6 +20,7 @@ describe('ask the data', () => {
         const a = s.answer()
         expect(a.text.length).toBeGreaterThan(20)
         expect(a.sources.length).toBeGreaterThan(0)
+        expect(['High', 'Medium', 'Low']).toContain(a.confidence)
       }
   })
 
@@ -27,5 +28,13 @@ describe('ask the data', () => {
     const opts = suggestionsFor(71, [])
     expect(matchQuestion('how do we get to plan', opts)?.id).toBe('plan')
     expect(matchQuestion('weather tomorrow', opts)).toBeNull()
+  })
+  it('says what it can’t see instead of sounding sure', () => {
+    const plan = suggestionsFor(71, [])
+      .find((s) => s.id === 'plan')!
+      .answer()
+    expect(plan.gaps[0]?.text).toMatch(/could be high/)
+    expect(plan.gaps[0]?.who).toBe('Kai in RevOps')
+    expect(plan.confidence).not.toBe('High')
   })
 })

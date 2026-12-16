@@ -9,7 +9,7 @@ import {
   weekOf,
 } from '../../data/calendar'
 import { dealById } from '../../data/dataset'
-import { trajectory } from '../../data/forecast'
+import { dataHealth, snapshots, trajectory } from '../../data/forecast'
 import { arcHeadline, landing } from '../../data/moves'
 import { countWord, money } from '../../lib/format'
 import { useStore } from '../../state/store'
@@ -26,6 +26,16 @@ export function ArcBand() {
   const head = useMemo(() => arcHeadline(day, decisions), [day, decisions])
   const l = useMemo(() => landing(day, decisions), [day, decisions])
   const after = day > QUARTER_DAYS
+  const stale = useMemo(() => {
+    const ids = new Set(
+      dataHealth(day, decisions)
+        .filter((h) => h.issue.startsWith('In commit'))
+        .map((h) => h.dealId),
+    )
+    return snapshots(day, decisions)
+      .filter((s) => ids.has(s.deal.id))
+      .reduce((t, s) => t + s.amount, 0)
+  }, [day, decisions])
   const { label, cue } = PHASES.find((p) => p.id === phase)!
 
   return (
@@ -77,6 +87,12 @@ export function ArcBand() {
                   ? `As it stands, then with ${countWord(l.moves.length).toLowerCase()} move${l.moves.length > 1 ? 's' : ''}.`
                   : `Plan is ${money(l.quota)}.`}
             </p>
+            {!after && stale > 0 ? (
+              <p className="mt-1 text-xs text-glow/90">
+                {money(stale)} of commit has gone a month without buyer activity. Treat this as
+                high.
+              </p>
+            ) : null}
           </div>
         </div>
 
