@@ -19,6 +19,8 @@ export interface Stop {
   closeDay: Day
   kind: StopKind
   move?: Move
+  /** The move's number in Start here, from 1. */
+  rank?: number
 }
 
 export interface Lane {
@@ -47,7 +49,9 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
   const d = Math.min(day, QUARTER_DAYS)
   const snaps = snapshots(d, decisions)
   const quiet = new Set(dataHealth(d, decisions).map((h) => h.dealId))
-  const moves = new Map(movesFor(day, decisions).map((m) => [m.deal.id, m]))
+  const list = movesFor(day, decisions)
+  const moves = new Map(list.map((m) => [m.deal.id, m]))
+  const rankOf = new Map(list.map((m, i) => [m.deal.id, i + 1]))
   const decided = new Set(decisions.map((x) => x.dealId))
 
   return MANAGERS.map((m) => {
@@ -82,6 +86,7 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
         closeDay: Math.max(day, s.closeDay),
         kind,
         move: moves.get(s.deal.id),
+        rank: rankOf.get(s.deal.id),
       }))
     const onRoad = open
       .filter((s) => s.calls.ai?.category === 'commit' || s.calls.ai?.category === 'best')

@@ -13,6 +13,7 @@ import { dataHealth, snapshots, trajectory } from '../../data/forecast'
 import { arcHeadline, landing } from '../../data/moves'
 import { countWord, money } from '../../lib/format'
 import { useStore } from '../../state/store'
+import { StartHere } from './StartHere'
 
 /**
  * The frame of the home: the quarter as one arc. Where it's been, where it lands as it
@@ -95,6 +96,7 @@ export function ArcBand() {
             ) : null}
           </div>
         </div>
+        <StartHere />
 
         <ArcChart />
       </div>

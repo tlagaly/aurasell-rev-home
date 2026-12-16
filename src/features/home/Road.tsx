@@ -12,7 +12,7 @@ import {
   type Placed,
   type Stop,
 } from '../../data/road'
-import { countWord, cx, money } from '../../lib/format'
+import { cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { AskCard } from './AskCard'
 import { MoveWorkspace } from './MoveWorkspace'
@@ -66,7 +66,7 @@ export function Road() {
             <h2 className="font-serif text-[24px] leading-tight">The road to Mar 31</h2>
             <p className="mt-1 text-[13px] text-night-ink">
               {moves.length
-                ? `A lane per manager. ${countWord(moves.length)} ${moves.length > 1 ? 'deals glow' : 'deal glows'}: only a VP can move ${moves.length > 1 ? 'them' : 'it'}, worth ${money(lift)}.`
+                ? `A lane per manager. The numbered ${moves.length > 1 ? 'deals are' : 'deal is'} yours to move, worth ${money(lift)}. Everything else is the managers’.`
                 : 'A lane per manager. Nothing needs a VP today. The managers have it.'}
             </p>
           </div>
@@ -260,7 +260,7 @@ function StopMark({
         <button
           type="button"
           aria-expanded={open}
-          aria-label={`Shape this move: ${verb}, ${stop.account}, ${money(stop.amount)}`}
+          aria-label={`Shape this move: ${verb}, ${stop.account}, ${money(stop.amount)}${stop.rank ? `, number ${stop.rank}` : ''}`}
           onClick={() => openMove(open ? null : stop.id)}
           className={cx(
             'absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 bg-[#2a2350] text-[11px] font-bold text-white shadow-[0_0_24px_rgb(139_115_255/0.55)] transition-transform duration-[var(--dur-fast)] hover:scale-105',
@@ -269,6 +269,14 @@ function StopMark({
           style={{ width: r * 2, height: r * 2 }}
         >
           {money(stop.amount)}
+          {stop.rank ? (
+            <span
+              aria-hidden
+              className="absolute -top-1.5 -left-1.5 grid h-5 w-5 place-items-center rounded-full bg-glow text-[11px] font-bold text-night"
+            >
+              {stop.rank}
+            </span>
+          ) : null}
         </button>
       </li>
     )

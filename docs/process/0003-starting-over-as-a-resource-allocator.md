@@ -74,3 +74,7 @@ Tyler's next read: the home was still thinking in widgets and cards. He asked fo
 - **AI's role.** Mocked two models as static images first (the road, and the team around her) rather than building both. Tyler picked the road on a decision card.
 - **What changed.** The cards under the arc became one surface: a lane per manager, deals placed by close date, the finish line at Mar 31, Q2 in view. Moves glow and open in place. Gaps sit "off the road" with a person to ask. See ADR 0005.
 - **Guardrails.** The axe check caught low-contrast tick labels on the dark road. A unit test pins the layout so dots on the same day don't stack.
+
+## One place to start
+
+Tyler loved the road as a picture but said the pieces felt disparate, and at a glance he couldn't tell what to do. The fix ties them together with one numbered line under the headline: "Start here", then the moves as 1, 2, 3. The same numbers sit on the glowing dots on the road, and picking one opens it there. With no move to make, the line points at the one thing the phase says to look at first. Persona-agent tests are running in parallel and may change this.

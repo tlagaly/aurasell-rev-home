@@ -125,4 +125,15 @@ test.describe('Ask the data', () => {
       results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
     ).toEqual([])
   })
+
+  test('start here numbers the moves and opens one on the road', async ({ page }) => {
+    await page.goto('./prototype?mode=explore&day=71')
+    const start = page.getByRole('navigation', { name: 'Start here' })
+    await expect(start.getByRole('button')).toHaveCount(3)
+    await start.getByRole('button', { name: /Halden/ }).click()
+    await expect(page.getByText('Is this right?')).toBeVisible()
+    await expect(
+      page.getByRole('button', { name: /Shape this move: .*Halden.*number 1/ }),
+    ).toHaveAttribute('aria-expanded', 'true')
+  })
 })
