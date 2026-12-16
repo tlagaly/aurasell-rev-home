@@ -175,6 +175,9 @@ function Legend() {
       <li className="flex items-center gap-2">
         <span className="h-3 w-3 rounded-full border-2 border-glow bg-[#2a2350]" /> Needs Maya
       </li>
+      <li className="flex items-center gap-2" data-note="disagree">
+        <HalfDot /> Rep says commit, the AI doesn’t
+      </li>
       <li>↑ ↓ moved since the last forecast call</li>
       <li className="flex items-center gap-2">
         <span className="relative h-1 w-6 rounded-full bg-[#7fd3b0]">
@@ -258,6 +261,19 @@ function LaneRow({
         </ul>
       </div>
     </>
+  )
+}
+
+const DISPUTED = ', the rep says commit and the AI doesn’t'
+/** Half filled: the rep's commit on the left, the AI's doubt on the right. */
+const HALF = 'linear-gradient(90deg, #e9e6ff 50%, transparent 50%)'
+
+function HalfDot() {
+  return (
+    <span
+      className="block h-3 w-3 rounded-full border-[1.5px] border-[#e9e6ff]"
+      style={{ background: `${HALF}, var(--color-night)` }}
+    />
   )
 }
 
@@ -363,7 +379,7 @@ function StopMark({
         <button
           type="button"
           aria-expanded={open}
-          aria-label={`Shape this move: ${verb}, ${stop.account}, ${money(stop.amount)}${stop.rank ? `, number ${stop.rank}` : ''}`}
+          aria-label={`Shape this move: ${verb}, ${stop.account}, ${money(stop.amount)}${stop.rank ? `, number ${stop.rank}` : ''}${stop.disputed ? DISPUTED : ''}`}
           onClick={() => openMove(open ? null : stop.id)}
           className={cx(
             'absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 bg-[#2a2350] text-[11px] font-bold text-white shadow-[0_0_24px_rgb(139_115_255/0.55)] transition-transform duration-[var(--dur-fast)] hover:scale-105',
@@ -372,6 +388,11 @@ function StopMark({
           style={{ width: r * 2, height: r * 2 }}
         >
           {money(stop.amount)}
+          {stop.disputed ? (
+            <span aria-hidden className="absolute -right-1 -bottom-1">
+              <HalfDot />
+            </span>
+          ) : null}
           {stop.rank ? (
             <span
               aria-hidden
@@ -400,12 +421,18 @@ function StopMark({
       <button
         type="button"
         onClick={() => openDeal(stop.id)}
-        aria-label={`${stop.account}, ${money(stop.amount)}, closes ${formatDay(stop.closeDay)}${stop.kind === 'quiet' ? ', in commit with no buyer reply in a month, may be dead' : ''}${stop.kind === 'slipped' ? ', slipped out of this quarter' : ''}${stop.moved ? `, moved ${stop.moved === 'up' ? 'up' : 'down'} since the last forecast call` : ''}${stop.kind === 'decided' ? ', you made a move' : ''}`}
+        aria-label={`${stop.account}, ${money(stop.amount)}, closes ${formatDay(stop.closeDay)}${stop.kind === 'quiet' ? ', in commit with no buyer reply in a month, may be dead' : ''}${stop.kind === 'slipped' ? ', slipped out of this quarter' : ''}${stop.moved ? `, moved ${stop.moved === 'up' ? 'up' : 'down'} since the last forecast call` : ''}${stop.kind === 'decided' ? ', you made a move' : ''}${stop.disputed ? DISPUTED : ''}`}
         className={cx(
           'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] transition-transform duration-[var(--dur-fast)] hover:scale-110',
           ring,
         )}
-        style={{ width: r * 2, height: r * 2 }}
+        style={{
+          width: r * 2,
+          height: r * 2,
+          ...(stop.disputed && stop.kind === 'best'
+            ? { background: HALF, borderColor: '#e9e6ff' }
+            : {}),
+        }}
         title={stop.account}
       />
       {place.label ? (
