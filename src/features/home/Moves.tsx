@@ -5,7 +5,7 @@ import { dealById } from '../../data/dataset'
 import { RESOURCE, movesFor, unblocks, type Move } from '../../data/moves'
 import { firstName, managerOf } from '../../data/people'
 import { snapshot } from '../../data/replay'
-import { cx, money } from '../../lib/format'
+import { countWord, cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
 
 type Check = 'right' | 'unsure' | 'wrong'
@@ -31,8 +31,8 @@ export function MovesPanel() {
         </h2>
         <p className="text-[13px] text-ink-2">
           {moves.length
-            ? `${moves.length} move${moves.length > 1 ? 's' : ''} worth ${money(lift)}. Your managers have the rest.`
-            : 'Nothing needs your title or authority right now.'}
+            ? `Only a VP can make ${moves.length > 1 ? 'these' : 'this one'}. Worth ${money(lift)} if ${moves.length > 1 ? 'they land' : 'it lands'}.`
+            : 'Nothing needs a VP today. The managers have it.'}
         </p>
       </header>
 
@@ -50,7 +50,7 @@ export function MovesPanel() {
 
       {people.length ? (
         <div className="mt-6">
-          <h3 className="px-1 text-[13px] font-semibold text-ink">Your people</h3>
+          <h3 className="px-1 text-[13px] font-semibold text-ink">Help the team</h3>
           <ul className="mt-2 grid gap-2">
             {people.map((u) => (
               <li
@@ -59,14 +59,14 @@ export function MovesPanel() {
                 className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--radius-card)] border border-line bg-surface px-4 py-3"
               >
                 <span className="rounded-full bg-caution-wash px-2.5 py-1 text-[11px] font-semibold text-caution">
-                  Data
+                  Data gap
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[14px] font-semibold">{u.title}</span>
                   <span className="block text-[13px] text-ink-2">
                     {u.managers.length > 2
-                      ? `Across ${u.managers.length} teams`
-                      : `${u.managers.join(' and ')}’s team${u.managers.length > 1 ? 's' : ''}`}
+                      ? `Spread across ${countWord(u.managers.length).toLowerCase()} teams`
+                      : `On ${u.managers.join(' and ')}’s team${u.managers.length > 1 ? 's' : ''}`}
                     . {u.ask}.
                   </span>
                 </span>
@@ -87,7 +87,7 @@ function AskButton({ label, who }: { label: string; who: string }) {
   return (
     <button
       type="button"
-      onClick={() => showToast(`Asked ${who}. You’ll see what they find here.`)}
+      onClick={() => showToast(`Asked ${who}. Their answer will show up here.`)}
       className="rounded-full border border-line-2 px-3.5 py-1.5 text-[13px] font-semibold text-ink hover:bg-canvas"
     >
       {label}
@@ -145,14 +145,14 @@ function MoveRow({
               {deal.account}
             </button>
             <span className="text-[13px] text-ink-3">
-              {firstName(owner)}, {managerOf(owner).name.split(' ')[0]}’s team · closes{' '}
-              {formatDay(snap.closeDay)}
+              {firstName(owner)}’s deal on {managerOf(owner).name.split(' ')[0]}’s team. Closes{' '}
+              {formatDay(snap.closeDay)}.
             </span>
           </div>
           <p className="mt-1.5 text-[14px] leading-snug text-ink-2">{lever.why}</p>
           {askedOn != null ? (
             <p className="mt-1.5 text-[13px] text-caution">
-              Waiting on {firstName(owner)} to confirm the evidence · asked {formatDay(askedOn)}
+              Waiting on {firstName(owner)} to confirm. Asked {formatDay(askedOn)}.
             </p>
           ) : null}
         </div>
@@ -234,9 +234,9 @@ export function MoveWorkspace({ move }: { move: Move }) {
       <div className="grid gap-6 @2xl:grid-cols-[1fr_1.15fr]">
         <div data-note="assumptions" className="min-w-0">
           <StepLabel n={1} done={allChecked}>
-            Check what I assumed{' '}
+            Is this right?{' '}
             <span className="font-normal text-ink-3">
-              · {checked} of {spec.assumptions.length}
+              {checked} of {spec.assumptions.length} checked
             </span>
           </StepLabel>
           <ul className="mt-3 grid gap-2.5">
@@ -294,15 +294,14 @@ export function MoveWorkspace({ move }: { move: Move }) {
           </ul>
           {wrong.length ? (
             <p className="mt-3 text-[13px] text-ink-2">
-              I’ll log your correction on the deal and count this move as less certain until the
-              buyer confirms.
+              Corrections go on the deal. The move counts as less certain until the buyer confirms.
             </p>
           ) : null}
         </div>
 
         <div className="min-w-0">
           <StepLabel n={2} done={false}>
-            Shape the move
+            Choose how
           </StepLabel>
           <div data-note="options" className="mt-3 grid gap-3">
             {spec.options.map((o) => (
@@ -351,7 +350,7 @@ export function MoveWorkspace({ move }: { move: Move }) {
                 }}
                 className="h-4 w-4 accent-[var(--color-ai)]"
               />
-              Go through {mgr}, so I’m not working around their team
+              Loop in {mgr}
             </label>
           </div>
 
@@ -370,7 +369,7 @@ export function MoveWorkspace({ move }: { move: Move }) {
                   Back to my draft
                 </button>
               ) : (
-                <span>Drafted by Aurasell AI · updates as you shape it</span>
+                <span>Drafted by Aurasell AI. It follows your choices.</span>
               )}
             </div>
             <textarea
@@ -384,17 +383,17 @@ export function MoveWorkspace({ move }: { move: Move }) {
 
           <div data-note="reason" className="mt-3">
             <StepLabel n={3} done={reason.trim().length > 0}>
-              Why you’re doing it
+              Why it matters
             </StepLabel>
             <input
-              aria-label="Your reason, one line"
+              aria-label="Reason, one line"
               placeholder={lever.hint}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               className="mt-2 w-full rounded-lg border border-line-2 bg-surface px-3 py-2 text-[14px] outline-none focus:border-ai"
             />
             <p className="mt-1 text-xs text-ink-3">
-              Kept with the deal. I’ll check back in six days and tell you if it worked.
+              Saved with the deal. In six days you’ll see whether it worked.
             </p>
           </div>
 

@@ -29,8 +29,8 @@ describe('moves', () => {
 
   it('says it in one sentence, with the part that needs her split out', () => {
     expect(arcHeadline(71, [])).toEqual({
-      before: 'You’re on track for $13.0M. ',
-      emph: '3 moves from you',
+      before: 'Landing at $13.0M. ',
+      emph: 'Three moves',
       after: ' get it to $14.1M.',
     })
     expect(arcHeadline(92, []).before).toMatch(/^The quarter closed at \$13\.0M/)

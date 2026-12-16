@@ -6,7 +6,7 @@ test.describe('Act on a deal and close the loop', () => {
     await page.goto('./prototype?mode=explore&day=71')
     const moves = page.locator('[data-note="moves"]')
     await expect(moves.getByText('Brightwater Logistics')).toBeVisible()
-    await expect(page.getByText(/3 moves from you/)).toBeVisible()
+    await expect(page.getByText(/Three moves/).first()).toBeVisible()
 
     const row = moves.locator('li', { hasText: 'Brightwater Logistics' }).first()
     await row.getByRole('button', { name: 'Shape this move' }).click()
@@ -24,7 +24,7 @@ test.describe('Act on a deal and close the loop', () => {
     await shape.getByRole('button', { name: /Me and Victor/ }).click()
     await expect(shape.getByLabel('Message draft')).toHaveValue(/Victor, our CRO/)
 
-    await shape.getByLabel('Your reason, one line').fill('CFO has never met us.')
+    await shape.getByLabel('Reason, one line').fill('CFO has never met us.')
     await send.click()
     await expect(
       page.getByText('Decision logged with your reason.', { exact: false }),
@@ -67,7 +67,7 @@ test.describe('Act on a deal and close the loop', () => {
     await groups[1]!.getByRole('radio', { name: 'Wrong' }).click()
     await shape.getByLabel("What's actually true?").fill('They met once in January')
     await groups[2]!.getByRole('radio', { name: 'Right' }).click()
-    await shape.getByLabel('Your reason, one line').fill('Lawyers should just talk.')
+    await shape.getByLabel('Reason, one line').fill('Lawyers should just talk.')
     await shape.getByRole('button', { name: 'Send to Elena' }).click()
     await expect(
       page.locator('[data-note="decisions"]').getByText(/They met once in January/),

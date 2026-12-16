@@ -50,7 +50,7 @@ export const NOTES: Note[] = [
   },
   {
     id: 'health',
-    title: 'Unblock your people, not their deals',
+    title: 'Unblock the team, not their deals',
     body: '"Every month before our forecast review it’s the same ritual: pull the report, don’t trust it, spend half a day fixing the same handful of things." Stale commits show up as a count and an ask for RevOps, not as a list of deals for the VP to chase.',
     principle: 'Resource allocator',
     evidence: 'Observed',

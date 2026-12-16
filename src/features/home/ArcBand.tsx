@@ -11,7 +11,7 @@ import {
 import { dealById } from '../../data/dataset'
 import { trajectory } from '../../data/forecast'
 import { arcHeadline, landing } from '../../data/moves'
-import { money } from '../../lib/format'
+import { countWord, money } from '../../lib/format'
 import { useStore } from '../../state/store'
 
 /**
@@ -26,7 +26,7 @@ export function ArcBand() {
   const head = useMemo(() => arcHeadline(day, decisions), [day, decisions])
   const l = useMemo(() => landing(day, decisions), [day, decisions])
   const after = day > QUARTER_DAYS
-  const { label, asks } = PHASES.find((p) => p.id === phase)!
+  const { label, cue } = PHASES.find((p) => p.id === phase)!
 
   return (
     <section
@@ -42,10 +42,10 @@ export function ArcBand() {
         <p data-note="phase" className="text-[12px] text-night-ink">
           <span className="font-semibold tracking-[0.12em] text-glow uppercase">{label}</span>
           <span className="mx-2 text-night-dim">·</span>
-          {asks}
+          {cue}
           <span className="mx-2 text-night-dim">·</span>
           <span className="num">
-            {after ? 'Quarter closed Mar 31' : `Week ${weekOf(day)}, ${daysLeft(day)} days left`}
+            {after ? 'Quarter closed Mar 31' : `Week ${weekOf(day)} · ${daysLeft(day)} days left`}
           </span>
         </p>
 
@@ -59,7 +59,7 @@ export function ArcBand() {
           </h1>
           <div data-note="number" className="text-right">
             <p className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
-              {after ? 'Closed won' : 'Where you’ll land'}
+              {after ? 'Closed won' : 'Landing'}
             </p>
             <p className="num mt-1 text-[clamp(30px,3.6cqw,46px)] leading-none font-semibold tracking-[-0.02em]">
               {money(after ? l.won : l.asIs)}
@@ -72,10 +72,10 @@ export function ArcBand() {
             </p>
             <p className="mt-1.5 text-xs text-night-ink">
               {after
-                ? `against a ${money(l.quota)} plan`
+                ? `Plan was ${money(l.quota)}.`
                 : l.lift > 0
-                  ? `as it stands, and with your ${l.moves.length} move${l.moves.length > 1 ? 's' : ''}`
-                  : `as it stands, against a ${money(l.quota)} plan`}
+                  ? `As it stands, then with ${countWord(l.moves.length).toLowerCase()} move${l.moves.length > 1 ? 's' : ''}.`
+                  : `Plan is ${money(l.quota)}.`}
             </p>
           </div>
         </div>
@@ -130,7 +130,7 @@ function ArcChart() {
         width={W}
         height={H}
         role="img"
-        aria-label={`Closed won so far ${money(last.won)}. Projected landing ${money(l.asIs)}${l.lift ? `, or ${money(l.withMoves)} with your moves` : ''}, against a ${money(l.quota)} plan.`}
+        aria-label={`Closed won so far ${money(last.won)}. Projected landing ${money(l.asIs)}${l.lift ? `, or ${money(l.withMoves)} with the moves` : ''}, against a ${money(l.quota)} plan.`}
       >
         <defs>
           <linearGradient id="arc-won" x1="0" y1="0" x2="0" y2="1">
@@ -264,7 +264,7 @@ function ArcChart() {
                     fontSize="12"
                     fontWeight="600"
                   >
-                    {money(l.withMoves)} with your moves
+                    {money(l.withMoves)} with the moves
                   </text>
                 ) : null}
               </g>
@@ -282,7 +282,7 @@ function ArcChart() {
               className="cursor-pointer"
               onClick={() => openDeal(d.dealId)}
               role="button"
-              aria-label={`Your move on ${deal.account}, ${formatDay(d.day)}`}
+              aria-label={`Move on ${deal.account}, ${formatDay(d.day)}`}
             >
               <line
                 x1={X(d.day)}
@@ -328,7 +328,7 @@ function ArcChart() {
           <span className="h-0.5 w-4 bg-ai-2" /> Aurasell AI forecast
         </li>
         <li className="flex items-center gap-2">
-          <span className="w-4 border-t border-dashed border-night-ink" /> Your calls
+          <span className="w-4 border-t border-dashed border-night-ink" /> Maya’s calls
         </li>
       </ul>
     </div>

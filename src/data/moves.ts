@@ -11,14 +11,15 @@ import { PHASE_START, QUARTER_DAYS, QUOTA } from './calendar'
 import { commitOf, dataHealth, totals } from './forecast'
 import { firstName, managerOf } from './people'
 import type { Day, Deal, DealSnapshot, Lever, VpDecision } from './types'
+import { countWord } from '../lib/format'
 
 /** What the VP spends on a move. */
 export type Resource = 'title' | 'authority' | 'unblock'
 
 export const RESOURCE: Record<Resource, { label: string; blurb: string }> = {
-  title: { label: 'Your title', blurb: 'An exec-to-exec conversation only you can open' },
-  authority: { label: 'Your authority', blurb: 'A price or terms call only you can make' },
-  unblock: { label: 'Unblock', blurb: 'Get two teams talking so the deal can move' },
+  title: { label: 'Open a door', blurb: 'An exec-to-exec conversation only a VP can open' },
+  authority: { label: 'Make the call', blurb: 'A price or terms decision only a VP can make' },
+  unblock: { label: 'Clear the path', blurb: 'Get two teams talking so the deal can move' },
 }
 
 export const RESOURCE_OF: Record<Lever, Resource> = {
@@ -62,7 +63,7 @@ export interface MoveSpec {
 export const MOVE_SPECS: Record<string, MoveSpec> = {
   halden: {
     from: 52,
-    to: 'Elena, your General Counsel',
+    to: 'Elena, General Counsel',
     assumptions: [
       {
         id: 'rounds',
@@ -258,7 +259,7 @@ export function unblocks(day: Day, decisions: readonly VpDecision[]) {
       id: 'stale-commits',
       who: 'Kai in RevOps',
       title: `${stale.length} commit deal${stale.length > 1 ? 's have' : ' has'} no buyer contact logged`,
-      ask: 'Ask Kai to check them with the managers before Thursday',
+      ask: `Kai in RevOps can check ${stale.length > 1 ? 'them' : 'it'} with the managers before Thursday`,
       owners: [...new Set(stale.map((s) => firstName(s.ownerId)))],
       managers: [...new Set(stale.map((s) => managerOf(s.ownerId).name.split(' ')[0]!))],
       dealIds: stale.map((s) => s.dealId),
@@ -283,30 +284,22 @@ export function arcHeadline(day: Day, decisions: readonly VpDecision[]) {
   if (n === 0) {
     const gap = QUOTA - l.asIs
     return gap > 0
-      ? {
-          before: `You’re on track for ${m(l.asIs)}, `,
-          emph: `${m(gap)} short`,
-          after: ' of plan.',
-        }
-      : {
-          before: `You’re on track for ${m(l.asIs)}. `,
-          emph: 'Nothing needs your weight',
-          after: ' today.',
-        }
+      ? { before: `Landing at ${m(l.asIs)}, `, emph: `${m(gap)} short`, after: ' of plan.' }
+      : { before: `Landing at ${m(l.asIs)}. `, emph: 'Nothing needs you', after: ' today.' }
   }
-  const moves = `${n} move${n > 1 ? 's' : ''} from you`
+  const moves = `${countWord(n)} move${n > 1 ? 's' : ''}`
   if (l.asIs >= QUOTA)
     return {
-      before: `You’re on track for ${m(l.asIs)}, above plan. `,
+      before: `Landing at ${m(l.asIs)}, above plan. `,
       emph: moves,
-      after: ` would add ${m(l.lift)} of cushion.`,
+      after: ` add ${m(l.lift)} of cushion.`,
     }
   return {
-    before: `You’re on track for ${m(l.asIs)}. `,
+    before: `Landing at ${m(l.asIs)}. `,
     emph: moves,
     after:
       l.withMoves >= QUOTA
         ? ` get it to ${m(l.withMoves)}.`
-        : ` get it to ${m(l.withMoves)}, still short of plan.`,
+        : ` get it to ${m(l.withMoves)}. Still short of plan.`,
   }
 }

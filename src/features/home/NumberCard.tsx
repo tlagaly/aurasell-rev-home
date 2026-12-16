@@ -13,8 +13,8 @@ function Track({ errors }: { errors: number[] }) {
   const worst = Math.max(...errors.map(Math.abs))
   const allHigh = errors.every((e) => e > 0)
   const text = allHigh
-    ? `runs ${Math.round(avg * 100)}% high`
-    : `within ${Math.round(worst * 100)}%`
+    ? `usually ${Math.round(avg * 100)}% high`
+    : `usually within ${Math.round(worst * 100)}%`
   const tone = worst <= 0.05 ? 'text-up' : worst <= 0.1 ? 'text-caution' : 'text-down'
   return <span className={cx('text-xs font-medium whitespace-nowrap', tone)}>{text}</span>
 }
@@ -38,7 +38,11 @@ export function NumberCard() {
     <Card note="callers">
       <CardHeader
         title="Who’s calling what"
-        meta={closed ? 'Final calls vs result' : 'Commit calls today, with track record'}
+        meta={
+          closed
+            ? 'Final calls against the result'
+            : 'Today’s commit, and how close each caller lands'
+        }
       />
       <div className="mx-5 mb-4 overflow-hidden rounded-xl border border-line">
         <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 bg-canvas px-3 py-1.5 text-[11px] font-medium text-ink-3">

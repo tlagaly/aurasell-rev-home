@@ -12,30 +12,34 @@ export const QUOTA = 14_000_000
 
 export type Phase = 'reset' | 'inspect' | 'close' | 'account'
 
-export const PHASES: { id: Phase; label: string; weeks: string; asks: string }[] = [
+export const PHASES: { id: Phase; label: string; weeks: string; asks: string; cue: string }[] = [
   {
     id: 'reset',
     label: 'Reset',
     weeks: 'Weeks 1-3',
     asks: 'What did we learn, and is there enough pipeline?',
+    cue: 'Learn and refill',
   },
   {
     id: 'inspect',
     label: 'Inspect',
     weeks: 'Weeks 4-9',
     asks: 'What changed, and where do my managers need help?',
+    cue: 'Find what changed',
   },
   {
     id: 'close',
     label: 'Close',
     weeks: 'Weeks 10-13',
     asks: 'Which deals can I personally help land?',
+    cue: 'Help land it',
   },
   {
     id: 'account',
     label: 'Account',
     weeks: 'After quarter end',
     asks: 'What happened, and how do I tell it upward?',
+    cue: 'Tell the story',
   },
 ]
 

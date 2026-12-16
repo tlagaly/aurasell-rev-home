@@ -17,3 +17,9 @@ export function pct(n: number, digits = 0): string {
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
 }
+
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
+/** Small counts read better as words: "Three moves", not "3 moves". */
+export function countWord(n: number): string {
+  return WORDS[n] ?? String(n)
+}

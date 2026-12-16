@@ -53,3 +53,16 @@ If any claim is marked Not sure, the main action changes to "Ask Marcus first," 
 
 - PR: feat(home): rebuild the home as a resource allocator
 - Screens: `img/resource-allocator-home.png`, `img/shape-the-move.png`, `img/direction-*.png`
+
+## Copy pass, same night
+
+Tyler's read of the preview: better, but the copy leaned on "your day" and "your managers", and a lot of lines felt clipped. His ask was to say less, say it whole, and make it easy to recall.
+
+What changed:
+
+- The headline is one sentence with a number in it: "Landing at $13.0M. Three moves get it to $14.1M."
+- Each phase gets a two or three word cue instead of a question: Learn and refill, Find what changed, Help land it, Tell the story.
+- The three kinds of move are verbs you can remember: Open a door (her title), Make the call (her authority), Clear the path (unblock).
+- The move workspace reads as three plain questions: Is this right? Choose how. Why it matters.
+- Fragments with dots between them became short sentences ("Diego's deal on Priya's team. Closes Mar 29.").
+- "Your" only stays where it is actually about Maya.
