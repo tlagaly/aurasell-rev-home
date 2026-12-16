@@ -123,6 +123,10 @@ const PRINCIPLES = [
     'Proactive, not reactive',
     'Tell the VP what’s drifting before the forecast call, instead of waiting for them to dig.',
   ],
+  [
+    'Honest about gaps',
+    'Say what the data can’t see, how sure it is, and who could fill the gap. Never guess silently.',
+  ],
 ]
 
 export function PrinciplesPage() {
@@ -137,7 +141,7 @@ export function PrinciplesPage() {
           authority change an outcome, and where her people are stuck.
         </p>
         <p className="mt-3 text-[14px] leading-relaxed text-night-ink">
-          So the home is a resource allocator, framed by the quarter as one arc. The five principles
+          So the home is a resource allocator, framed by the quarter as one arc. The six principles
           below keep it honest.
         </p>
       </div>

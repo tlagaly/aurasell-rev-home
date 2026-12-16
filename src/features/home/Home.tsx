@@ -3,6 +3,7 @@ import { phaseOf, type Phase } from '../../data/calendar'
 import { useStore } from '../../state/store'
 import { AccountModule } from './AccountModule'
 import { ArcBand } from './ArcBand'
+import { AskCard } from './AskCard'
 import { BriefCard } from './BriefCard'
 import { InspectModule } from './InspectModule'
 import { MovesPanel } from './Moves'
@@ -48,6 +49,7 @@ export function Home() {
         </div>
         <div className="grid min-w-0 grid-cols-1 content-start gap-6 @4xl:col-span-5">
           <BriefCard />
+          <AskCard />
           <NumberCard />
         </div>
       </div>

@@ -59,6 +59,8 @@ export interface MoveSpec {
   checkFirst: string
   /** The last time a move like this was made, and what happened. Decisions with memory. */
   lastTime: string
+  /** What the AI can't see for this move, and who could fill it in. */
+  blindSpot: { text: string; who: string }
 }
 
 /** Hand-written for the story's deals. In the product these come from an agent's prep. */
@@ -116,6 +118,10 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     checkFirst:
       'Diego, before I ask Elena to call their GC: has Halden actually said 2x fees would work, or is that our read?',
     lastTime: 'Last time: Elena settled a cap with Corrigan’s GC in one call. Signed 6 days later.',
+    blindSpot: {
+      text: 'I only see our side of the redlines, not Halden’s internal notes.',
+      who: 'Diego',
+    },
   },
   brightwater: {
     from: 45,
@@ -169,6 +175,10 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     checkFirst:
       'Marcus, before I reach out to Ruth: do we have anything from Brightwater in writing that says budget is approved?',
     lastTime: 'Last time: a CFO call at Northwind in Q3. It closed 9 days later.',
+    blindSpot: {
+      text: 'I can’t see who else Brightwater is evaluating, or when their budget closes.',
+      who: 'Marcus',
+    },
   },
   orbital: {
     from: 60,
@@ -220,6 +230,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
     checkFirst:
       'Sofia, before I approve the discount: have you floated the two-year term with Orbital, or is that still our idea?',
     lastTime: 'Last time: 15% on a two-year term at Pinecrest held margin, and they renewed.',
+    blindSpot: { text: 'I can’t see the competing quote Orbital mentioned.', who: 'Sofia' },
   },
 }
 

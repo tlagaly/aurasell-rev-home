@@ -260,6 +260,15 @@ export interface HealthIssue {
   ageDays: number
 }
 
+/** Days since anyone other than the AI logged buyer activity on a deal. */
+export function quietDays(deal: Deal, day: Day): number {
+  const lastTouch = deal.events.reduce(
+    (m, e) => (e.day <= day && e.type !== 'call' && e.by !== 'ai' ? Math.max(m, e.day) : m),
+    -Infinity,
+  )
+  return day - Math.max(lastTouch, 0)
+}
+
 export function dataHealth(day: Day, decisions: readonly VpDecision[] = []): HealthIssue[] {
   const issues: HealthIssue[] = []
   for (const s of snapshots(day, decisions)) {
@@ -273,11 +282,7 @@ export function dataHealth(day: Day, decisions: readonly VpDecision[] = []): Hea
         ageDays: day - s.closeDay,
       })
     else if (s.calls.rep?.category === 'commit') {
-      const lastTouch = s.deal.events.reduce(
-        (m, e) => (e.day <= day && e.type !== 'call' && e.by !== 'ai' ? Math.max(m, e.day) : m),
-        -Infinity,
-      )
-      const quiet = day - Math.max(lastTouch, 0)
+      const quiet = quietDays(s.deal, day)
       if (quiet >= 30 && s.amount >= 100_000)
         issues.push({
           dealId: s.deal.id,
