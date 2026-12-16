@@ -7,3 +7,6 @@ test-results
 .env*
 !.env.example
 .DS_Store
+
+# persona panel screenshots (regenerate with tools/persona-panel/capture.mjs)
+tools/persona-panel/out*/
