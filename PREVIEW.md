@@ -9,3 +9,4 @@ In review now:
 
 - #32 Questions worth asking, in the page
 - #33 Four cards: brief, Worth asking, the bridge since the last call, who is calling what
+- #34 Aurasell look: light canvas, sans type, app nav, Ask Aurasell button
