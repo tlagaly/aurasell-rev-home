@@ -34,6 +34,8 @@ test.describe('Story and notes', () => {
 
   test('notes mode pins design rationale to the screen', async ({ page }) => {
     await page.goto('./prototype?mode=annotate&day=35')
+    // Pins show for what's on screen; the road sits below the fold.
+    await page.locator('[data-note="moves"]').scrollIntoViewIfNeeded()
     await page.getByRole('button', { name: /Design note \d+: The road to quarter end/ }).click()
     const note = page.getByRole('dialog', { name: 'The road to quarter end' })
     await expect(note.getByText('Observed')).toBeVisible()

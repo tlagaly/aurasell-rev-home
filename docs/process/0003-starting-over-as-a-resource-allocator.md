@@ -120,6 +120,6 @@ Clicking a move used to open the workspace under all the lanes. Tyler said it fe
 
 ![The move panel beside the road](img/move-panel.png)
 
-## Ask, always in reach
+## Ask, back in the page
 
-Tyler felt Ask was hidden at the bottom of the page. It's now a bar pinned to the bottom of the screen that stays put while you scroll and scan. The suggested questions sit right above the input, and an answer opens upward inside the bar with its confidence, what it can't see and its sources. Escape or the close button folds it away. The bar stays inside the page column, so it never covers the move panel.
+Tyler felt Ask was hidden at the bottom of the page. A first try pinned it as a floating bar, but it blended in, its width fought the layout, and the app already has a universal Ask Aurasell chat, so a second chat competed with it. The useful part was never the input box. It was the questions written from Maya's own numbers. So the questions now sit in the page, right above the road, as three tiles under "Worth asking today", each with its confidence. An answer opens in the side panel, the same place a move does, with what it can't see and its sources. A typed question hands off to Ask Aurasell instead of starting a second chat.
