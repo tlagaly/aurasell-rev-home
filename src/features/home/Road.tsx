@@ -135,7 +135,14 @@ export function Road() {
               Off the road
             </span>
             {people.map((u) => (
-              <OffRoad key={u.id} tag={u.tag} title={u.title} ask={u.ask} who={u.who} />
+              <OffRoad
+                key={u.id}
+                tag={u.tag}
+                title={u.title}
+                ask={u.ask}
+                who={u.who}
+                action={u.action}
+              />
             ))}
           </div>
         ) : null}
@@ -169,6 +176,12 @@ function Legend() {
         <span className="h-3 w-3 rounded-full border-2 border-glow bg-[#2a2350]" /> Needs Maya
       </li>
       <li>↑ ↓ moved since the last forecast call</li>
+      <li className="flex items-center gap-2">
+        <span className="relative h-1 w-6 rounded-full bg-[#7fd3b0]">
+          <span className="absolute -top-1 left-4 h-3 w-px bg-white/70" />
+        </span>
+        Q2 pipeline against today’s pace
+      </li>
       <li className="text-night-ink">Where = close date · size = amount</li>
     </ul>
   )
@@ -204,7 +217,7 @@ function LaneRow({
             {money(lane.quiet)} of commit gone quiet
           </span>
         ) : null}
-        <span className="mt-0.5 text-[11px] text-night-ink">{lane.calibration}</span>
+        <CallRecord calls={lane.calls} />
       </div>
       <div ref={measure} className="relative" style={{ height: LANE_H }}>
         <div
@@ -223,10 +236,10 @@ function LaneRow({
           aria-hidden
         />
         <div
-          className="absolute inset-y-3 right-0 flex flex-col justify-end rounded-r-2xl bg-gradient-to-r from-ai-2/15 to-transparent pb-1.5 pl-3 text-[11px] leading-tight text-night-ink"
+          className="absolute inset-y-3 right-0 flex flex-col justify-end rounded-r-2xl bg-gradient-to-r from-ai-2/15 to-transparent pr-3 pb-2 pl-3"
           style={{ left: `calc(${FINISH * 100}% + 8px)` }}
         >
-          Q2 pipeline <span className="num font-semibold text-white">{money(lane.nextQ)}</span>
+          <Q2Meter have={lane.nextQ} q2={lane.q2} />
         </div>
         <ul aria-label={`${lane.name}’s team`}>
           {lane.stops.map((s) => (
@@ -245,6 +258,76 @@ function LaneRow({
         </ul>
       </div>
     </>
+  )
+}
+
+const TREND: Record<Lane['calls']['trend'], string> = {
+  closer: 'getting closer',
+  steady: 'holding steady',
+  drifting: 'and climbing',
+  swings: 'swings both ways',
+}
+
+/** The manager's last four calls as dots above or below a zero line: a coaching signal. */
+function CallRecord({ calls }: { calls: Lane['calls'] }) {
+  const W = 30
+  const H = 22
+  const y = (e: number) => H / 2 - Math.max(-1, Math.min(1, e / 0.16)) * (H / 2 - 3)
+  const high = Math.round(calls.avg * 100)
+  return (
+    <span className="mt-1 flex items-center gap-2 text-[11px] leading-tight text-night-ink">
+      <svg width={W} height={H} className="shrink-0 overflow-visible" aria-hidden>
+        <line x1={0} x2={W} y1={H / 2} y2={H / 2} className="stroke-night-line" />
+        {calls.errors.map((e, i) => (
+          <circle
+            key={i}
+            cx={4 + (i * (W - 8)) / (calls.errors.length - 1 || 1)}
+            cy={y(e)}
+            r={i === calls.errors.length - 1 ? 3 : 2.2}
+            className={calls.coach ? 'fill-[#a6e6c9]' : 'fill-[#c9c6e6]'}
+          />
+        ))}
+      </svg>
+      <span>
+        Calls run {Math.abs(high)}% {high >= 0 ? 'high' : 'low'}
+        <span className={cx('block', calls.coach && 'font-medium text-[#a6e6c9]')}>
+          {TREND[calls.trend]}
+        </span>
+        <span className="sr-only"> over the last four quarters</span>
+      </span>
+    </span>
+  )
+}
+
+/** Whether next quarter is forming fast enough: Q2 pipeline against where it should be today. */
+function Q2Meter({ have, q2 }: { have: number; q2: Lane['q2'] }) {
+  const fill = Math.min(1, have / q2.need)
+  const tick = Math.min(1, q2.pace / q2.need)
+  const behind = q2.status === 'behind'
+  return (
+    <div className="text-[11px] leading-tight text-night-ink">
+      <span className={cx('block whitespace-nowrap', behind && 'text-[#f2c98a]')}>
+        Q2 <span className="num font-semibold text-white">{money(have)}</span>
+        <span aria-hidden>
+          {' · '}
+          {behind ? 'behind' : q2.status === 'ahead' ? 'ahead' : 'on pace'}
+        </span>
+        <span className="sr-only">
+          {' '}
+          in pipeline, {q2.status}. It should carry {money(q2.need)} into Apr 1.
+        </span>
+      </span>
+      <span className="relative mt-1.5 block h-1 rounded-full bg-white/10" aria-hidden>
+        <span
+          className={cx(
+            'absolute inset-y-0 left-0 rounded-full',
+            behind ? 'bg-[#f2b45a]' : 'bg-[#7fd3b0]',
+          )}
+          style={{ width: `${fill * 100}%` }}
+        />
+        <span className="absolute -top-1 h-3 w-px bg-white/70" style={{ left: `${tick * 100}%` }} />
+      </span>
+    </div>
   )
 }
 
@@ -408,19 +491,26 @@ function OffRoad({
   title,
   ask,
   who,
+  action,
 }: {
   tag: string
   title: string
   ask: string
   who: string
+  action?: string
 }) {
   const showToast = useStore((s) => s.showToast)
+  const coach = tag === 'Coaching'
   return (
     <div className="flex max-w-[520px] items-start gap-3">
       <span
         className={cx(
           'mt-0.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold whitespace-nowrap',
-          tag === 'Product' ? 'bg-ai-2/25 text-glow' : 'bg-[#f2b45a]/20 text-[#f2c98a]',
+          tag === 'Product'
+            ? 'bg-ai-2/25 text-glow'
+            : coach
+              ? 'bg-[#7fd3b0]/15 text-[#a6e6c9]'
+              : 'bg-[#f2b45a]/20 text-[#f2c98a]',
         )}
       >
         {tag}
@@ -430,10 +520,16 @@ function OffRoad({
         <span className="text-night-ink">{ask}.</span>{' '}
         <button
           type="button"
-          onClick={() => showToast(`Asked ${who}. Their answer will show up here.`)}
+          onClick={() =>
+            showToast(
+              coach
+                ? `Offered ${who} time before Thursday. Nothing is booked until ${who} picks a slot.`
+                : `Asked ${who}. Their answer will show up here.`,
+            )
+          }
           className="font-semibold text-glow underline decoration-glow/40 underline-offset-2 hover:decoration-glow"
         >
-          Ask {who.split(' ')[0]}
+          {action ?? `Ask ${who.split(' ')[0]}`}
         </button>
       </span>
     </div>

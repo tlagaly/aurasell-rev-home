@@ -100,3 +100,12 @@ Next Tyler asked for a unified view that didn't feel like an interface full of c
 - After quarter end the calls show to the nearest $10K, so a $13.05M call and a $13.04M result don't both read as $13.0M.
 
 ![The home as one surface](img/one-surface.png)
+
+## Coaching and the next quarter
+
+Grading the home against the VP's jobs, two were thin: growing the managers, and laying the road ahead. Both now live on the road instead of in new panels.
+
+- Each lane shows the manager's last four calls as dots above or below a line, with a plain read: getting closer, holding steady, swinging both ways, or climbing. The one manager whose calls run high and keep climbing gets an offer of time "off the road": walk the commit together before Thursday, a second pair of eyes, not a correction. No ranking, no leaderboard.
+- Past the finish line, each lane's Q2 pipeline has a small bar against what it should carry into Apr 1, with a tick for where it should be today. Behind pace turns amber. The benchmark is fictional and stated in code.
+
+![Coaching and Q2 on the road](img/coach-and-q2.png)
