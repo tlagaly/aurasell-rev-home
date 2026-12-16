@@ -34,7 +34,7 @@ export function TodayBand() {
   return (
     <section
       aria-labelledby="today-title"
-      className="@container mx-auto max-w-[1320px] px-6 pt-2 pb-8 @4xl:px-8"
+      className="@container mx-auto max-w-[1320px] px-6 pb-5 @4xl:px-8"
     >
       <h2 id="today-title" className="sr-only">
         Today

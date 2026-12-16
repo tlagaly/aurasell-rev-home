@@ -107,3 +107,38 @@ body,
 .card-night section[data-note]:first-child {
   border-top-color: transparent;
 }
+
+/*
+ * Focus Mode, from the app: a deep night sky behind the page, and the content on white panels
+ * that stand out against it. Dark backdrop, light content, never dark on dark.
+ */
+.focus-canvas {
+  background-color: #0b0c1e;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1px 1px at 68% 9%, rgb(255 255 255 / 0.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 34%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 33% 52%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 52% 78%, rgb(255 255 255 / 0.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 6% 71%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 92% 88%, rgb(255 255 255 / 0.4), transparent 60%),
+    radial-gradient(1200px 700px at 78% -10%, rgb(106 76 224 / 0.35), transparent 65%),
+    radial-gradient(900px 600px at 0% 40%, rgb(40 70 170 / 0.25), transparent 70%);
+  background-size:
+    420px 420px,
+    420px 420px,
+    420px 420px,
+    420px 420px,
+    420px 420px,
+    420px 420px,
+    420px 420px,
+    100% 100%,
+    100% 100%;
+  background-attachment: fixed;
+}
+.focus-canvas .card-night {
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.04) inset,
+    0 12px 32px rgb(3 4 14 / 0.45);
+}

@@ -35,13 +35,15 @@ export function ArcBand() {
     <section
       data-note="arc"
       aria-label="The quarter so far"
-      className="relative overflow-hidden bg-night text-ink"
-      style={{
-        backgroundImage:
-          'radial-gradient(900px 420px at 82% 20%, rgb(106 76 224 / 0.07), transparent 70%)',
-      }}
+      className="mx-auto max-w-[1320px] px-6 pb-5 text-ink @4xl:px-8"
     >
-      <div className="mx-auto max-w-[1320px] px-6 pt-5 pb-3 @4xl:px-8">
+      <div
+        className="card-night relative overflow-hidden px-6 pt-5 pb-3 @4xl:px-8"
+        style={{
+          backgroundImage:
+            'radial-gradient(900px 420px at 82% 20%, rgb(106 76 224 / 0.07), transparent 70%)',
+        }}
+      >
         <div className="flex items-center justify-between gap-4">
           <p data-note="phase" className="text-[12px] text-night-ink">
             <span className="font-semibold tracking-[0.12em] text-glow uppercase">{label}</span>
@@ -67,13 +69,16 @@ export function ArcBand() {
         </div>
 
         <div className="mt-3 flex flex-wrap items-start justify-between gap-x-10 gap-y-3">
-          <h1 className="max-w-[760px] text-[clamp(24px,2.8cqw,34px)] leading-[1.15] font-semibold tracking-[-0.02em]">
-            {head.before}
-            <em className="text-glow not-italic underline decoration-ai-2/60 decoration-2 underline-offset-[6px]">
-              {head.emph}
-            </em>
-            {head.after}
-          </h1>
+          <div className="min-w-0 max-w-[820px] flex-1">
+            <h1 className="max-w-[760px] text-[clamp(24px,2.8cqw,34px)] leading-[1.15] font-semibold tracking-[-0.02em]">
+              {head.before}
+              <em className="text-glow not-italic underline decoration-ai-2/60 decoration-2 underline-offset-[6px]">
+                {head.emph}
+              </em>
+              {head.after}
+            </h1>
+            <StartHere />
+          </div>
           <div data-note="number" className="text-right">
             <p className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
               {after ? 'Closed won' : 'AI forecast, as it stands'}
@@ -84,41 +89,146 @@ export function ArcBand() {
             {after ? (
               <p className="mt-1.5 text-xs text-night-ink">Plan was {money(l.quota)}.</p>
             ) : (
-              <>
-                {call.vp > 0 ? (
-                  <p className="num mt-1.5 text-[13px] text-ink">
-                    <span className="font-semibold">Your call {money(call.vp)}</span>
-                    <span className="text-night-ink">
-                      {' '}
-                      · likely {money(call.lo)} to {money(call.hi)}
-                    </span>
-                  </p>
-                ) : null}
-                <p className="num mt-1 text-xs text-night-ink">
-                  {[l.quiet > 0 ? `Downside ${money(l.low)}` : null, `Plan ${money(l.quota)}`]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </p>
-                {l.lift > 0 ? (
-                  <p className="num mt-1 text-xs font-semibold text-glow">
-                    Upside: up to {money(l.lift)} if the moves land. Not in the call.
-                  </p>
-                ) : null}
-                {l.quiet > 0 ? (
-                  <p className="mt-1 text-xs text-caution">
-                    {money(l.asIs)} counts {money(l.quiet)} of quiet commit. Without it,{' '}
-                    {money(l.low)}.
-                  </p>
-                ) : null}
-              </>
+              <CallBar
+                ai={l.asIs}
+                low={l.low}
+                quiet={l.quiet}
+                lift={l.lift}
+                quota={l.quota}
+                vp={call.vp}
+                lo={call.lo}
+                hi={call.hi}
+              />
             )}
           </div>
         </div>
-        <StartHere />
 
         <ArcChart />
       </div>
     </section>
+  )
+}
+
+/**
+ * Maya's call as a picture, not sentences: one line from downside to plan. The band is where
+ * the four calls likely land once each is corrected by its track record. Amber is commit that
+ * has gone quiet; the dashed violet run is what the moves could add, outside the call.
+ */
+function CallBar(p: {
+  ai: number
+  low: number
+  quiet: number
+  lift: number
+  quota: number
+  vp: number
+  lo: number
+  hi: number
+}) {
+  const W = 300
+  const pad = 6
+  const vals = [p.low, p.lo, p.vp || p.ai, p.ai]
+  const max = Math.max(p.quota, p.hi, p.ai + p.lift)
+  const min = Math.min(...vals) - (max - Math.min(...vals)) * 0.04
+  const x = (v: number) => pad + ((v - min) / (max - min)) * (W - pad * 2)
+  const y = 30
+  const summary = [
+    p.vp > 0 ? `Your call ${money(p.vp)}.` : null,
+    `Likely ${money(p.lo)} to ${money(p.hi)}, once each call is corrected for its track record.`,
+    p.quiet > 0 ? `${money(p.quiet)} of the AI forecast has had no buyer reply in a month.` : null,
+    p.lift > 0 ? `The moves could add ${money(p.lift)}. Not in the call.` : null,
+    `Plan ${money(p.quota)}.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
+  return (
+    <figure className="mt-2 ml-auto w-[300px]" title={summary}>
+      <svg viewBox={`0 0 ${W} 46`} width={W} height={46} role="img" aria-label={summary}>
+        <line x1={pad} x2={W - pad} y1={y} y2={y} className="stroke-line-2" strokeWidth={2} />
+        {/* likely range */}
+        <rect
+          x={x(p.lo)}
+          y={y - 6}
+          width={Math.max(2, x(p.hi) - x(p.lo))}
+          height={12}
+          rx={6}
+          className="fill-ai-wash stroke-ai-2/40"
+        />
+        {/* quiet commit */}
+        {p.quiet > 0 ? (
+          <line
+            x1={x(p.low)}
+            x2={x(p.ai)}
+            y1={y}
+            y2={y}
+            className="stroke-amber"
+            strokeWidth={3}
+            strokeLinecap="round"
+          />
+        ) : null}
+        {/* what the moves could add */}
+        {p.lift > 0 ? (
+          <line
+            x1={x(p.ai)}
+            x2={x(p.ai + p.lift)}
+            y1={y}
+            y2={y}
+            className="stroke-glow"
+            strokeWidth={2}
+            strokeDasharray="3 3"
+          />
+        ) : null}
+        {/* plan */}
+        <line
+          x1={x(p.quota)}
+          x2={x(p.quota)}
+          y1={y - 9}
+          y2={y + 9}
+          className="stroke-ink-3"
+          strokeWidth={1.5}
+        />
+        <text x={x(p.quota)} y={y - 13} textAnchor="end" className="num fill-ink-3 text-[10px]">
+          Plan {money(p.quota)}
+        </text>
+        {/* AI forecast */}
+        <circle cx={x(p.ai)} cy={y} r={4} className="fill-ai" />
+        {/* Maya's call */}
+        {p.vp > 0 ? (
+          <>
+            <path
+              d={`M${x(p.vp)} ${y - 6} l5 6 l-5 6 l-5 -6 z`}
+              className="fill-ink stroke-night"
+              strokeWidth={1.5}
+            />
+            <text
+              x={x(p.vp)}
+              y={y - 13}
+              textAnchor="middle"
+              className="num fill-ink text-[10px] font-semibold"
+            >
+              You {money(p.vp)}
+            </text>
+          </>
+        ) : null}
+      </svg>
+      <figcaption className="num -mt-0.5 flex justify-end gap-3 text-[11px] text-night-ink">
+        <span>
+          <span className="mr-1 inline-block h-2 w-3 rounded-full border border-ai-2/40 bg-ai-wash align-middle" />
+          Likely {money(p.lo)}–{money(p.hi)}
+        </span>
+        {p.quiet > 0 ? (
+          <span className="text-caution">
+            <span className="mr-1 inline-block h-[3px] w-3 bg-amber align-middle" />
+            {money(p.quiet)} quiet
+          </span>
+        ) : null}
+        {p.lift > 0 ? (
+          <span className="text-glow">
+            <span className="mr-1 inline-block w-3 border-t-2 border-dashed border-glow align-middle" />
+            +{money(p.lift)} moves
+          </span>
+        ) : null}
+      </figcaption>
+    </figure>
   )
 }
 

@@ -32,7 +32,7 @@ export function Home() {
   const onRoad = phase !== 'account'
 
   return (
-    <div className="min-h-full bg-night">
+    <div className="focus-canvas min-h-full pt-6">
       <ArcBand />
       <TodayBand />
       {onRoad ? <Road /> : null}
@@ -40,7 +40,7 @@ export function Home() {
         Two cards under the road: what the phase calls for (what changed since the last call,
         say) beside who's calling what.
       */}
-      <div className="mx-auto max-w-[1320px] px-6 pt-2 pb-10 @4xl:px-8">
+      <div className="mx-auto max-w-[1320px] px-6 pb-10 @4xl:px-8">
         <div
           className={cx('grid grid-cols-1 items-stretch gap-5', Context ? '@4xl:grid-cols-2' : '')}
         >

@@ -164,3 +164,11 @@ Six small fixes went in before the link went out:
 - **One quiet rule.** Quiet means no buyer reply in a month, everywhere. The close-week brief leads with it.
 
 ![The home after the audit fixes](img/audit-fixes.png)
+
+## Focus Mode, with the lights on
+
+Tyler pushed on two things. Maya's call had turned into a paragraph, and the header text left dead space under the headline. Her call is now a picture: one line from downside to plan, with a band for where the four calls likely land, a diamond for her call, a violet dot for the AI, amber for quiet commit and a dashed run for what the moves could add. The sentences moved into the tooltip. Start here moved up beside the number, so the top has no hole in it.
+
+Then he asked to bring back the app's Focus Mode language, without everything going dark. Focus Mode puts a night sky behind the work and the work itself on bright panels. The home does the same now: a deep navy sky with a faint violet glow, and white panels for the arc, Today, the road and the calls. Dark behind, light in front, never dark on dark.
+
+![Focus Mode behind white panels](img/focus-mode.png)
