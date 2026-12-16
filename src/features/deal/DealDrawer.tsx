@@ -315,6 +315,8 @@ function Body({ deal }: { deal: Deal }) {
 export function DealDrawer() {
   const id = useStore((s) => s.openDealId)
   const openDeal = useStore((s) => s.openDeal)
+  // In story mode the scrim leaves the story rail clickable.
+  const story = useStore((s) => s.mode === 'story')
   const deal = id ? dealById(id) : undefined
   return (
     <AnimatePresence>
@@ -322,7 +324,10 @@ export function DealDrawer() {
         <>
           <motion.div
             key="scrim"
-            className="fixed inset-0 z-30 bg-nav/20"
+            className={cx(
+              'fixed inset-y-0 right-0 z-30 bg-nav/20',
+              story ? 'left-[380px]' : 'left-0',
+            )}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -331,7 +336,7 @@ export function DealDrawer() {
           <motion.aside
             key="drawer"
             role="dialog"
-            aria-modal="true"
+            aria-modal={!story}
             aria-labelledby="deal-title"
             className="fixed inset-y-0 right-0 z-40 w-[560px] max-w-full overflow-y-auto border-l border-line bg-canvas shadow-[var(--shadow-pop)]"
             initial={{ x: 40, opacity: 0 }}

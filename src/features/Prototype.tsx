@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect } from 'react'
 import { Shell } from '../components/Shell'
 import { Toast } from '../components/Toast'
@@ -6,6 +7,9 @@ import { useStore } from '../state/store'
 import { useUrlState } from '../state/useUrlState'
 import { DealDrawer } from './deal/DealDrawer'
 import { Home } from './home/Home'
+import { NotesOverlay } from './story/NotesOverlay'
+import { StoryRail, useStoryHighlight } from './story/StoryRail'
+import { STEPS } from './story/steps'
 
 function useShortcuts() {
   useEffect(() => {
@@ -17,8 +21,10 @@ function useShortcuts() {
       if (e.key === 's') s.setMode('story')
       else if (e.key === 'n') s.setMode('annotate')
       else if (e.key === 'e') s.setMode('explore')
-      else if (e.key === 'Escape') s.openDeal(null)
-      else if (e.key === '[') s.setDay(Math.max(0, s.day - 1))
+      else if (e.key === 'Escape') {
+        if (s.activeNote) s.setActiveNote(null)
+        else s.openDeal(null)
+      } else if (e.key === '[') s.setDay(Math.max(0, s.day - 1))
       else if (e.key === ']') s.setDay(Math.min(LAST_DAY, s.day + 1))
     }
     window.addEventListener('keydown', onKey)
@@ -29,12 +35,38 @@ function useShortcuts() {
 export function Prototype() {
   useUrlState()
   useShortcuts()
+  const mode = useStore((s) => s.mode)
+  const step = useStore((s) => s.step)
+  const highlight = useStoryHighlight()
+  const StoryPage = mode === 'story' ? STEPS[step]?.page : undefined
+
   return (
     <div className="flex h-full">
-      <Shell>
-        <Home />
-      </Shell>
+      {highlight && (
+        <style>{`[data-note="${highlight}"]{outline:2px solid var(--color-ai);outline-offset:4px;border-radius:var(--radius-card);transition:outline-color var(--dur-med)}`}</style>
+      )}
+      {mode === 'story' && <StoryRail />}
+      <div className="relative flex min-w-0 flex-1">
+        <Shell>
+          <Home />
+        </Shell>
+        <AnimatePresence>
+          {StoryPage && (
+            <motion.div
+              key={step}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="absolute inset-0 z-20 overflow-y-auto bg-canvas"
+            >
+              <StoryPage />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
       <DealDrawer />
+      <NotesOverlay />
       <Toast />
     </div>
   )
