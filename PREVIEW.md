@@ -8,4 +8,4 @@ Each open PR branch is merged in here (never force-pushed). `main` is still the 
 In review now:
 
 - #32 Questions worth asking, in the page
-- #33 Morning brief at the top, beside the forecast
+- #33 One "Today" block: the brief and questions worth asking
