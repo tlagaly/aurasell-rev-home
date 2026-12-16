@@ -118,3 +118,17 @@ body,
     transition-duration: 0.01ms !important;
   }
 }
+
+/*
+ * Cards, used sparingly: only where they group things that answer one question (Today, and
+ * the calls band). Everything else stays on the open canvas.
+ */
+.card-night {
+  border-radius: 1rem;
+  border: 1px solid var(--color-night-line);
+  background: rgb(255 255 255 / 0.03);
+}
+/* Inside a card, the first section in each column drops its hairline: the card edge does that job. */
+.card-night section[data-note]:first-child {
+  border-top-color: transparent;
+}
