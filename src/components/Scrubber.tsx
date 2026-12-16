@@ -44,7 +44,13 @@ export function Scrubber() {
                 'pointer-events-auto absolute -translate-y-0.5 text-[10.5px] font-semibold tracking-wide uppercase transition-colors duration-[var(--dur-med)]',
                 phase === p.id ? 'text-ai' : 'text-ink-3 hover:text-ink-2',
               )}
-              style={{ left: `${pct(PHASE_START[p.id])}%` }}
+              // The last phase is short, so its label ends at the track's end instead of
+              // spilling past it on narrow screens.
+              style={
+                p.id === PHASES[PHASES.length - 1]!.id
+                  ? { right: 0 }
+                  : { left: `${pct(PHASE_START[p.id])}%` }
+              }
             >
               {p.label}
             </button>

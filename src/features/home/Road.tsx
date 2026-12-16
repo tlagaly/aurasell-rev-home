@@ -1,8 +1,6 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { QUARTER_DAYS, formatDay } from '../../data/calendar'
 import { RESOURCE, movesFor, unblocks } from '../../data/moves'
-import { firstName, managerOf } from '../../data/people'
 import {
   layoutStops,
   roadFor,
@@ -15,7 +13,6 @@ import {
 import { cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { AskCard } from './AskCard'
-import { MoveWorkspace } from './MoveWorkspace'
 
 /** Share of the road's width that runs from today to Mar 31. The rest is the Q2 horizon. */
 const FINISH = 0.86
@@ -52,7 +49,6 @@ export function Road() {
   const xOf = (d: number) => pct(d) * w
   const moves = useMemo(() => movesFor(day, decisions), [day, decisions])
   const lift = moves.reduce((s, m) => s + m.lift, 0)
-  const open = moves.find((m) => m.deal.id === openMoveId) ?? null
   const ticks = useMemo(() => {
     const out: number[] = []
     const step = span > 30 ? 7 : span > 10 ? 4 : 2
@@ -111,20 +107,6 @@ export function Road() {
             />
           ))}
         </div>
-
-        <AnimatePresence initial={false}>
-          {open ? (
-            <motion.div
-              key={open.deal.id}
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25, ease: [0.2, 0, 0, 1] }}
-            >
-              <MoveSheet moveId={open.deal.id} />
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
 
         {people.length ? (
           <div
@@ -239,7 +221,7 @@ function LaneRow({
           aria-hidden
         />
         <div
-          className="absolute inset-y-3 right-0 flex flex-col justify-end rounded-r-2xl bg-gradient-to-r from-ai-2/15 to-transparent pr-3 pb-2 pl-3"
+          className="@container absolute inset-y-3 right-0 flex flex-col justify-end overflow-hidden rounded-r-2xl bg-gradient-to-r from-ai-2/15 to-transparent pr-3 pb-2 pl-3"
           style={{ left: `calc(${FINISH * 100}% + 8px)` }}
         >
           <Q2Meter have={lane.nextQ} q2={lane.q2} />
@@ -324,7 +306,7 @@ function Q2Meter({ have, q2 }: { have: number; q2: Lane['q2'] }) {
     <div className="text-[11px] leading-tight text-night-ink">
       <span className={cx('block whitespace-nowrap', behind && 'text-[#f2c98a]')}>
         Q2 <span className="num font-semibold text-white">{money(have)}</span>
-        <span aria-hidden>
+        <span aria-hidden className="hidden @[8rem]:inline">
           {' · '}
           {behind ? 'behind' : q2.status === 'ahead' ? 'ahead' : 'on pace'}
         </span>
@@ -345,6 +327,22 @@ function Q2Meter({ have, q2 }: { have: number; q2: Lane['q2'] }) {
       </span>
     </div>
   )
+}
+
+/** Once the panel has opened beside the road, bring the chosen deal into view. */
+function keepInView(el: HTMLLIElement | null) {
+  if (!el) return
+  window.setTimeout(() => {
+    const main = el.closest('main')
+    if (!main) return
+    const box = el.getBoundingClientRect()
+    const view = main.getBoundingClientRect()
+    if (box.top > view.top + 80 && box.bottom < view.bottom - 40) return
+    main.scrollTo({
+      top: main.scrollTop + box.top - view.top - view.height / 2,
+      behavior: 'smooth',
+    })
+  }, 320)
 }
 
 function StopMark({
@@ -368,7 +366,7 @@ function StopMark({
   if (stop.kind === 'move' && stop.move) {
     const verb = RESOURCE[stop.move.resource].label
     return (
-      <li className="absolute z-10" style={style}>
+      <li ref={open ? keepInView : undefined} className="absolute z-10" style={style}>
         <span className="pointer-events-none absolute bottom-full left-1/2 mb-[22px] -translate-x-1/2 text-center whitespace-nowrap">
           <span className="block text-[12px] font-bold text-glow">{verb}</span>
           <span className="block text-[11.5px] text-white">{stop.account}</span>
@@ -449,67 +447,6 @@ function StopMark({
         </span>
       ) : null}
     </li>
-  )
-}
-
-function MoveSheet({ moveId }: { moveId: string }) {
-  const day = useStore((s) => s.day)
-  const decisions = useStore((s) => s.decisions)
-  const openMove = useStore((s) => s.openMove)
-  const openDeal = useStore((s) => s.openDeal)
-  const move = movesFor(day, decisions).find((m) => m.deal.id === moveId)
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    const main = el?.closest('main')
-    if (!el || !main) return
-    const top = el.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop
-    main.scrollTo({ top: top - 120, behavior: 'smooth' })
-  }, [moveId])
-  if (!move) return null
-  const lever = move.deal.hero!.lever!
-  const owner = move.deal.ownerId
-  return (
-    <div
-      ref={ref}
-      className="mt-4 overflow-hidden rounded-[var(--radius-card)] bg-surface text-ink shadow-[var(--shadow-pop)]"
-    >
-      <div className="flex flex-wrap items-start justify-between gap-4 px-5 py-4">
-        <div className="min-w-0">
-          <p className="flex flex-wrap items-baseline gap-x-2.5">
-            <span className="rounded-full bg-ai-wash px-2.5 py-0.5 text-[11px] font-semibold text-ai-ink">
-              {RESOURCE[move.resource].label}
-            </span>
-            <button
-              type="button"
-              onClick={() => openDeal(move.deal.id)}
-              className="text-[16px] font-semibold hover:underline"
-            >
-              {move.deal.account}
-            </button>
-            <span className="text-[13px] text-ink-3">
-              {firstName(owner)}’s deal on {firstName(managerOf(owner).id)}’s team. Closes{' '}
-              {formatDay(move.snap.closeDay)}.
-            </span>
-          </p>
-          <p className="mt-1.5 text-[14px] text-ink-2">{lever.why}</p>
-          <p className="mt-1 text-[12.5px] text-ink-3">{move.spec.lastTime}</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="num text-[18px] font-semibold">
-            +{money(move.lift || move.snap.amount)}
-          </span>
-          <button
-            type="button"
-            onClick={() => openMove(null)}
-            className="rounded-full bg-canvas px-3.5 py-1.5 text-[13px] font-semibold text-ink-2"
-          >
-            Close
-          </button>
-        </div>
-      </div>
-      <MoveWorkspace move={move} />
-    </div>
   )
 }
 
