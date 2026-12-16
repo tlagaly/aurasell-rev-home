@@ -1,0 +1,184 @@
+/**
+ * The road: the rest of the quarter as a road to Mar 31, a lane per manager. Deals sit where
+ * they're expected to close, sized by amount. Quiet deals are marked as possibly out of date,
+ * and the moves that need Maya sit on the road where they block.
+ */
+import { QUARTER_DAYS } from './calendar'
+import { dataHealth, snapshots } from './forecast'
+import { movesFor, type Move } from './moves'
+import { MANAGERS, firstName, managerOf } from './people'
+import type { Day, DealSnapshot, VpDecision } from './types'
+
+export type StopKind = 'move' | 'decided' | 'commit' | 'best' | 'quiet'
+
+export interface Stop {
+  id: string
+  account: string
+  rep: string
+  amount: number
+  closeDay: Day
+  kind: StopKind
+  move?: Move
+}
+
+export interface Lane {
+  id: string
+  name: string
+  won: number
+  /** Open this quarter, as the AI sees it (commit and best case). */
+  onRoad: number
+  nextQ: number
+  /** How the manager's week-6 calls have landed, from past quarters. Fictional; averages to the managers' track record. */
+  calibration: string
+  stops: Stop[]
+}
+
+const CALIBRATION: Record<string, string> = {
+  priya: 'calls 9% high',
+  daniel: 'calls 7% high',
+  rosa: 'calls 12% high',
+  sam: 'calls 6% high',
+}
+
+/** Most stops a lane shows. The rest roll into the lane total. */
+const PER_LANE = 7
+
+export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
+  const d = Math.min(day, QUARTER_DAYS)
+  const snaps = snapshots(d, decisions)
+  const quiet = new Set(dataHealth(d, decisions).map((h) => h.dealId))
+  const moves = new Map(movesFor(day, decisions).map((m) => [m.deal.id, m]))
+  const decided = new Set(decisions.map((x) => x.dealId))
+
+  return MANAGERS.map((m) => {
+    const mine = snaps.filter((s) => managerOf(s.deal.ownerId).id === m.id)
+    const won = mine
+      .filter((s) => s.stage === 'Closed Won' && s.closeDay <= QUARTER_DAYS)
+      .reduce((t, s) => t + s.amount, 0)
+    const open = mine.filter((s) => s.isOpen && s.closeDay <= QUARTER_DAYS)
+    const nextQ = mine
+      .filter((s) => s.isOpen && s.closeDay > QUARTER_DAYS && s.closeDay <= QUARTER_DAYS + 91)
+      .reduce((t, s) => t + s.amount, 0)
+    const kindOf = (s: DealSnapshot): StopKind | null => {
+      if (moves.has(s.deal.id)) return 'move'
+      if (decided.has(s.deal.id)) return 'decided'
+      const ai = s.calls.ai?.category
+      if (ai !== 'commit' && ai !== 'best') return null
+      if (quiet.has(s.deal.id)) return 'quiet'
+      return ai
+    }
+    const stops = open
+      .map((s) => ({ s, kind: kindOf(s) }))
+      .filter((x): x is { s: DealSnapshot; kind: StopKind } => x.kind !== null)
+      .sort(
+        (a, b) => Number(b.kind === 'move') - Number(a.kind === 'move') || b.s.amount - a.s.amount,
+      )
+      .slice(0, PER_LANE)
+      .map(({ s, kind }) => ({
+        id: s.deal.id,
+        account: s.deal.account,
+        rep: firstName(s.deal.ownerId),
+        amount: s.amount,
+        closeDay: Math.max(day, s.closeDay),
+        kind,
+        move: moves.get(s.deal.id),
+      }))
+    const onRoad = open
+      .filter((s) => s.calls.ai?.category === 'commit' || s.calls.ai?.category === 'best')
+      .reduce((t, s) => t + s.amount, 0)
+    return {
+      id: m.id,
+      name: m.name.split(' ')[0]!,
+      won,
+      onRoad,
+      nextQ,
+      calibration: CALIBRATION[m.id] ?? '',
+      stops,
+    }
+  })
+}
+
+/** Circle radius in px. Area tracks the amount; moves are at least big enough to tap. */
+export function stopRadius(stop: Stop): number {
+  const r = Math.max(7, Math.sqrt(stop.amount / 1000) * 0.95)
+  return stop.kind === 'move' ? Math.max(22, r * 1.1) : r
+}
+
+/** The short label under or over a dot: first word of the account, plus a mark for state. */
+export function stopLabel(stop: Stop): string {
+  const word = stop.account.split(' ')[0]!
+  return word + (stop.kind === 'quiet' ? ' ?' : stop.kind === 'decided' ? ' ✓' : '')
+}
+
+export type Placed = { track: number; label: 'above' | 'below' | null }
+type Rect = { x0: number; x1: number; y0: number; y1: number }
+
+const hits = (a: Rect, b: Rect) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1
+
+/**
+ * Lay out one lane so nothing collides. Moves go first and take the middle of the road with
+ * their label on top. Every other deal takes the first track (middle, above, below) where its
+ * dot and a label both fit. If only the dot fits, the label is dropped; the name is still in
+ * the dot's accessible label and on hover.
+ */
+export function layoutStops(
+  stops: Stop[],
+  xOf: (day: Day) => number,
+  laneH = 112,
+  spread = 18,
+): Map<string, Placed> {
+  const taken: Rect[] = []
+  const dots: Rect[] = []
+  const out = new Map<string, Placed>()
+  const free = (r: Rect) => r.y0 >= -8 && r.y1 <= laneH + 8 && taken.every((t) => !hits(t, r))
+  const order = [...stops].sort(
+    (a, b) => Number(b.kind === 'move') - Number(a.kind === 'move') || b.amount - a.amount,
+  )
+  for (const s of order) {
+    const x = xOf(s.closeDay)
+    const r = stopRadius(s)
+    const dotAt = (t: number): Rect => {
+      const cy = laneH / 2 + t * spread
+      return { x0: x - r - 3, x1: x + r + 3, y0: cy - r - 2, y1: cy + r + 2 }
+    }
+    if (s.kind === 'move') {
+      const w = Math.max(s.move ? 13 : 0, s.account.length) * 7 + 10
+      const dot = dotAt(0)
+      dots.push(dot)
+      taken.push(dot, { x0: x - w / 2, x1: x + w / 2, y0: dot.y0 - 32, y1: dot.y0 })
+      out.set(s.id, { track: 0, label: 'above' })
+      continue
+    }
+    const w = stopLabel(s).length * 6 + 8
+    const labelAt = (dot: Rect, side: 'above' | 'below'): Rect =>
+      side === 'above'
+        ? { x0: x - w / 2, x1: x + w / 2, y0: dot.y0 - 14, y1: dot.y0 }
+        : { x0: x - w / 2, x1: x + w / 2, y0: dot.y1, y1: dot.y1 + 14 }
+    let placed: { t: number; dot: Rect; side: 'above' | 'below' | null } | null = null
+    for (const t of [0, -1, 1, -2, 2]) {
+      const dot = dotAt(t)
+      if (!free(dot)) continue
+      const sides = t > 0 ? (['below', 'above'] as const) : (['above', 'below'] as const)
+      const side = Math.abs(t) > 1 ? null : (sides.find((sd) => free(labelAt(dot, sd))) ?? null)
+      if (side) {
+        placed = { t, dot, side }
+        break
+      }
+      placed ??= { t, dot, side: null }
+    }
+    // Nowhere fits a dot clear of labels: settle for clear of other dots, then for anywhere.
+    if (!placed) {
+      const inLane = (r: Rect) => r.y0 >= -8 && r.y1 <= laneH + 8
+      const t =
+        ([0, -1, 1, -2, 2] as const).find(
+          (k) => inLane(dotAt(k)) && dots.every((o) => !hits(o, dotAt(k))),
+        ) ?? (out.size % 2 ? 1 : -1)
+      placed = { t, dot: dotAt(t), side: null }
+    }
+    dots.push(placed.dot)
+    taken.push(placed.dot)
+    if (placed.side) taken.push(labelAt(placed.dot, placed.side))
+    out.set(s.id, { track: placed.t, label: placed.side })
+  }
+  return out
+}

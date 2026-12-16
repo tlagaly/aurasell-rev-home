@@ -1,203 +1,13 @@
-import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useState } from 'react'
 import { formatDay } from '../../data/calendar'
 import { dealById } from '../../data/dataset'
-import { RESOURCE, movesFor, unblocks, type Move } from '../../data/moves'
+import { type Move } from '../../data/moves'
 import { firstName, managerOf } from '../../data/people'
 import { snapshot } from '../../data/replay'
-import { countWord, cx, money } from '../../lib/format'
+import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 
 type Check = 'right' | 'unsure' | 'wrong'
-
-/**
- * Where to spend yourself. The resource allocator: the few places Maya's time, title or
- * authority changes an outcome, and where her people are stuck. Her managers have the rest.
- */
-export function MovesPanel() {
-  const day = useStore((s) => s.day)
-  const decisions = useStore((s) => s.decisions)
-  const asked = useStore((s) => s.asked)
-  const openMoveId = useStore((s) => s.openMoveId)
-  const moves = useMemo(() => movesFor(day, decisions), [day, decisions])
-  const people = useMemo(() => unblocks(day, decisions), [day, decisions])
-  const lift = moves.reduce((s, m) => s + m.lift, 0)
-
-  return (
-    <section data-note="moves" aria-labelledby="moves-title" className="min-w-0">
-      <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1">
-        <h2 id="moves-title" className="font-serif text-[26px] leading-tight tracking-[-0.01em]">
-          Where to spend yourself
-        </h2>
-        <p className="text-[13px] text-ink-2">
-          {moves.length
-            ? `Only a VP can make ${moves.length > 1 ? 'these' : 'this one'}. Worth ${money(lift)} if ${moves.length > 1 ? 'they land' : 'it lands'}.`
-            : 'Nothing needs a VP today. The managers have it.'}
-        </p>
-      </header>
-
-      <ol className="mt-3 grid gap-3">
-        {moves.map((m, i) => (
-          <MoveRow
-            key={m.deal.id}
-            move={m}
-            n={i + 1}
-            open={openMoveId === m.deal.id}
-            askedOn={asked[m.deal.id]}
-          />
-        ))}
-      </ol>
-
-      {people.length ? (
-        <div className="mt-6">
-          <h3 className="px-1 text-[13px] font-semibold text-ink">Help the team</h3>
-          <ul className="mt-2 grid gap-2">
-            {people.map((u) => (
-              <li
-                key={u.id}
-                data-note="health"
-                className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--radius-card)] border border-line bg-surface px-4 py-3"
-              >
-                <span
-                  className={cx(
-                    'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap',
-                    u.tag === 'Product' ? 'bg-ai-wash text-ai-ink' : 'bg-caution-wash text-caution',
-                  )}
-                >
-                  {u.tag}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] font-semibold">{u.title}</span>
-                  <span className="block text-[13px] text-ink-2">
-                    {u.tag === 'Product'
-                      ? null
-                      : u.managers.length > 2
-                        ? `Spread across ${countWord(u.managers.length).toLowerCase()} teams`
-                        : `On ${u.managers.join(' and ')}’s team${u.managers.length > 1 ? 's' : ''}`}
-                    {u.tag === 'Product' ? '' : '. '}
-                    {u.ask}.
-                  </span>
-                </span>
-                <AskButton label={`Ask ${u.who.split(' ')[0]}`} who={u.who} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      <InMotion />
-    </section>
-  )
-}
-
-function AskButton({ label, who }: { label: string; who: string }) {
-  const showToast = useStore((s) => s.showToast)
-  return (
-    <button
-      type="button"
-      onClick={() => showToast(`Asked ${who}. Their answer will show up here.`)}
-      className="rounded-full border border-line-2 px-3.5 py-1.5 text-[13px] font-semibold text-ink hover:bg-canvas"
-    >
-      {label}
-    </button>
-  )
-}
-
-function MoveRow({
-  move,
-  n,
-  open,
-  askedOn,
-}: {
-  move: Move
-  n: number
-  open: boolean
-  askedOn?: number
-}) {
-  const openMove = useStore((s) => s.openMove)
-  const openDeal = useStore((s) => s.openDeal)
-  const { deal, snap, resource } = move
-  const lever = deal.hero!.lever!
-  const owner = deal.ownerId
-  const ref = useRef<HTMLLIElement>(null)
-  useEffect(() => {
-    // Bring an opened move into view, vertically only (the story rail sits beside the home).
-    const el = ref.current
-    const main = el?.closest('main')
-    if (!open || !el || !main) return
-    const top = el.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop
-    main.scrollTo({ top: top - 16, behavior: 'smooth' })
-  }, [open])
-  return (
-    <li
-      ref={ref}
-      className={cx(
-        'overflow-hidden rounded-[var(--radius-card)] bg-surface transition-shadow duration-[var(--dur-med)]',
-        open
-          ? 'ai-edge shadow-[var(--shadow-pop)]'
-          : 'border border-line shadow-[var(--shadow-card)]',
-      )}
-    >
-      <div className="grid grid-cols-[auto_1fr_auto] items-start gap-x-4 gap-y-2 px-4 py-4">
-        <span className="font-serif text-[30px] leading-none text-ai">{n}</span>
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-            <span className="rounded-full bg-ai-wash px-2.5 py-0.5 text-[11px] font-semibold text-ai-ink">
-              {RESOURCE[resource].label}
-            </span>
-            <button
-              type="button"
-              onClick={() => openDeal(deal.id)}
-              className="text-[15px] font-semibold hover:underline"
-            >
-              {deal.account}
-            </button>
-            <span className="text-[13px] text-ink-3">
-              {firstName(owner)}’s deal on {managerOf(owner).name.split(' ')[0]}’s team. Closes{' '}
-              {formatDay(snap.closeDay)}.
-            </span>
-          </div>
-          <p className="mt-1.5 text-[14px] leading-snug text-ink-2">{lever.why}</p>
-          <p className="mt-1 text-[12.5px] text-ink-3">{move.spec.lastTime}</p>
-          {askedOn != null ? (
-            <p className="mt-1.5 text-[13px] text-caution">
-              Waiting on {firstName(owner)} to confirm. Asked {formatDay(askedOn)}.
-            </p>
-          ) : null}
-        </div>
-        <div className="text-right">
-          <p className="num text-[18px] font-semibold tracking-[-0.01em]">
-            {move.lift ? `+${money(move.lift)}` : money(snap.amount)}
-          </p>
-          <button
-            type="button"
-            aria-expanded={open}
-            onClick={() => openMove(open ? null : deal.id)}
-            className={cx(
-              'mt-2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap',
-              open ? 'bg-canvas text-ink-2' : 'bg-ink text-white',
-            )}
-          >
-            {open ? 'Close' : 'Shape this move'}
-          </button>
-        </div>
-      </div>
-      <AnimatePresence initial={false}>
-        {open ? (
-          <motion.div
-            key="ws"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.2, 0, 0, 1] }}
-          >
-            <MoveWorkspace move={move} />
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </li>
-  )
-}
 
 /**
  * Human in the loop, without a yes/no. Maya checks what the AI assumed, shapes the move
@@ -486,7 +296,7 @@ function StepLabel({ n, done, children }: { n: number; done: boolean; children: 
 }
 
 /** Decisions with memory: what she did, how she shaped it, and whether it worked. */
-function InMotion() {
+export function InMotion() {
   const day = useStore((s) => s.day)
   const decisions = useStore((s) => s.decisions)
   const openDeal = useStore((s) => s.openDeal)

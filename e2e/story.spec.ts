@@ -34,8 +34,8 @@ test.describe('Story and notes', () => {
 
   test('notes mode pins design rationale to the screen', async ({ page }) => {
     await page.goto('./prototype?mode=annotate&day=35')
-    await page.getByRole('button', { name: /Design note 1:/ }).click()
-    const note = page.getByRole('dialog', { name: 'A morning brief' })
+    await page.getByRole('button', { name: /Design note \d+: The road to quarter end/ }).click()
+    const note = page.getByRole('dialog', { name: 'The road to quarter end' })
     await expect(note.getByText('Observed')).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(note).toHaveCount(0)

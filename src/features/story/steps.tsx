@@ -190,21 +190,22 @@ export const STEPS: Step[] = [
     day: 35,
     deal: null,
     highlight: 'health',
-    tryIt: 'Pick a suggested question under the brief. Each answer lists its sources.',
+    tryIt: 'Pick a suggested question under the road. Each answer lists its sources.',
   },
   {
     chapter: 'Act on a deal',
-    title: 'Where to spend yourself',
+    title: 'The road to Mar 31',
     body: (
       <>
         <p>
-          This is the defining decision. Maya’s scarce resources are her time, her title, her
-          pricing authority and her ability to unblock people. The home doesn’t show her everything.
-          It shows where those resources change an outcome.
+          A VP doesn’t run a quarter as a list of deals. She runs it as a road: a lane per manager,
+          deals spread out by when they close, the finish line on Mar 31 and Q2 already in view. The
+          quiet ones are dashed, because the data on them may be out of date.
         </p>
         <p>
-          In week 11 that’s three moves worth about $1M. They’re the difference between $13.0M and
-          plan. Everything else stays with her managers.
+          The defining decision is what glows. Maya’s scarce resources are her time, her title, her
+          pricing authority and her ability to unblock people. In week 11 three deals need one of
+          those, worth about $1M. Everything else stays with her managers.
         </p>
       </>
     ),
