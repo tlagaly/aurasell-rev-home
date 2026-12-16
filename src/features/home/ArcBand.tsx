@@ -35,15 +35,13 @@ export function ArcBand() {
     <section
       data-note="arc"
       aria-label="The quarter so far"
-      className="mx-auto max-w-[1320px] px-6 pb-5 text-ink @4xl:px-8"
+      className="relative overflow-hidden bg-night text-ink"
+      style={{
+        backgroundImage:
+          'radial-gradient(900px 420px at 82% 20%, rgb(106 76 224 / 0.28), transparent 70%)',
+      }}
     >
-      <div
-        className="card-night relative overflow-hidden px-6 pt-5 pb-3 @4xl:px-8"
-        style={{
-          backgroundImage:
-            'radial-gradient(900px 420px at 82% 20%, rgb(106 76 224 / 0.07), transparent 70%)',
-        }}
-      >
+      <div className="mx-auto max-w-[1320px] px-6 pt-5 pb-3 @4xl:px-8">
         <div className="flex items-center justify-between gap-4">
           <p data-note="phase" className="text-[12px] text-night-ink">
             <span className="font-semibold tracking-[0.12em] text-glow uppercase">{label}</span>

@@ -43,7 +43,7 @@ export function MovePanel() {
           aria-modal={false}
           aria-labelledby={move ? 'move-title' : 'ask-answer-title'}
           className={cx(
-            'fixed inset-y-0 right-0 z-30 w-[560px] max-w-full overflow-hidden border-l border-night-line bg-night shadow-[var(--shadow-pop)]',
+            'surface-night fixed inset-y-0 right-0 z-30 w-[560px] max-w-full overflow-hidden border-l border-night-line bg-night shadow-[var(--shadow-pop)]',
             beside && 'xl:relative xl:inset-auto xl:z-auto xl:shrink-0 xl:shadow-none',
           )}
           initial={{ width: 0, opacity: 0 }}

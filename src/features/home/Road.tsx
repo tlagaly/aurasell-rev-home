@@ -56,81 +56,79 @@ export function Road() {
   }, [day, span])
 
   return (
-    <section aria-label="The road to quarter end" className="pb-5 text-ink">
+    <section aria-label="The road to quarter end" className="bg-night pb-8 text-ink">
       <div className="mx-auto max-w-[1320px] px-6 @4xl:px-8">
-        <div className="card-night px-6 pb-6 @4xl:px-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-5">
-            <div>
-              <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.01em]">
-                The road to Mar 31
-              </h2>
-              <p className="mt-1 text-[13px] text-night-ink">
-                {moves.length
-                  ? `A lane per manager. The numbered ${moves.length > 1 ? 'deals are' : 'deal is'} yours to move, worth ${money(lift)}. Everything else is the managers’.`
-                  : 'A lane per manager. Nothing needs you in a deal. Amber rings are commit that may be dead.'}
-              </p>
-            </div>
-            <Legend />
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-night-line pt-5">
+          <div>
+            <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.01em]">
+              The road to Mar 31
+            </h2>
+            <p className="mt-1 text-[13px] text-night-ink">
+              {moves.length
+                ? `A lane per manager. The numbered ${moves.length > 1 ? 'deals are' : 'deal is'} yours to move, worth ${money(lift)}. Everything else is the managers’.`
+                : 'A lane per manager. Nothing needs you in a deal. Amber rings are commit that may be dead.'}
+            </p>
+          </div>
+          <Legend />
+        </div>
+
+        <div
+          data-note="moves"
+          className="mt-4 grid grid-cols-[150px_1fr] gap-x-4 @4xl:grid-cols-[190px_1fr]"
+        >
+          <span />
+          <div className="relative h-6 text-[11px] text-night-ink" aria-hidden>
+            {ticks.map((d) => (
+              <span
+                key={d}
+                className="absolute -translate-x-1/2 whitespace-nowrap"
+                style={{ left: `${pct(d) * 100}%` }}
+              >
+                {d === day ? 'Today' : formatDay(d)}
+              </span>
+            ))}
+            <span
+              className="absolute -translate-x-1/2 font-bold tracking-[0.1em] text-glow"
+              style={{ left: `${FINISH * 100}%` }}
+            >
+              MAR 31
+            </span>
+            <span className="absolute right-0">Q2</span>
           </div>
 
+          {lanes.map((lane) => (
+            <LaneRow
+              key={lane.id}
+              lane={lane}
+
+              pct={pct}
+              xOf={xOf}
+              measure={lane.id === lanes[0]!.id ? ref : undefined}
+              openId={openMoveId}
+            />
+          ))}
+        </div>
+
+        {people.length ? (
           <div
-            data-note="moves"
-            className="mt-4 grid grid-cols-[150px_1fr] gap-x-4 @4xl:grid-cols-[190px_1fr]"
+            data-note="health"
+            className="mt-5 flex flex-wrap items-start gap-x-8 gap-y-3 text-[13px]"
           >
-            <span />
-            <div className="relative h-6 text-[11px] text-night-ink" aria-hidden>
-              {ticks.map((d) => (
-                <span
-                  key={d}
-                  className="absolute -translate-x-1/2 whitespace-nowrap"
-                  style={{ left: `${pct(d) * 100}%` }}
-                >
-                  {d === day ? 'Today' : formatDay(d)}
-                </span>
-              ))}
-              <span
-                className="absolute -translate-x-1/2 font-bold tracking-[0.1em] text-glow"
-                style={{ left: `${FINISH * 100}%` }}
-              >
-                MAR 31
-              </span>
-              <span className="absolute right-0">Q2</span>
-            </div>
-
-            {lanes.map((lane) => (
-              <LaneRow
-                key={lane.id}
-                lane={lane}
-
-                pct={pct}
-                xOf={xOf}
-                measure={lane.id === lanes[0]!.id ? ref : undefined}
-                openId={openMoveId}
+            <span className="pt-1 text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
+              Off the road
+            </span>
+            {people.map((u) => (
+              <OffRoad
+                key={u.id}
+                tag={u.tag}
+                title={u.title}
+                ask={u.ask}
+                who={u.who}
+                action={u.action}
               />
             ))}
           </div>
-
-          {people.length ? (
-            <div
-              data-note="health"
-              className="mt-5 flex flex-wrap items-start gap-x-8 gap-y-3 text-[13px]"
-            >
-              <span className="pt-1 text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
-                Off the road
-              </span>
-              {people.map((u) => (
-                <OffRoad
-                  key={u.id}
-                  tag={u.tag}
-                  title={u.title}
-                  ask={u.ask}
-                  who={u.who}
-                  action={u.action}
-                />
-              ))}
-            </div>
-          ) : null}
-        </div>
+        ) : null}
       </div>
     </section>
   )
