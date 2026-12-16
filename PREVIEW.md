@@ -12,3 +12,4 @@ In review now:
 - #34 Aurasell look: light canvas, sans type, app nav, Ask Aurasell button
 - #35 Audit fixes: Maya's call with a range, moves as upside, one quiet rule, manager hold on
 - #36 Night scheme back, with Maya's call as a range bar
+- #37 Right rail: Needs you + quarter health
