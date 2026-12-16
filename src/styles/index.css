@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Evolved from Aurasell's current look: same navy sidebar and violet AI
+ * voice, calmer neutrals, and one small signal palette that only ever means movement.
+ * See docs/decisions/0003-visual-tokens.md.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+
+  --color-nav: #141623;
+  --color-nav-2: #1d2033;
+  --color-nav-ink: #a3a7c2;
+  --color-canvas: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-ink: #12131c;
+  --color-ink-2: #4a4d5e;
+  --color-ink-3: #8a8da0;
+  --color-line: #e6e7ee;
+  --color-line-2: #d5d7e1;
+
+  --color-ai: #6a4ce0;
+  --color-ai-2: #8b73ff;
+  --color-ai-wash: #f3f0ff;
+  --color-ai-ink: #3d2a8f;
+
+  --color-up: #1f8a5b;
+  --color-up-wash: #e8f5ee;
+  --color-down: #c2412d;
+  --color-down-wash: #fcece9;
+  --color-steady: #5b6b8c;
+  --color-caution: #b7791f;
+  --color-caution-wash: #fdf4e3;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(18 19 28 / 0.04), 0 1px 1px rgb(18 19 28 / 0.02);
+  --shadow-pop: 0 12px 32px -8px rgb(18 19 28 / 0.18), 0 2px 6px rgb(18 19 28 / 0.06);
+
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+  --dur-slow: 420ms;
+  --ai-edge: linear-gradient(120deg, #6a4ce0 0%, #c04fd8 45%, #f08a4b 100%);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Gradient edge on anything the AI wrote or changed. */
+.ai-edge {
+  position: relative;
+  border-radius: var(--radius-card);
+}
+.ai-edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ai-edge);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ai);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
