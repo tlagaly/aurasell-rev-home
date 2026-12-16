@@ -40,6 +40,39 @@ export const TRACK_RECORDS: TrackRecord[] = [
   },
 ]
 
+/**
+ * Each manager's week-6 call vs what closed, last four quarters, oldest first. Fictional. The
+ * four average to the managers' row above, quarter by quarter. Shown in each lane as a
+ * coaching signal: who could use help calling it, not who was wrong.
+ */
+export const MANAGER_RECORDS: Record<string, number[]> = {
+  priya: [0.12, 0.1, 0.08, 0.06],
+  daniel: [0.05, 0.09, 0.06, 0.08],
+  rosa: [0.08, 0.11, 0.13, 0.16],
+  sam: [0.11, 0.18, -0.07, 0.02],
+}
+
+export type CallTrend = 'closer' | 'steady' | 'drifting' | 'swings'
+
+/** How a manager's calls are moving: the one-word read beside the dots. */
+export function callTrend(errors: readonly number[]): CallTrend {
+  const signs = new Set(errors.map((e) => Math.sign(e)))
+  if (signs.has(1) && signs.has(-1)) return 'swings'
+  const up = errors.every((e, i) => i === 0 || e >= errors[i - 1]!)
+  const down = errors.every((e, i) => i === 0 || e <= errors[i - 1]!)
+  if (down) return 'closer'
+  if (up) return 'drifting'
+  return 'steady'
+}
+
+/** Average miss across the quarters given. */
+export const avgMiss = (errors: readonly number[]) =>
+  errors.reduce((t, e) => t + e, 0) / (errors.length || 1)
+
+/** Calls running high and getting higher: worth her time as a coach, before the next call. */
+export const needsCoaching = (errors: readonly number[]) =>
+  callTrend(errors) === 'drifting' && avgMiss(errors) >= 0.1
+
 /** Last quarter's misses grouped by cause, for the Reset phase. */
 export const LAST_QUARTER_SLIPS = [
   { cause: 'Single-threaded', count: 4, note: 'Only the champion was engaged at proposal.' },

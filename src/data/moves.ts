@@ -9,7 +9,8 @@
 import { decisionQueue } from './brief'
 import { PHASE_START, QUARTER_DAYS, QUOTA } from './calendar'
 import { commitOf, dataHealth, snapshots, totals } from './forecast'
-import { managerOf } from './people'
+import { MANAGER_RECORDS, needsCoaching } from './calibration'
+import { MANAGERS, managerOf } from './people'
 import type { Day, Deal, DealSnapshot, Lever, VpDecision } from './types'
 import { countWord, money } from '../lib/format'
 
@@ -296,7 +297,9 @@ export function landing(day: Day, decisions: readonly VpDecision[]) {
 
 export interface Unblock {
   id: string
-  tag: 'Data gap' | 'Product'
+  tag: 'Data gap' | 'Product' | 'Coaching'
+  /** Button label, when it isn't "Ask {who}". */
+  action?: string
   who: string
   title: string
   ask: string
@@ -352,6 +355,25 @@ export function unblocks(day: Day, decisions: readonly VpDecision[]): Unblock[] 
       managers: [...new Set(stale.map((s) => managerOf(s.ownerId).name.split(' ')[0]!))],
       dealIds: stale.map((s) => s.dealId),
     })
+  }
+  // Coaching, from the inspect phase through quarter end: the manager whose calls run high and
+  // keep climbing. Framed as time she gives, not a grade.
+  if (day >= 21 && day <= QUARTER_DAYS) {
+    for (const m of MANAGERS) {
+      const errors = MANAGER_RECORDS[m.id] ?? []
+      if (!needsCoaching(errors)) continue
+      const name = m.name.split(' ')[0]!
+      out.push({
+        id: `coach-${m.id}`,
+        tag: 'Coaching',
+        who: name,
+        action: `Offer ${name} the time`,
+        title: `${name}’s calls have run high and climbed four quarters straight`,
+        ask: 'Walk the commit together before Thursday. A second pair of eyes, not a correction',
+        managers: [name],
+        dealIds: [],
+      })
+    }
   }
   return out
 }

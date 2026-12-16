@@ -3,7 +3,8 @@
  * they're expected to close, sized by amount. Quiet deals are marked as possibly out of date,
  * and the moves that need Maya sit on the road where they block.
  */
-import { QUARTER_DAYS, lastForecastCall } from './calendar'
+import { MANAGER_RECORDS, avgMiss, callTrend, needsCoaching, type CallTrend } from './calibration'
+import { QUARTER_DAYS, QUOTA, lastForecastCall } from './calendar'
 import { changesBetween, dataHealth, snapshots } from './forecast'
 import { movesFor, type Move } from './moves'
 import { MANAGERS, firstName, managerOf } from './people'
@@ -36,16 +37,35 @@ export interface Lane {
   /** AI commit with no buyer activity in a month: the lane's biggest risk. */
   quiet: number
   nextQ: number
-  /** How the manager's week-6 calls have landed, from past quarters. Fictional; averages to the managers' track record. */
-  calibration: string
+  /** Q2 pipeline against what this lane should carry into Apr 1, and where it should be today. */
+  q2: { need: number; pace: number; status: 'ahead' | 'on pace' | 'behind' }
+  /** How the manager's week-6 calls have landed, last four quarters. A coaching signal. */
+  calls: { errors: number[]; avg: number; trend: CallTrend; coach: boolean }
   stops: Stop[]
 }
 
-const CALIBRATION: Record<string, string> = {
-  priya: 'Calls run 9% high (4 qtrs)',
-  daniel: 'Calls run 7% high (4 qtrs)',
-  rosa: 'Calls run 12% high (4 qtrs)',
-  sam: 'Calls run 6% high (4 qtrs)',
+/**
+ * Pipeline each lane should carry into Apr 1: 1.2x its share of a flat $14M Q2 plan. In past
+ * quarters that hit plan, about that much was already open on day one and the rest was made
+ * in-quarter. Fictional benchmark.
+ */
+export const Q2_NEED = (QUOTA / MANAGERS.length) * 1.2
+
+/** Where a lane's Q2 pipeline should be on a given day, building evenly toward Q2_NEED. */
+export function q2Status(have: number, day: Day): Lane['q2'] {
+  const pace = Q2_NEED * Math.min(1, Math.max(day, 1) / QUARTER_DAYS)
+  const r = have / pace
+  return { need: Q2_NEED, pace, status: r >= 1.15 ? 'ahead' : r >= 0.9 ? 'on pace' : 'behind' }
+}
+
+function callsFor(id: string): Lane['calls'] {
+  const errors = MANAGER_RECORDS[id] ?? []
+  return {
+    errors,
+    avg: avgMiss(errors),
+    trend: callTrend(errors),
+    coach: needsCoaching(errors),
+  }
 }
 
 /** Most stops a lane shows. The rest roll into the lane total. */
@@ -125,7 +145,8 @@ export function roadFor(day: Day, decisions: readonly VpDecision[]): Lane[] {
       won,
       onRoad,
       nextQ,
-      calibration: CALIBRATION[m.id] ?? '',
+      q2: q2Status(nextQ, d),
+      calls: callsFor(m.id),
       stops,
     }
   })
