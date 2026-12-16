@@ -13,8 +13,13 @@
     {
       "id": "week11-shape-move",
       "day": 71,
-      "label": "Week 11 with the first glowing move open in the shaping workspace.",
-      "steps": [{ "click": "^Shape this move", "wait": 800 }]
+      "label": "Week 11 with the first numbered move (Halden) open in the side panel beside the road.",
+      "steps": [
+        {
+          "click": "Halden",
+          "wait": 900
+        }
+      ]
     },
     {
       "id": "account",
