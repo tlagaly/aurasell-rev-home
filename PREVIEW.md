@@ -15,3 +15,4 @@ In review now:
 - #37 Right rail: Needs you + quarter health
 - #38 No mode switch; timeline split into stages
 - #39 Maya's call on the arc; subheadline back
+- #40 Mar 31 zoom zone; brief + Worth asking in one card; tighter rail
