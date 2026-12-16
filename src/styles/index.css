@@ -16,7 +16,7 @@
   --color-surface: #ffffff;
   --color-ink: #12131c;
   --color-ink-2: #4a4d5e;
-  --color-ink-3: #8a8da0;
+  --color-ink-3: #696c80;
   --color-line: #e6e7ee;
   --color-line-2: #d5d7e1;
 
@@ -25,12 +25,12 @@
   --color-ai-wash: #f3f0ff;
   --color-ai-ink: #3d2a8f;
 
-  --color-up: #1f8a5b;
+  --color-up: #177a4f;
   --color-up-wash: #e8f5ee;
-  --color-down: #c2412d;
+  --color-down: #b73a26;
   --color-down-wash: #fcece9;
   --color-steady: #5b6b8c;
-  --color-caution: #b7791f;
+  --color-caution: #93600f;
   --color-caution-wash: #fdf4e3;
 
   --radius-card: 14px;

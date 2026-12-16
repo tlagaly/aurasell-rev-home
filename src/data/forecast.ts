@@ -273,8 +273,12 @@ export function dataHealth(day: Day, decisions: readonly VpDecision[] = []): Hea
         ageDays: day - s.closeDay,
       })
     else if (s.calls.rep?.category === 'commit') {
-      const quiet = day - (s.lastBuyerSignal?.day ?? s.deal.events[0]!.day)
-      if (quiet >= 21)
+      const lastTouch = s.deal.events.reduce(
+        (m, e) => (e.day <= day && e.type !== 'call' && e.by !== 'ai' ? Math.max(m, e.day) : m),
+        -Infinity,
+      )
+      const quiet = day - Math.max(lastTouch, 0)
+      if (quiet >= 30 && s.amount >= 100_000)
         issues.push({
           dealId: s.deal.id,
           account: s.deal.account,
