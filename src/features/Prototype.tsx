@@ -7,6 +7,7 @@ import { useStore } from '../state/store'
 import { useUrlState } from '../state/useUrlState'
 import { DealDrawer } from './deal/DealDrawer'
 import { MovePanel } from './home/MovePanel'
+import { Rail } from './home/Rail'
 import { Home } from './home/Home'
 import { NotesOverlay } from './story/NotesOverlay'
 import { StoryRail, useStoryHighlight } from './story/StoryRail'
@@ -88,6 +89,7 @@ export function Prototype() {
           )}
         </AnimatePresence>
       </div>
+      {mode !== 'story' ? <Rail /> : null}
       <MovePanel />
       <DealDrawer />
       <NotesOverlay />

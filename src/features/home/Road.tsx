@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { QUARTER_DAYS, formatDay } from '../../data/calendar'
-import { RESOURCE, movesFor, unblocks } from '../../data/moves'
+import { RESOURCE, movesFor } from '../../data/moves'
 import {
   layoutStops,
   roadFor,
@@ -39,7 +39,6 @@ export function Road() {
   const decisions = useStore((s) => s.decisions)
   const openMoveId = useStore((s) => s.openMoveId)
   const lanes = useMemo(() => roadFor(day, decisions), [day, decisions])
-  const people = useMemo(() => unblocks(day, decisions), [day, decisions])
   const [ref, w] = useWidth<HTMLDivElement>()
   const span = Math.max(1, QUARTER_DAYS - day)
   // Slipped deals sit just past the finish line, in Q2.
@@ -108,27 +107,6 @@ export function Road() {
             />
           ))}
         </div>
-
-        {people.length ? (
-          <div
-            data-note="health"
-            className="mt-5 flex flex-wrap items-start gap-x-8 gap-y-3 text-[13px]"
-          >
-            <span className="pt-1 text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
-              Off the road
-            </span>
-            {people.map((u) => (
-              <OffRoad
-                key={u.id}
-                tag={u.tag}
-                title={u.title}
-                ask={u.ask}
-                who={u.who}
-                action={u.action}
-              />
-            ))}
-          </div>
-        ) : null}
       </div>
     </section>
   )
@@ -441,55 +419,5 @@ function StopMark({
         </span>
       ) : null}
     </li>
-  )
-}
-
-function OffRoad({
-  tag,
-  title,
-  ask,
-  who,
-  action,
-}: {
-  tag: string
-  title: string
-  ask: string
-  who: string
-  action?: string
-}) {
-  const showToast = useStore((s) => s.showToast)
-  const coach = tag === 'Coaching'
-  return (
-    <div className="flex max-w-[520px] items-start gap-3">
-      <span
-        className={cx(
-          'mt-0.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold whitespace-nowrap',
-          tag === 'Product'
-            ? 'bg-ai-wash text-ai-ink'
-            : coach
-              ? 'bg-up-wash text-up'
-              : 'bg-caution-wash text-caution',
-        )}
-      >
-        {tag}
-      </span>
-      <span className="min-w-0 leading-snug">
-        <span className="font-semibold text-ink">{title}.</span>{' '}
-        <span className="text-night-ink">{ask}.</span>{' '}
-        <button
-          type="button"
-          onClick={() =>
-            showToast(
-              coach
-                ? `Offered ${who} time before Thursday. Nothing is booked until ${who} picks a slot.`
-                : `Asked ${who}. Their answer will show up here.`,
-            )
-          }
-          className="font-semibold text-glow underline decoration-glow/40 underline-offset-2 hover:decoration-glow"
-        >
-          {action ?? `Ask ${who.split(' ')[0]}`}
-        </button>
-      </span>
-    </div>
   )
 }
