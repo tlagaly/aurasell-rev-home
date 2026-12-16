@@ -9,4 +9,4 @@ test-results
 .DS_Store
 
 # persona panel screenshots (regenerate with tools/persona-panel/capture.mjs)
-tools/persona-panel/out/
+tools/persona-panel/out*/
