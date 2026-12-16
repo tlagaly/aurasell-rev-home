@@ -33,6 +33,14 @@
   --color-caution: #93600f;
   --color-caution-wash: #fdf4e3;
 
+  /* The arc band: the quarter at night, so the one bright line is the one that matters. */
+  --color-night: #0e1020;
+  --color-night-2: #1a1c33;
+  --color-night-line: #2b2c45;
+  --color-night-ink: #a6a5c2;
+  --color-night-dim: #6f6e8c;
+  --color-glow: #cdbfff;
+
   --radius-card: 14px;
   --shadow-card: 0 1px 2px rgb(18 19 28 / 0.04), 0 1px 1px rgb(18 19 28 / 0.02);
   --shadow-pop: 0 12px 32px -8px rgb(18 19 28 / 0.18), 0 2px 6px rgb(18 19 28 / 0.06);

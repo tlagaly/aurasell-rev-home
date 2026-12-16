@@ -53,7 +53,10 @@ export function ChangesCard() {
                 <span className="min-w-0">
                   <span className="block truncate text-[13px] font-medium">{c.account}</span>
                   <span className="block truncate text-xs text-ink-2">
-                    {firstName(c.by)}, {formatDay(c.day)} · {c.detail}
+                    {firstName(c.by)} · {formatDay(c.day)}
+                    {c.detail.includes(': ')
+                      ? ` · ${c.detail.split(': ').slice(1).join(': ')}`
+                      : ''}
                   </span>
                 </span>
                 <span
@@ -95,7 +98,7 @@ export function DisagreeCard() {
   )
   return (
     <Card note="disagree">
-      <CardHeader title="Where the calls disagree" meta="Rep says commit, AI doesn't" />
+      <CardHeader title="Where the calls disagree" meta="Reps say commit. The AI doesn’t." />
       {rows.length === 0 ? (
         <p className="px-5 pb-5 text-[13px] text-ink-2">
           Reps and the AI agree on every commit deal.

@@ -18,7 +18,7 @@ test.describe('Flow 1: the Monday brief', () => {
       await expect(
         page.locator('[data-note="callers"]').getByText(who, { exact: true }),
       ).toBeVisible()
-    await expect(page.getByText('runs 18% high')).toBeVisible()
+    await expect(page.getByText('usually 18% high')).toBeVisible()
   })
 
   test('the scrubber moves the home through the quarter', async ({ page }) => {

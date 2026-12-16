@@ -19,7 +19,7 @@ import { HEROES } from './heroes'
 import { firstName } from './people'
 import { snapshot } from './replay'
 import type { Day, VpDecision } from './types'
-import { money, pct, signedMoney } from '../lib/format'
+import { countWord, money, pct, signedMoney } from '../lib/format'
 
 export interface BriefLine {
   text: string
@@ -53,7 +53,7 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
       headline: `Week ${weekOf(day)}. ${thin ? 'Coverage is the thing to watch.' : 'A steady start.'}`,
       lines: [
         {
-          text: `You have ${money(cov.thisQ)} of open pipeline against ${money(cov.remaining)} still to close, ${cov.thisRatio.toFixed(1)}x coverage. ${thin ? 'That’s below the 2.5x you’ve needed in past quarters.' : 'That’s in line with past quarters.'}`,
+          text: `${money(cov.thisQ)} of open pipeline against ${money(cov.remaining)} still to close, ${cov.thisRatio.toFixed(1)}x coverage. ${thin ? 'Past quarters needed 2.5x.' : 'That’s in line with past quarters.'}`,
           cite: 'Open opportunities closing this quarter, from the CRM as of this morning.',
           tone: thin ? 'caution' : undefined,
         },
@@ -77,7 +77,7 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
     const delta = commitOf(t, 'manager') - commitOf(before, 'manager')
     const lines: BriefLine[] = [
       {
-        text: `Since ${day - since <= 4 ? 'Thursday’s' : 'the last'} forecast call, your managers’ commit moved ${signedMoney(delta)} to ${money(commitOf(t, 'manager'))}. ${shown.length} changes matter${heldBack ? `, and I held back ${heldBack} small ones` : ''}.`,
+        text: `Since ${day - since <= 4 ? 'Thursday’s' : 'the last'} forecast call, the managers’ commit moved ${signedMoney(delta)} to ${money(commitOf(t, 'manager'))}. ${shown.length} changes matter${heldBack ? `, and I held back ${heldBack} small ones` : ''}.`,
         cite: `Every commit change between ${formatDay(since)} and ${formatDay(day)}. Changes under $100K are held back unless they match a known pattern.`,
         tone: delta >= 0 ? 'up' : 'down',
       },
@@ -127,14 +127,13 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
     const queue = decisionQueue(day, decisions)
     const lines: BriefLine[] = [
       {
-        text: `${daysLeft(day)} days left. ${money(t.won)} is closed and ${money(Math.max(0, gap))} is still to go. Your Thursday call was ${money(vpCallAt(day, decisions) ?? 0)}.`,
-        cite: 'Closed-won this quarter, and your last submitted call.',
+        text: `${daysLeft(day)} days left. ${money(t.won)} closed, ${money(Math.max(0, gap))} to go. Thursday’s call was ${money(vpCallAt(day, decisions) ?? 0)}.`,
+        cite: 'Closed-won this quarter, and the last call Maya submitted.',
       },
     ]
     if (queue.length) {
-      const sum = queue.reduce((s, q) => s + q.snap!.amount, 0)
       lines.push({
-        text: `${queue.length === 1 ? 'One deal' : `${queue.length} deals`} worth ${money(sum)} need something only you can do: ${queue.map((q) => `[[${q.deal.id}]]`).join(', ')}. Everything else is with your managers.`,
+        text: 'The managers have the rest. Each move shows what to check before you act.',
         cite: 'Open deals where the next step needs VP authority, an exec contact, or a cross-team unblock.',
         tone: 'ai',
       })
@@ -153,7 +152,9 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
     if (!queue.length && decisions.every((d) => day < d.day + 6))
       return { headline: 'Nothing needs you today.', lines, calm: true }
     return {
-      headline: queue.length ? 'A few deals need you this week.' : 'Your decisions are paying off.',
+      headline: queue.length
+        ? `${queue.length === 1 ? 'One deal needs' : `${countWord(queue.length)} deals need`} you this week.`
+        : 'The moves are paying off.',
       lines,
     }
   }
@@ -165,13 +166,13 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
     headline: `Q1 closed at ${money(end.won)}, ${pct(att)} of plan.`,
     lines: [
       {
-        text: `At the week-5 forecast call your number was ${money(vpCallAt(31, decisions) ?? 0)}. The AI’s was ${money(commitOf(totals(31, decisions), 'ai'))} and the reps’ roll-up was ${money(commitOf(totals(31, decisions), 'rep'))}.`,
+        text: `At the week-5 call you said ${money(vpCallAt(31, decisions) ?? 0)}, the AI said ${money(commitOf(totals(31, decisions), 'ai'))} and the reps said ${money(commitOf(totals(31, decisions), 'rep'))}.`,
         cite: 'Calls as submitted on Thu Feb 4, against closed-won at quarter end.',
       },
       {
         text:
           decisions.length > 0
-            ? `${decisions.length} of your decisions in the last three weeks touched ${money(decisions.reduce((s, d) => s + (snapshot(dealById(d.dealId)!, QUARTER_DAYS, decisions)?.amount ?? 0), 0))} that closed. That’s the gap between a miss and the number.`
+            ? `${countWord(decisions.length)} decision${decisions.length > 1 ? 's' : ''} in the last three weeks touched ${money(decisions.reduce((s, d) => s + (snapshot(dealById(d.dealId)!, QUARTER_DAYS, decisions)?.amount ?? 0), 0))} that closed. That’s the gap between a miss and the number.`
             : 'Three deals that needed a VP decision slipped to Q2. Each one had a clear lever in the last three weeks.',
         cite: 'Decisions log, with reasons, and the outcome of each deal.',
         tone: decisions.length ? 'up' : 'down',

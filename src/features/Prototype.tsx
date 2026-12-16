@@ -76,6 +76,9 @@ export function Prototype() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               className="absolute inset-0 z-20 overflow-y-auto bg-canvas"
+              tabIndex={0}
+              role="region"
+              aria-label="Story page"
             >
               <StoryPage />
             </motion.div>

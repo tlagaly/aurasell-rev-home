@@ -3,7 +3,14 @@
  * an element) or shows a short page. Written in Tyler's voice.
  */
 import type { ReactNode } from 'react'
-import { ProblemPage, PrinciplesPage, ReleasePage, LeadershipPage, EndPage } from './pages'
+import {
+  ProblemPage,
+  PrinciplesPage,
+  ChoicesPage,
+  ReleasePage,
+  LeadershipPage,
+  EndPage,
+} from './pages'
 
 export interface Step {
   chapter: string
@@ -13,6 +20,8 @@ export interface Step {
   day?: number
   deal?: string | null
   highlight?: string
+  /** A move to open on the home, so the story can show the shaping step. */
+  move?: string
   /** 'clear' resets the VP's decisions; 'brightwater' makes sure that decision exists. */
   decisions?: 'clear' | 'brightwater'
   /** A nudge to try something in the prototype. */
@@ -67,6 +76,23 @@ export const STEPS: Step[] = [
   },
   {
     chapter: 'The idea',
+    title: 'Keep, change, add, cut',
+    body: (
+      <>
+        <p>
+          Aurasell already has good pieces. They’re spread across forecast, analytics and agents,
+          and the home is built for reps.
+        </p>
+        <p>
+          So I kept what earns trust, changed what a VP can’t act on, and left one popular thing out
+          on purpose.
+        </p>
+      </>
+    ),
+    page: ChoicesPage,
+  },
+  {
+    chapter: 'The idea',
     title: 'The home knows where it is in the quarter',
     body: (
       <>
@@ -86,7 +112,7 @@ export const STEPS: Step[] = [
   },
   {
     chapter: 'Monday morning',
-    title: 'Week 6 opens on a brief, not a grid of tiles',
+    title: 'Week 6: what changed, in a few lines',
     body: (
       <>
         <p>
@@ -102,18 +128,21 @@ export const STEPS: Step[] = [
   },
   {
     chapter: 'Monday morning',
-    title: 'The number, with its path',
+    title: 'The quarter as one arc',
     body: (
       <>
         <p>
-          Every competitor has a “what changed” waterfall. I wanted the path instead. A commit
-          that’s been steady for six weeks means something different from one that jumped yesterday.
+          Every competitor has a “what changed” waterfall. I wanted the path instead: what has
+          closed, how the AI forecast and Maya’s own calls moved, and where it all lands.
         </p>
-        <p>Hover the chart to see each caller’s number on any day.</p>
+        <p>
+          The headline isn’t a metric. It’s a sentence about where the quarter lands as it stands.
+          Once Maya has moves to make, a second cone shows what they’d add.
+        </p>
       </>
     ),
     day: 35,
-    highlight: 'number',
+    highlight: 'trajectory',
   },
   {
     chapter: 'Monday morning',
@@ -154,9 +183,8 @@ export const STEPS: Step[] = [
     title: 'Can you trust it?',
     body: (
       <p>
-        Data health sits next to the number, as a short list of exceptions with an owner and an age,
-        already routed to the owner. No more spending half a day fixing the report before the
-        forecast review.
+        Stale commits show up as a count and an ask for RevOps, not as a list of deals for Maya to
+        chase. She unblocks her people. She doesn’t do their data entry.
       </p>
     ),
     day: 35,
@@ -165,39 +193,47 @@ export const STEPS: Step[] = [
   },
   {
     chapter: 'Act on a deal',
-    title: 'In the last weeks, the home becomes a short queue',
+    title: 'Where to spend yourself',
     body: (
       <>
         <p>
-          It’s week 11. Maya’s real levers are her own weight: a discount, an exec call, unblocking
-          legal. The home shows only the deals where one of those changes the outcome. Everything
-          else stays with her managers.
+          This is the defining decision. Maya’s scarce resources are her time, her title, her
+          pricing authority and her ability to unblock people. The home doesn’t show her everything.
+          It shows where those resources change an outcome.
         </p>
-        <p>This is the daily action flow from the brief.</p>
+        <p>
+          In week 11 that’s three moves worth about $1M. They’re the difference between $13.0M and
+          plan. Everything else stays with her managers.
+        </p>
       </>
     ),
     day: 71,
     deal: null,
-    highlight: 'queue',
+    highlight: 'moves',
     decisions: 'clear',
   },
   {
     chapter: 'Act on a deal',
-    title: 'One step from seeing to doing',
+    title: 'Shape the move, don’t just approve it',
     body: (
       <>
         <p>
-          Brightwater’s CFO has never been on a call. An agent has drafted Maya’s note. It goes
-          through Rosa, the manager, so Maya isn’t going around her, and nothing is sent until she
-          approves.
+          An approve button trains people to approve. So before anything goes out, Maya checks what
+          the AI assumed. Each claim has a source, and the AI flags its own weak evidence: “budget
+          is approved” only came from the champion.
         </p>
-        <p>She adds one line on why. A reason is one line, or it doesn’t get written.</p>
+        <p>
+          If she’s not sure, the move turns into a question for Marcus first. If she’s sure, she
+          shapes it (who joins, what to ask), reads the draft that results, and leaves one line on
+          why. It goes through Rosa, so she isn’t going around her manager.
+        </p>
       </>
     ),
     day: 71,
-    deal: 'brightwater',
-    highlight: 'lever',
-    tryIt: 'Click “Ask for a CFO call”, add a reason, and approve it.',
+    deal: null,
+    move: 'brightwater',
+    highlight: 'shape',
+    tryIt: 'Mark each assumption, pick who joins, add a reason and send it.',
   },
   {
     chapter: 'Act on a deal',
@@ -209,7 +245,10 @@ export const STEPS: Step[] = [
           Here the home tells Maya on its own: the CFO joined, redlines came back, and a signature
           date is set.
         </p>
-        <p>Over a quarter, that record teaches the team which moves actually work.</p>
+        <p>
+          The record keeps how she shaped the move, too. Over a quarter, that teaches the team which
+          moves actually work.
+        </p>
       </>
     ),
     day: 77,
@@ -243,8 +282,8 @@ export const STEPS: Step[] = [
     title: 'How I’d release and validate it',
     body: (
       <p>
-        A concept is a set of bets. Here’s how I’d test them in order, and what would change my
-        mind.
+        A small team moves a quarter at a time. Here’s what ships in one quarter, what would change
+        my mind, and what decides the next bet.
       </p>
     ),
     page: ReleasePage,
@@ -254,8 +293,8 @@ export const STEPS: Step[] = [
     title: 'How I’d lead the work',
     body: (
       <p>
-        This was built the way I’d want a team to build with AI: small reviewed changes, written
-        guardrails, and an honest record of who did what.
+        How I’d guide a designer, work with Product and Engineering, and settle disagreements. This
+        project gave me a real example of each.
       </p>
     ),
     page: LeadershipPage,
