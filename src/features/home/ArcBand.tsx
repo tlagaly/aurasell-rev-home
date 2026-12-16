@@ -90,9 +90,7 @@ export function ArcBand() {
               </em>
               {head.after}
             </h1>
-            <p className="mt-2 max-w-[680px] text-[16px] leading-snug text-night-ink">
-              {sub}
-            </p>
+            <p className="mt-2 max-w-[680px] text-[16px] leading-snug text-night-ink">{sub}</p>
           </div>
           <div data-note="number" className="text-right">
             <p className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
