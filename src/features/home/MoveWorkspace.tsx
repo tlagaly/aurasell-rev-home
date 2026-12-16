@@ -27,8 +27,8 @@ export function MoveWorkspace({ move }: { move: Move }) {
   const [params, setParams] = useState<Record<string, string>>(() =>
     Object.fromEntries(spec.options.map((o) => [o.id, o.default])),
   )
-  // The manager is always in. Maya can hold the send until the manager has seen it.
-  const [hold, setHold] = useState(false)
+  // The manager is always in, and sees the move before it goes out unless Maya says otherwise.
+  const [hold, setHold] = useState(true)
   const rep = firstName(owner)
   const [edited, setEdited] = useState<string | null>(null)
   const [reason, setReason] = useState('')
@@ -126,12 +126,12 @@ export function MoveWorkspace({ move }: { move: Move }) {
               type="button"
               onClick={() =>
                 showToast(
-                  `Asked ${spec.blindSpot.who}, with ${mgr} copied. Their answer will show up on this move.`,
+                  `Asked ${mgr} to check with ${spec.blindSpot.who}. The answer will show up on this move.`,
                 )
               }
               className="shrink-0 rounded-full border border-line-2 bg-surface px-2.5 py-1 text-xs font-semibold text-ink hover:bg-canvas"
             >
-              Ask {spec.blindSpot.who}
+              Ask {spec.blindSpot.who} via {mgr}
             </button>
           </div>
           {wrong.length ? (

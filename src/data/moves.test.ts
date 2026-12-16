@@ -34,7 +34,7 @@ describe('moves', () => {
     expect(arcHeadline(71, [])).toEqual({
       before: 'Landing at $13.0M. ',
       emph: 'Three moves',
-      after: ' get it to plan.',
+      after: ' could add $1.0M, but $2.4M of commit has gone quiet.',
     })
     expect(arcHeadline(92, []).before).toMatch(/^The quarter closed at \$13\.0M/)
   })

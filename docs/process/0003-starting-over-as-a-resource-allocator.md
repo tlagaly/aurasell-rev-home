@@ -149,3 +149,18 @@ Then the brief and Worth asking stacked, both full width: the brief on top, the 
 With the layout settled, Tyler asked to align the visuals with the app itself. The home kept its structure (the arc, the road, four cards, the side panel) and took the app's look: the light canvas, white cards with a hairline and a soft shadow, one sans typeface with bold page headlines, the navy icon rail with the app's own sections, the violet AI voice, and the Ask Aurasell button in its usual top-right spot (it jumps to the ask box). The night palette is gone; deals on the road are violet when the AI says commit and amber when they've gone quiet. No purple outlines.
 
 ![The home in the Aurasell look](img/aurasell-look.png)
+
+## Auditing against the jobs
+
+Tyler asked for a last audit: how well does this serve the jobs a VP hires a home for? The persona panel ran again on the Aurasell-look build and graded five jobs. Spending her time scored best. The number and the story up scored worst, for reasons the code confirmed: Maya's own call was missing, the moves glowed like they were part of the forecast, "quiet" meant 17 days in one place and 30 in another, and the CRO draft called a 13% miss "in line" with a usual 18%.
+
+Six small fixes went in before the link went out:
+
+- **Her call, with a range.** The header shows Maya's call and where the four calls likely land once each is corrected for its track record.
+- **Moves are upside, not forecast.** "Could add $1.0M" sits outside the call, and the headline says when quiet commit outweighs it.
+- **The bridge stays in close week.** The change list is most useful when the stakes are highest.
+- **Managers first, by default.** A move holds for the manager unless Maya unchecks it, and asking a rep goes through their manager.
+- **Labels that say what they measure.** Track records name their window (week-6 calls vs closed, last four quarters), and drifting calls show in amber, not green.
+- **One quiet rule.** Quiet means no buyer reply in a month, everywhere. The close-week brief leads with it.
+
+![The home after the audit fixes](img/audit-fixes.png)
