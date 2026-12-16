@@ -29,7 +29,7 @@ Shared files in `tools/persona-panel/`: `context.md` (product and fictional comp
    - the persona file, plus `context.md`, `protocol.md`, `tasks.md`
    - the glance screenshots, in order, and the tasks from `tasks.md` to run
    - "Do not read docs/ or src/." and "No em dashes."
-   - the output path: `tools/persona-panel/runs/<date>-<idea>/<persona>.md`
+   - that it should return its full answer as its final message. The persona agents can only read, so you save each answer to `tools/persona-panel/runs/<date>-<idea>/<persona>.md`.
 5. Synthesize into `runs/<date>-<idea>/summary.md`: the "what do I do first" answer, a prioritized table (problem, who hit it, fix), what to keep, and what to retest. Check anything that looks like a bug (numbers that don't add up, missing deals) against the code before you report it.
 6. Label the result a hypothesis. These are simulated users from the research, not real VPs, and agreement between them is weak evidence.
 
