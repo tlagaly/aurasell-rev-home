@@ -21,7 +21,7 @@ export function Cover() {
             </svg>
             Rev home concept
           </span>
-          <span>Tyler Lagaly · Principal Product Designer exercise</span>
+          <span>Tyler Lagaly · Principal Design Manager exercise</span>
         </header>
 
         <main className="flex flex-1 flex-col justify-center py-16">
@@ -39,7 +39,7 @@ export function Cover() {
             transition={{ duration: 0.6, delay: 0.06, ease }}
             className="mt-5 max-w-3xl font-serif text-[52px] leading-[1.06] font-medium tracking-[-0.02em]"
           >
-            A home that tells the story of the quarter, not a snapshot someone can prop up.
+            A home that tells a VP where to spend herself.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -48,8 +48,8 @@ export function Cover() {
             className="mt-6 max-w-2xl text-lg leading-relaxed text-nav-ink"
           >
             Revenue leaders don’t lack data. They lack a number they trust and a clear next move.
-            This concept shows how the number got where it is, scores every forecast call against
-            what actually happened, and remembers what the VP did about it.
+            This home shows where the quarter lands, the few moves only the VP can make, and whether
+            they worked.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 10 }}

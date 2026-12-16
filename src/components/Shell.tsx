@@ -127,6 +127,9 @@ export function Shell({ children }: { children: ReactNode }) {
             <div className="text-[15px] font-semibold tracking-[-0.01em]">Good morning, Maya</div>
             <div className="text-xs text-ink-3">
               {weekdayOf(day)}, {formatDay(day)}
+              <span className="ml-2 rounded-full bg-caution-wash px-1.5 py-px text-[10px] font-semibold text-caution">
+                Fictional data
+              </span>
             </div>
           </div>
           <Scrubber />

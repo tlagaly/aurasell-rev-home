@@ -15,7 +15,7 @@ export interface Note {
 export const NOTES: Note[] = [
   {
     id: 'brief',
-    title: 'A brief, not a grid of tiles',
+    title: 'A morning brief',
     body: 'People tune out dashboards ("I used to have a dashboard with 27 metrics... understood nothing"). The home opens on a short note that says what moved, what it means and what to do, and every line has a source.',
     principle: 'Proactive, not reactive',
     evidence: 'Observed',

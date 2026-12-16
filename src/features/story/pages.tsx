@@ -162,9 +162,95 @@ export function PrinciplesPage() {
   )
 }
 
+const CHOICES: { label: string; tone: string; items: [string, string][] }[] = [
+  {
+    label: 'Keep',
+    tone: 'text-up',
+    items: [
+      ['Cited AI reasoning', 'Every claim has a source a VP can open.'],
+      ['Agents that ask first', '“Nothing sent until you approve” becomes check, shape, send.'],
+      ['Rep and AI calls side by side', 'Now with a track record for each caller.'],
+    ],
+  },
+  {
+    label: 'Change',
+    tone: 'text-ai',
+    items: [
+      ['Gap-to-quota gauge', 'A sentence about where the quarter lands, on a path.'],
+      ['Opps to focus', 'Three moves only a VP can make, with the lift of each.'],
+      ['An 11-day-old call prep', 'A brief every morning that cites every line.'],
+    ],
+  },
+  {
+    label: 'Add',
+    tone: 'text-ink',
+    items: [
+      ['The quarter as one arc', 'Where it’s been, where it lands, what the moves add.'],
+      ['A home that knows the phase', 'Reset, inspect, close, account.'],
+      ['Decisions with memory', 'Why she acted, and whether it worked six days later.'],
+    ],
+  },
+  {
+    label: 'Move elsewhere',
+    tone: 'text-ink-2',
+    items: [
+      ['Required pipeline and tasks', 'Stay on the rep home.'],
+      ['Deal detail', 'One click away in the deal drawer.'],
+      ['Coaching workbooks', 'Stay in Analytics, private to rep and manager.'],
+    ],
+  },
+]
+
+export function ChoicesPage() {
+  return (
+    <Page
+      eyebrow="What changed from today"
+      title="Keep what earns trust. Cut what a VP can’t act on."
+    >
+      <div className="grid gap-4 md:grid-cols-4">
+        {CHOICES.map((c) => (
+          <div key={c.label} className="rounded-2xl border border-line bg-surface p-4">
+            <p className={`text-[12px] font-semibold tracking-[0.1em] uppercase ${c.tone}`}>
+              {c.label}
+            </p>
+            <ul className="mt-3 space-y-3">
+              {c.items.map(([t, d]) => (
+                <li key={t}>
+                  <span className="block text-[13px] font-semibold">{t}</span>
+                  <span className="block text-[12.5px] leading-snug text-ink-2">{d}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 rounded-2xl bg-night p-6 text-white">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-glow uppercase">
+          The deliberate exclusion
+        </p>
+        <p className="mt-3 font-serif text-[22px] leading-snug">No rep activity leaderboard.</p>
+        <p className="mt-3 text-[14px] leading-relaxed text-night-ink">
+          Some leaders ask for one. A People.ai exec on G2 wanted rep activity stack-ranked on the
+          main dashboard. But reps across Reddit and G2 describe activity tracking as surveillance,
+          and it pushes them to log calls instead of buyer evidence. That makes the number worse,
+          and the number is the whole point.
+        </p>
+        <p className="mt-3 flex gap-2 text-xs">
+          <Pill tone="neutral">Observed</Pill>
+          <span className="text-night-ink">G2 reviews and Reddit threads, Dec 2026</span>
+        </p>
+      </div>
+      <p className="mt-4 text-[13px] text-ink-2">
+        What comes first: where the quarter lands, then the moves. The brief explains them. Who’s
+        calling what, and what changed, can wait until she has a minute.
+      </p>
+    </Page>
+  )
+}
+
 const BETS = [
   {
-    bet: 'A written brief earns more trust than a grid of tiles',
+    bet: 'A written brief earns more trust than a dashboard',
     test: 'Six to eight VPs, a week-6 session on their own data, brief only.',
     go: 'They act on a line without opening a report.',
     stop: 'They go back to their spreadsheet to check it.',
@@ -203,7 +289,7 @@ export function ReleasePage() {
             'Brief, what changed and data health, for design-partner VPs. Cites every line.',
           ],
           ['2', 'Calls side by side', 'Track records, private to each person and their manager.'],
-          ['3', 'Decision queue', 'Agent drafts with approval, routed through managers.'],
+          ['3', 'Shaped moves', 'Check, shape and give a reason. Nothing sends without the VP.'],
           ['4', 'Closed loop', 'Follow-ups, then the phase-aware home and the story upward.'],
         ].map(([n, t, d]) => (
           <li key={n} className="rounded-2xl border border-line bg-surface p-4">
@@ -236,41 +322,83 @@ export function ReleasePage() {
         Guardrails to watch the whole way: rep data-entry time must not go up, notification mutes,
         and whether leaders still keep a side spreadsheet.
       </p>
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="rounded-2xl border border-line bg-surface p-5">
+          <h2 className="text-[15px] font-semibold">What it depends on</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-ink-2">
+            <li>Email and calendar capture, so buyer contact is evidence, not rep data entry.</li>
+            <li>Forecast call history by person, to build track records.</li>
+            <li>
+              The team rollup and a discount and approval matrix, to know what only a VP can do.
+            </li>
+            <li>Contract and redline status from legal tools, for the unblock moves.</li>
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-line bg-surface p-5">
+          <h2 className="text-[15px] font-semibold">With more time</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-ink-2">
+            <li>Talk to five VPs and CROs. The leader voice in public research is thin.</li>
+            <li>The manager’s version of this home, and how moves hand off between them.</li>
+            <li>Mobile, for the VP between meetings.</li>
+            <li>Pipeline generation for next quarter, which this concept only touches.</li>
+          </ul>
+        </div>
+      </div>
     </Page>
   )
 }
+
+const LEAD = [
+  [
+    'Guiding a designer',
+    'Frame the problem, not the screen. I’d hand over the evidence, the principles and the decision the user has to make, then critique against that decision, not my taste. Each designer owns a bet end to end, including how it gets tested.',
+  ],
+  [
+    'Partnering with Product and Engineering',
+    'Agree on the bets and what would change our minds before anyone designs. Bring Engineering in on day one, because trust in this home is a data problem first. Prototype in code so trade-offs are real, not hypothetical.',
+  ],
+  [
+    'Settling disagreements',
+    'Go back to the user’s decision and the evidence. Name the bet and the cheapest test that settles it. If we still disagree, the owner decides, we write down why, and we revisit when the data comes in.',
+  ],
+  [
+    'Cutting scope',
+    'Cut breadth, never trust. A read-only brief with a source on every line ships before any action. Actions without a reliable number just automate guessing.',
+  ],
+]
 
 export function LeadershipPage() {
   return (
     <Page
       eyebrow="Leadership approach"
-      title="Build with AI, in the open, with guardrails a team can trust."
+      title="Make the decisions visible, then let the team own them."
     >
       <div className="grid gap-4 md:grid-cols-2">
-        {[
-          [
-            'Prototype in code, early',
-            'This concept went from research to a working prototype in a few days. A team that can click a real build argues about the right things.',
-          ],
-          [
-            'Guardrails written down',
-            'An AGENTS.md sets what the AI may and may not do: small PRs, tests with logic, no self-merging, no real data. CI enforces the rest.',
-          ],
-          [
-            'An honest record',
-            'Every PR says what the AI drafted, what a person changed, and which guardrail caught something. Decisions get a short record.',
-          ],
-          [
-            'Close to real users',
-            'Research labeled observed or hypothesis, and a validation plan that says what would change our mind before we ship.',
-          ],
-        ].map(([t, d]) => (
+        {LEAD.map(([t, d]) => (
           <div key={t} className="rounded-2xl border border-line bg-surface p-5">
             <h2 className="text-[15px] font-semibold">{t}</h2>
             <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{d}</p>
           </div>
         ))}
       </div>
+      <div className="mt-6 rounded-2xl bg-night p-6 text-white">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-glow uppercase">
+          A real example from this project
+        </p>
+        <p className="mt-3 font-serif text-[18px] leading-snug">
+          My first build borrowed Aurasell’s own patterns. When I saw it live, I hated it: stale,
+          hard to scan, nothing told me where to look.
+        </p>
+        <p className="mt-3 text-[14px] leading-relaxed text-night-ink">
+          Instead of polishing it, I went back to the persona. That’s where “resource allocator”
+          came from, and the home was rebuilt around it in a day. I’d want the same from a team:
+          kill the darling quickly, and keep the record of why.
+        </p>
+      </div>
+      <p className="mt-4 text-[13px] text-ink-2">
+        Built with AI the way I’d want a team to: an AGENTS.md with written guardrails, small
+        reviewed PRs, CI on every change, no self-merging, and a decision record for each turn.
+      </p>
     </Page>
   )
 }

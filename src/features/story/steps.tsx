@@ -3,7 +3,14 @@
  * an element) or shows a short page. Written in Tyler's voice.
  */
 import type { ReactNode } from 'react'
-import { ProblemPage, PrinciplesPage, ReleasePage, LeadershipPage, EndPage } from './pages'
+import {
+  ProblemPage,
+  PrinciplesPage,
+  ChoicesPage,
+  ReleasePage,
+  LeadershipPage,
+  EndPage,
+} from './pages'
 
 export interface Step {
   chapter: string
@@ -69,6 +76,23 @@ export const STEPS: Step[] = [
   },
   {
     chapter: 'The idea',
+    title: 'Keep, change, add, cut',
+    body: (
+      <>
+        <p>
+          Aurasell already has good pieces. They’re spread across forecast, analytics and agents,
+          and the home is built for reps.
+        </p>
+        <p>
+          So I kept what earns trust, changed what a VP can’t act on, and left one popular thing out
+          on purpose.
+        </p>
+      </>
+    ),
+    page: ChoicesPage,
+  },
+  {
+    chapter: 'The idea',
     title: 'The home knows where it is in the quarter',
     body: (
       <>
@@ -88,7 +112,7 @@ export const STEPS: Step[] = [
   },
   {
     chapter: 'Monday morning',
-    title: 'Week 6 opens on a brief, not a grid of tiles',
+    title: 'Week 6: what changed, in a few lines',
     body: (
       <>
         <p>
@@ -269,8 +293,8 @@ export const STEPS: Step[] = [
     title: 'How I’d lead the work',
     body: (
       <p>
-        This was built the way I’d want a team to build with AI: small reviewed changes, written
-        guardrails, and an honest record of who did what.
+        How I’d guide a designer, work with Product and Engineering, and settle disagreements. This
+        project gave me a real example of each.
       </p>
     ),
     page: LeadershipPage,
