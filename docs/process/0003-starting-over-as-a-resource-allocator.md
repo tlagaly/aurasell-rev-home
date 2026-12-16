@@ -141,3 +141,5 @@ Tyler then flagged the calls card as wasted space: the change list ran tall with
 ![The bridge beside the calls](img/bridge.png)
 
 Last, Tyler split both pairs into their own cards: the morning brief and Worth asking side by side, and the bridge beside who's calling what. Four cards, two rows, everything else still on the canvas. After quarter end, how close each call was moved under who's calling what, so the CRO draft and the calls end together.
+
+Then the brief and Worth asking stacked, both full width: the brief on top, the three questions side by side under it.

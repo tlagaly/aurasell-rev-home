@@ -39,7 +39,7 @@ export function TodayBand() {
       <h2 id="today-title" className="sr-only">
         Today
       </h2>
-      <div className="grid items-stretch gap-5 @4xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div className="grid gap-5">
         <div className="card-night min-w-0 px-6 pt-5 pb-6 @4xl:px-7">
           <div className="mb-4 flex flex-wrap items-baseline gap-x-2 text-xs text-night-ink">
             <h3 className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
@@ -55,18 +55,18 @@ export function TodayBand() {
           <h3 className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
             <AiMark /> Worth asking
           </h3>
-          <ul className="mt-3 grid gap-2" aria-label="Suggested questions">
+          <ul className="mt-3 grid gap-2 @3xl:grid-cols-3" aria-label="Suggested questions">
             {options.map((o) => {
               const on = openAsk?.id === o.id && !openAsk.typed
               const conf = o.answer().confidence
               return (
-                <li key={o.id}>
+                <li key={o.id} className="flex">
                   <button
                     type="button"
                     aria-pressed={on}
                     onClick={() => askAbout(on ? null : { q: o.q, id: o.id, typed: false })}
                     className={cx(
-                      'group flex w-full items-center justify-between gap-4 rounded-xl px-4 py-3 text-left transition-colors duration-[var(--dur-fast)]',
+                      'group flex w-full items-start justify-between gap-4 rounded-xl px-4 py-3 text-left transition-colors duration-[var(--dur-fast)]',
                       on
                         ? 'bg-[#2a2350]'
                         : 'bg-gradient-to-r from-ai-2/20 to-ai-2/[0.05] hover:from-ai-2/30',
