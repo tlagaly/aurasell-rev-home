@@ -34,7 +34,7 @@ export function TodayBand() {
   return (
     <section
       aria-labelledby="today-title"
-      className="@container mx-auto max-w-[1320px] px-6 pb-5 @4xl:px-8"
+      className="@container mx-auto max-w-[1320px] px-6 pt-2 pb-8 @4xl:px-8"
     >
       <h2 id="today-title" className="sr-only">
         Today
@@ -67,9 +67,7 @@ export function TodayBand() {
                     onClick={() => askAbout(on ? null : { q: o.q, id: o.id, typed: false })}
                     className={cx(
                       'group flex w-full items-start justify-between gap-4 rounded-xl px-4 py-3 text-left transition-colors duration-[var(--dur-fast)]',
-                      on
-                        ? 'bg-ai-wash'
-                        : 'bg-gradient-to-r from-ai-wash to-ai-wash hover:from-[#ebe5ff] hover:to-[#ebe5ff]',
+                      on ? 'bg-ai/30' : 'bg-ai-wash hover:bg-ai/20',
                     )}
                   >
                     <span className="min-w-0">

@@ -165,10 +165,10 @@ Six small fixes went in before the link went out:
 
 ![The home after the audit fixes](img/audit-fixes.png)
 
-## Focus Mode, with the lights on
+## Back to night
 
-Tyler pushed on two things. Maya's call had turned into a paragraph, and the header text left dead space under the headline. Her call is now a picture: one line from downside to plan, with a band for where the four calls likely land, a diamond for her call, a violet dot for the AI, amber for quiet commit and a dashed run for what the moves could add. The sentences moved into the tooltip. Start here moved up beside the number, so the top has no hole in it.
+Tyler pushed on two things. Maya's call had turned into a paragraph, and the header text left dead space under the headline. Her call is now a picture: one line from downside to plan, with a band for where the four calls likely land, a diamond for her call, a dot for the AI, amber for quiet commit and a dashed run for what the moves could add. The sentences moved into the tooltip. Start here moved up beside the number, so the top has no hole in it.
 
-Then he asked to bring back the app's Focus Mode language, without everything going dark. Focus Mode puts a night sky behind the work and the work itself on bright panels. The home does the same now: a deep navy sky with a faint violet glow, and white panels for the arc, Today, the road and the calls. Dark behind, light in front, never dark on dark.
+He then asked to try the app's Focus Mode language: a night sky behind white panels. It popped too much, and the top felt wrong boxed in a card. So the home went back to the original night scheme: the arc open on the canvas, the road open below it, dark cards only for Today and the calls. The app's nav, Ask Aurasell button and one sans typeface stayed. The lesson: matching the app's chrome matters more than matching its page color.
 
-![Focus Mode behind white panels](img/focus-mode.png)
+![Back on the night surface](img/back-to-night.png)
