@@ -50,7 +50,7 @@ export const NOTES: Note[] = [
   },
   {
     id: 'health',
-    title: 'Unblock the team, not their deals',
+    title: 'Off the road: unblock the team',
     body: '"Every month before our forecast review it’s the same ritual: pull the report, don’t trust it, spend half a day fixing the same handful of things." Stale commits show up as a count and an ask for RevOps, not as a list of deals for the VP to chase. Product shows up only where it touches revenue: deals waiting on a feature, with the ship date from the release schedule. No roadmap on the home.',
     principle: 'Resource allocator',
     evidence: 'Observed',
@@ -85,8 +85,8 @@ export const NOTES: Note[] = [
   },
   {
     id: 'moves',
-    title: 'Where to spend yourself',
-    body: 'The defining decision. A VP’s scarce resources are her time, her title, her pricing authority and her ability to unblock people. The home matches those to the few moments where they change an outcome ("he wants to know if any deals need a big discount to close"). Everything else stays with the managers.',
+    title: 'The road to quarter end',
+    body: 'Not widgets: the mental model a VP already uses. The quarter is a road to Mar 31 with a lane per manager. Each deal sits where it closes, sized by amount. Dashed means quiet for a month and maybe stale. What glows is where her scarce resources (time, title, pricing authority, unblocking people) change an outcome ("he wants to know if any deals need a big discount to close"). She shapes the move on the road. Everything else stays with the managers.',
     principle: 'Resource allocator',
     evidence: 'Observed',
   },

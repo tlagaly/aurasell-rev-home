@@ -66,3 +66,11 @@ What changed:
 - The move workspace reads as three plain questions: Is this right? Choose how. Why it matters.
 - Fragments with dots between them became short sentences ("Diego's deal on Priya's team. Closes Mar 29.").
 - "Your" only stays where it is actually about Maya.
+
+## Beyond cards: the road
+
+Tyler's next read: the home was still thinking in widgets and cards. He asked for a view and mental model that tracks how a VP manages her team while forecasting and laying the road ahead.
+
+- **AI's role.** Mocked two models as static images first (the road, and the team around her) rather than building both. Tyler picked the road on a decision card.
+- **What changed.** The cards under the arc became one surface: a lane per manager, deals placed by close date, the finish line at Mar 31, Q2 in view. Moves glow and open in place. Gaps sit "off the road" with a person to ask. See ADR 0005.
+- **Guardrails.** The axe check caught low-contrast tick labels on the dark road. A unit test pins the layout so dots on the same day don't stack.

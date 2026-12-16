@@ -12,7 +12,7 @@ type Asked = { q: string; s: Suggestion | null; typed: boolean }
  * Ask the data, without an empty chat. The questions are written from Maya's own numbers
  * and change with the phase, so she can see what's worth asking before she types anything.
  */
-export function AskCard() {
+export function AskCard({ dark = false }: { dark?: boolean }) {
   const day = useStore((s) => s.day)
   const decisions = useStore((s) => s.decisions)
   const showToast = useStore((s) => s.showToast)
@@ -35,8 +35,8 @@ export function AskCard() {
   }
 
   return (
-    <Card note="ask" className="px-5 pt-4 pb-5">
-      <div className="flex items-center gap-2 text-xs text-ai-ink">
+    <Wrap dark={dark}>
+      <div className={cx('flex items-center gap-2 text-xs', dark ? 'text-glow' : 'text-ai-ink')}>
         <AiMark />
         <span className="font-medium">Ask about the quarter</span>
       </div>
@@ -51,7 +51,9 @@ export function AskCard() {
                 'rounded-xl border px-3 py-2 text-left text-[13px] leading-snug transition-colors duration-[var(--dur-fast)]',
                 asked?.s?.id === o.id && !asked.typed
                   ? 'border-ai bg-ai-wash text-ai-ink'
-                  : 'border-line-2 bg-surface text-ink hover:border-ai/50 hover:bg-ai-wash/40',
+                  : dark
+                    ? 'border-night-line bg-transparent text-white hover:border-glow/60'
+                    : 'border-line-2 bg-surface text-ink hover:border-ai/50 hover:bg-ai-wash/40',
               )}
             >
               {o.q}
@@ -150,15 +152,39 @@ export function AskCard() {
           placeholder="Or ask your own"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          className="min-w-0 flex-1 rounded-lg border border-line-2 bg-surface px-3 py-2 text-[13px] outline-none focus:border-ai"
+          className={cx(
+            'min-w-0 flex-1 rounded-lg border px-3 py-2 text-[13px] outline-none',
+            dark
+              ? 'border-night-line bg-night text-white placeholder:text-night-ink focus:border-glow'
+              : 'border-line-2 bg-surface focus:border-ai',
+          )}
         />
         <button
           type="submit"
-          className="rounded-lg bg-ink px-3.5 py-2 text-[13px] font-semibold text-white"
+          className={cx(
+            'rounded-lg px-3.5 py-2 text-[13px] font-semibold',
+            dark ? 'bg-glow text-night' : 'bg-ink text-white',
+          )}
         >
           Ask
         </button>
       </form>
-    </Card>
+    </Wrap>
+  )
+}
+
+/** On the road the Ask row sits on the dark surface; elsewhere it's a card. */
+function Wrap({ dark, children }: { dark: boolean; children: React.ReactNode }) {
+  if (!dark) {
+    return (
+      <Card note="ask" className="px-5 pt-4 pb-5">
+        {children}
+      </Card>
+    )
+  }
+  return (
+    <div data-note="ask" className="rounded-[var(--radius-card)] bg-night-2/70 px-5 pt-4 pb-5">
+      {children}
+    </div>
   )
 }
