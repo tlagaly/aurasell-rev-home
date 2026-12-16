@@ -8,4 +8,4 @@ Each open PR branch is merged in here (never force-pushed). `main` is still the 
 In review now:
 
 - #32 Questions worth asking, in the page
-- #33 "Today" card (brief + questions) and one card for the calls band
+- #33 Four cards: brief, Worth asking, the bridge since the last call, who is calling what
