@@ -5,7 +5,6 @@ import { useStore } from '../../state/store'
 import { AccountModule } from './AccountModule'
 import { ArcBand } from './ArcBand'
 import { AskBand } from './Ask'
-import { BriefCard } from './BriefCard'
 import { InspectModule } from './InspectModule'
 import { InMotion } from './MoveWorkspace'
 import { NumberCard } from './NumberCard'
@@ -37,18 +36,15 @@ export function Home() {
       <AskBand />
       {onRoad ? <Road /> : null}
       {/*
-        One band under the road, read left to right: what the AI noticed, what the phase
-        calls for, and who's calling what. No boxes, just columns and hairlines.
+        One band under the road: what the phase calls for, and who's calling what. The brief
+        moved up beside the number. No boxes, just columns and hairlines.
       */}
       <div
         className={cx(
           'mx-auto grid max-w-[1320px] grid-cols-1 gap-x-10 px-6 pt-2 pb-10 @4xl:px-8',
-          Context ? '@4xl:grid-cols-3' : '@4xl:grid-cols-[7fr_5fr]',
+          Context ? '@4xl:grid-cols-2' : '@4xl:grid-cols-[5fr_7fr]',
         )}
       >
-        <div className="min-w-0 px-5">
-          <BriefCard />
-        </div>
         {Context ? (
           <div className="min-w-0 px-5">
             <AnimatePresence mode="wait" initial={false}>

@@ -123,3 +123,7 @@ Clicking a move used to open the workspace under all the lanes. Tyler said it fe
 ## Ask, back in the page
 
 Tyler felt Ask was hidden at the bottom of the page. A first try pinned it as a floating bar, but it blended in, its width fought the layout, and the app already has a universal Ask Aurasell chat, so a second chat competed with it. The useful part was never the input box. It was the questions written from Maya's own numbers. So the questions now sit in the page, right above the road, as three tiles under "Worth asking today", each with its confidence. An answer opens in the side panel, the same place a move does, with what it can't see and its sources. A typed question hands off to Ask Aurasell instead of starting a second chat.
+
+## The brief opens the page
+
+Tyler said the morning brief felt buried. It sat at the bottom, under the road, after the page had already made its case. But the brief is the page's opening voice: what moved, what it means, what to do. So it now sits at the top beside the arc, right under the AI forecast number, as one column of type on the night canvas rather than a box. It shows three lines and keeps the rest one tap away, so it reads at a glance and doesn't push the chart around. Closed loops ("You acted on Halden six days ago...") come first, because seeing a decision pay off is the point of the brief late in the quarter.
