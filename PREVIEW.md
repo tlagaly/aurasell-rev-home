@@ -1,0 +1,10 @@
+# Preview branch
+
+`preview` holds the latest work in review, so one link always shows it:
+https://aurasell-rev-home-git-preview-tyler-lagalys-projects.vercel.app/aurasell/rev-home/
+
+Each open PR branch is merged in here (never force-pushed). `main` is still the source of truth.
+
+In review now:
+
+- #32 Pin Ask to the bottom of the screen
