@@ -168,6 +168,7 @@ function Legend() {
       <li className="flex items-center gap-2">
         <span className="h-3 w-3 rounded-full border-2 border-glow bg-[#2a2350]" /> Needs Maya
       </li>
+      <li>↑ ↓ moved since the last forecast call</li>
       <li className="text-night-ink">Where = close date · size = amount</li>
     </ul>
   )
@@ -207,7 +208,7 @@ function LaneRow({
       </div>
       <div ref={measure} className="relative" style={{ height: LANE_H }}>
         <div
-          className="absolute inset-y-3 left-0 rounded-2xl bg-night-2/70"
+          className="absolute inset-y-3 left-0 rounded-2xl bg-white/[0.035]"
           style={{ width: `${FINISH * 100}%` }}
           aria-hidden
         />
@@ -316,7 +317,7 @@ function StopMark({
       <button
         type="button"
         onClick={() => openDeal(stop.id)}
-        aria-label={`${stop.account}, ${money(stop.amount)}, closes ${formatDay(stop.closeDay)}${stop.kind === 'quiet' ? ', in commit with no buyer reply in a month, may be dead' : ''}${stop.kind === 'slipped' ? ', slipped out of this quarter' : ''}${stop.kind === 'decided' ? ', you made a move' : ''}`}
+        aria-label={`${stop.account}, ${money(stop.amount)}, closes ${formatDay(stop.closeDay)}${stop.kind === 'quiet' ? ', in commit with no buyer reply in a month, may be dead' : ''}${stop.kind === 'slipped' ? ', slipped out of this quarter' : ''}${stop.moved ? `, moved ${stop.moved === 'up' ? 'up' : 'down'} since the last forecast call` : ''}${stop.kind === 'decided' ? ', you made a move' : ''}`}
         className={cx(
           'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] transition-transform duration-[var(--dur-fast)] hover:scale-110',
           ring,

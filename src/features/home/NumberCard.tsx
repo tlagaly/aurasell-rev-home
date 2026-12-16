@@ -61,7 +61,7 @@ export function NumberCard() {
             style={{ left: x(QUOTA) }}
             aria-hidden
           >
-            <span className="absolute -top-0.5 left-1 text-[10.5px] whitespace-nowrap text-ink-3">
+            <span className="absolute -top-0.5 right-1 text-[10.5px] whitespace-nowrap text-ink-3">
               Plan {money(QUOTA)}
             </span>
           </div>
@@ -92,7 +92,9 @@ export function NumberCard() {
                     />
                   </span>
                   <span className="text-right leading-tight">
-                    <span className="num block text-[13px] font-semibold">{money(r.value)}</span>
+                    <span className="num block text-[13px] font-semibold">
+                      {money(r.value, { precise: closed })}
+                    </span>
                     <Track errors={r.rec.errors} />
                   </span>
                 </li>

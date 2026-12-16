@@ -89,3 +89,14 @@ A panel of four simulated users (seasoned VP, first-time VP, front-line manager,
 - Deals that slipped out of the quarter (Kestrel) sit past the finish line instead of vanishing.
 - The "what changed" list now adds up to the brief's total.
 - The whole home is one night surface. The purple outline strokes are gone: Tyler pointed out they were an artifact of the demo video, not part of the product.
+
+## One surface, no cards
+
+Next Tyler asked for a unified view that didn't feel like an interface full of cards. The pieces were already on one night surface, but each still had its own box, title bar and padding, so the eye read a grid of widgets before it read the quarter.
+
+- The boxes are gone. Each section is a hairline and a small label on the same canvas, the way a printed briefing is laid out, so the road and the reading below it feel like one page.
+- Under the road sits a single band: the brief on the left, what changed or what's being drafted in the middle, and who's calling what with the moves in motion on the right. Ask lives in that band too.
+- Movement since the last forecast call now shows on the road itself as an up or down arrow on a deal, so "what changed" is visible without reading a list.
+- After quarter end the calls show to the nearest $10K, so a $13.05M call and a $13.04M result don't both read as $13.0M.
+
+![The home as one surface](img/one-surface.png)

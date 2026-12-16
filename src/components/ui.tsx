@@ -18,7 +18,9 @@ export function Card({
       data-note={note}
       data-ai={ai || undefined}
       className={cx(
-        'rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)]',
+        // No box: a section of the one surface, marked by a hairline above it. The negative
+        // margin lines its padded content up with everything else on the grid.
+        '-mx-5 border-t border-line',
         className,
       )}
       {...rest}
@@ -38,8 +40,8 @@ export function CardHeader({
   icon?: ReactNode
 }) {
   return (
-    <header className="flex items-center justify-between gap-3 px-5 pt-4 pb-2">
-      <h2 className="flex items-center gap-2 text-[13px] font-semibold tracking-[-0.005em] text-ink">
+    <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-5 pt-4 pb-2">
+      <h2 className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
         {icon}
         {title}
       </h2>

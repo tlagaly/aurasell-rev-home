@@ -36,9 +36,13 @@ export function AskCard({ dark = false }: { dark?: boolean }) {
 
   return (
     <Wrap dark={dark}>
-      <div className={cx('flex items-center gap-2 text-xs', dark ? 'text-glow' : 'text-ai-ink')}>
+      <div
+        className={cx('flex items-center gap-2 text-xs', dark ? 'text-night-ink' : 'text-ai-ink')}
+      >
         <AiMark />
-        <span className="font-medium">Ask about the quarter</span>
+        <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
+          Ask about the quarter
+        </span>
       </div>
       <ul className="mt-3 flex flex-wrap gap-2" aria-label="Suggested questions">
         {options.map((o) => (
@@ -52,7 +56,7 @@ export function AskCard({ dark = false }: { dark?: boolean }) {
                 asked?.s?.id === o.id && !asked.typed
                   ? 'border-ai bg-ai-wash text-ai-ink'
                   : dark
-                    ? 'border-night-line bg-transparent text-white hover:border-glow/60'
+                    ? 'border-transparent bg-white/[0.06] text-white hover:bg-white/10'
                     : 'border-line-2 bg-surface text-ink hover:border-ai/50 hover:bg-ai-wash/40',
               )}
             >
@@ -183,7 +187,7 @@ function Wrap({ dark, children }: { dark: boolean; children: React.ReactNode }) 
     )
   }
   return (
-    <div data-note="ask" className="rounded-[var(--radius-card)] bg-night-2/70 px-5 pt-4 pb-5">
+    <div data-note="ask" className="border-t border-night-line pt-4">
       {children}
     </div>
   )

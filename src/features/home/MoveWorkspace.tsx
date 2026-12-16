@@ -304,8 +304,10 @@ export function InMotion() {
   const openDeal = useStore((s) => s.openDeal)
   if (decisions.length === 0) return null
   return (
-    <div data-note="decisions" className="mt-6">
-      <h3 className="px-1 text-[13px] font-semibold text-ink">In motion</h3>
+    <div data-note="decisions" className="mt-2 border-t border-line pt-4">
+      <h3 className="text-[11px] font-semibold tracking-[0.12em] text-ink-3 uppercase">
+        In motion
+      </h3>
       <ul className="mt-2 grid gap-2">
         {decisions.map((d) => {
           const deal = dealById(d.dealId)!
@@ -318,7 +320,7 @@ export function InMotion() {
               <button
                 type="button"
                 onClick={() => openDeal(d.dealId)}
-                className="flex w-full gap-3 rounded-[var(--radius-card)] border border-line bg-surface px-4 py-3 text-left hover:border-line-2"
+                className="-mx-2 flex w-[calc(100%+16px)] gap-3 rounded-lg px-2 py-2.5 text-left hover:bg-white/5"
               >
                 <span
                   className={cx(
