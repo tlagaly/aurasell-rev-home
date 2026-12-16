@@ -120,7 +120,7 @@ export function NumberCard() {
           </span>
         </p>
         {closed ? null : (
-          <p className="mt-4 border-t border-line pt-3 font-serif text-[15px] leading-snug text-ink">
+          <p className="mt-4 border-t border-line pt-3 text-[13.5px] leading-snug font-medium text-ink">
             Corrected for track record, the four calls land between {money(usualLo)} and{' '}
             {money(usualHi)}.
           </p>
