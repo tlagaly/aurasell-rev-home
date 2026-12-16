@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { phaseOf, type Phase } from '../../data/calendar'
 import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
-import { AccountModule } from './AccountModule'
+import { CalibrationCard, StoryDraftCard } from './AccountModule'
 import { ArcBand } from './ArcBand'
 import { TodayBand } from './Ask'
 import { InspectModule } from './InspectModule'
@@ -15,7 +15,7 @@ const CONTEXT: Record<Phase, (() => React.JSX.Element) | null> = {
   reset: ResetModule,
   inspect: InspectModule,
   close: null,
-  account: AccountModule,
+  account: StoryDraftCard,
 }
 
 /**
@@ -36,18 +36,15 @@ export function Home() {
       <TodayBand />
       {onRoad ? <Road /> : null}
       {/*
-        One card under the road: what the phase calls for (what changed since the last call,
-        say) beside who's calling what, since both are about how much to trust the number.
+        Two cards under the road: what the phase calls for (what changed since the last call,
+        say) beside who's calling what.
       */}
       <div className="mx-auto max-w-[1320px] px-6 pt-2 pb-10 @4xl:px-8">
         <div
-          className={cx(
-            'card-night grid grid-cols-1 divide-night-line pb-4 max-@4xl:divide-y @4xl:divide-x',
-            Context ? '@4xl:grid-cols-2' : '',
-          )}
+          className={cx('grid grid-cols-1 items-stretch gap-5', Context ? '@4xl:grid-cols-2' : '')}
         >
           {Context ? (
-            <div className="min-w-0 px-6">
+            <div className="card-night min-w-0 px-6 pb-4">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={phase}
@@ -61,8 +58,10 @@ export function Home() {
               </AnimatePresence>
             </div>
           ) : null}
-          <div className="grid min-w-0 content-start px-6">
+          <div className="card-night grid min-w-0 content-start px-6 pb-4">
             <NumberCard />
+            {/* After quarter end, how close each call was sits with the calls themselves. */}
+            {phase === 'account' ? <CalibrationCard /> : null}
             <InMotion />
           </div>
         </div>
