@@ -119,3 +119,7 @@ Tyler said "Where the calls disagree" felt disconnected, a list hanging under th
 Clicking a move used to open the workspace under all the lanes. Tyler said it felt disconnected, and it would only get worse with a bigger team and a taller road. Now it opens in a panel beside the road. The road narrows but stays in view, the chosen deal stays ringed and scrolls into view, and picking another move swaps the panel in place. Escape or Close puts the road back to full width. In the story, where the rail takes the left side, the panel slides over instead.
 
 ![The move panel beside the road](img/move-panel.png)
+
+## Ask, always in reach
+
+Tyler felt Ask was hidden at the bottom of the page. It's now a bar pinned to the bottom of the screen that stays put while you scroll and scan. The suggested questions sit right above the input, and an answer opens upward inside the bar with its confidence, what it can't see and its sources. Escape or the close button folds it away. The bar stays inside the page column, so it never covers the move panel.

@@ -4,7 +4,7 @@ import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { AccountModule } from './AccountModule'
 import { ArcBand } from './ArcBand'
-import { AskCard } from './AskCard'
+import { AskBar } from './AskBar'
 import { BriefCard } from './BriefCard'
 import { InspectModule } from './InspectModule'
 import { InMotion } from './MoveWorkspace'
@@ -66,13 +66,9 @@ export function Home() {
         <div className="grid min-w-0 content-start px-5">
           <NumberCard />
           <InMotion />
-          {onRoad ? null : (
-            <div className="mt-6">
-              <AskCard dark />
-            </div>
-          )}
         </div>
       </div>
+      <AskBar />
     </div>
   )
 }

@@ -12,7 +12,6 @@ import {
 } from '../../data/road'
 import { cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
-import { AskCard } from './AskCard'
 
 /** Share of the road's width that runs from today to Mar 31. The rest is the Q2 horizon. */
 const FINISH = 0.86
@@ -128,10 +127,6 @@ export function Road() {
             ))}
           </div>
         ) : null}
-
-        <div className="mt-6">
-          <AskCard dark />
-        </div>
       </div>
     </section>
   )
