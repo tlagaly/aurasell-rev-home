@@ -130,7 +130,7 @@ function Bridge({
       <div className={cx(row, 'py-1 font-semibold')}>
         <span className="truncate">{formatDay(since)} call, managers’ commit</span>
         <span className="relative h-3.5">
-          <span className="absolute inset-y-0 rounded-sm bg-white/25" style={bar(lo, start)} />
+          <span className="absolute inset-y-0 rounded-sm bg-ink/20" style={bar(lo, start)} />
         </span>
         <span className="num text-right">{money(start)}</span>
       </div>
@@ -147,7 +147,7 @@ function Bridge({
                 <span
                   className={cx(
                     'absolute inset-y-0 rounded-sm',
-                    tone === 'up' ? 'bg-up' : tone === 'down' ? 'bg-down' : 'bg-white/20',
+                    tone === 'up' ? 'bg-up' : tone === 'down' ? 'bg-down' : 'bg-ink/15',
                   )}
                   style={bar(r.from, r.to)}
                 />
@@ -175,7 +175,7 @@ function Bridge({
                   onClick={() => onOpen(r.id)}
                   className={cx(
                     row,
-                    'w-full rounded-md py-1 text-left transition-colors duration-[var(--dur-fast)] hover:bg-white/5',
+                    'w-full rounded-md py-1 text-left transition-colors duration-[var(--dur-fast)] hover:bg-canvas',
                   )}
                 >
                   {inner}
@@ -188,7 +188,7 @@ function Bridge({
       <div className={cx(row, 'mt-1 border-t border-line py-1.5 font-semibold')}>
         <span className="truncate">Today, as in the brief</span>
         <span className="relative h-3.5">
-          <span className="absolute inset-y-0 rounded-sm bg-white/70" style={bar(lo, end)} />
+          <span className="absolute inset-y-0 rounded-sm bg-ink/60" style={bar(lo, end)} />
         </span>
         <span className="num text-right">{money(end)}</span>
       </div>

@@ -132,15 +132,15 @@ const PRINCIPLES = [
 export function PrinciplesPage() {
   return (
     <Page eyebrow="The idea" title="A home that tells Maya where to spend herself.">
-      <div className="mb-6 rounded-2xl bg-night p-6 text-white">
-        <p className="text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
+      <div className="mb-6 rounded-2xl bg-nav p-6 text-white">
+        <p className="text-[11px] font-semibold tracking-[0.12em] text-lilac uppercase">
           The defining decision
         </p>
         <p className="mt-2 font-serif text-[22px] leading-snug">
           A VP doesn’t need the nitty gritty. She needs to know where her time, her title and her
           authority change an outcome, and where her people are stuck.
         </p>
-        <p className="mt-3 text-[14px] leading-relaxed text-night-ink">
+        <p className="mt-3 text-[14px] leading-relaxed text-nav-ink">
           So the home is a resource allocator, framed by the quarter as one arc. The six principles
           below keep it honest.
         </p>
@@ -228,12 +228,12 @@ export function ChoicesPage() {
           </div>
         ))}
       </div>
-      <div className="mt-6 rounded-2xl bg-night p-6 text-white">
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-glow uppercase">
+      <div className="mt-6 rounded-2xl bg-nav p-6 text-white">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-lilac uppercase">
           The deliberate exclusion
         </p>
         <p className="mt-3 font-serif text-[22px] leading-snug">No rep activity leaderboard.</p>
-        <p className="mt-3 text-[14px] leading-relaxed text-night-ink">
+        <p className="mt-3 text-[14px] leading-relaxed text-nav-ink">
           Some leaders ask for one. A People.ai exec on G2 wanted rep activity stack-ranked on the
           main dashboard. But reps across Reddit and G2 describe activity tracking as surveillance,
           and it pushes them to log calls instead of buyer evidence. That makes the number worse,
@@ -241,7 +241,7 @@ export function ChoicesPage() {
         </p>
         <p className="mt-3 flex gap-2 text-xs">
           <Pill tone="neutral">Observed</Pill>
-          <span className="text-night-ink">G2 reviews and Reddit threads, Dec 2026</span>
+          <span className="text-nav-ink">G2 reviews and Reddit threads, Dec 2026</span>
         </p>
       </div>
       <p className="mt-4 text-[13px] text-ink-2">
@@ -353,9 +353,9 @@ export function ReleasePage() {
             <li>The release schedule from Product, for deals waiting on a feature.</li>
           </ul>
         </div>
-        <div className="rounded-2xl bg-night p-5 text-white">
+        <div className="rounded-2xl bg-nav p-5 text-white">
           <h2 className="text-[15px] font-semibold">Decide at quarter end</h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-night-ink">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-nav-ink">
             <li>Do VPs open it every morning without a reminder?</li>
             <li>Do reps answer a move within a day?</li>
             <li>Did the home beat the side spreadsheet on the number?</li>
@@ -402,15 +402,15 @@ export function LeadershipPage() {
           </div>
         ))}
       </div>
-      <div className="mt-6 rounded-2xl bg-night p-6 text-white">
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-glow uppercase">
+      <div className="mt-6 rounded-2xl bg-nav p-6 text-white">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-lilac uppercase">
           A real example from this project
         </p>
         <p className="mt-3 font-serif text-[18px] leading-snug">
           My first build borrowed Aurasell’s own patterns. When I saw it live, I hated it: stale,
           hard to scan, nothing told me where to look.
         </p>
-        <p className="mt-3 text-[14px] leading-relaxed text-night-ink">
+        <p className="mt-3 text-[14px] leading-relaxed text-nav-ink">
           Instead of polishing it, I went back to the persona. That’s where “resource allocator”
           came from, and the home was rebuilt around it in a day. I’d want the same from a team:
           kill the darling quickly, and keep the record of why.

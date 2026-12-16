@@ -56,11 +56,13 @@ export function Road() {
   }, [day, span])
 
   return (
-    <section aria-label="The road to quarter end" className="bg-night pb-8 text-white">
+    <section aria-label="The road to quarter end" className="bg-night pb-8 text-ink">
       <div className="mx-auto max-w-[1320px] px-6 @4xl:px-8">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-night-line pt-5">
           <div>
-            <h2 className="font-serif text-[24px] leading-tight">The road to Mar 31</h2>
+            <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.01em]">
+              The road to Mar 31
+            </h2>
             <p className="mt-1 text-[13px] text-night-ink">
               {moves.length
                 ? `A lane per manager. The numbered ${moves.length > 1 ? 'deals are' : 'deal is'} yours to move, worth ${money(lift)}. Everything else is the managers’.`
@@ -136,29 +138,29 @@ function Legend() {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-night-ink">
       <li className="flex items-center gap-2">
-        <span className="h-3 w-3 rounded-full bg-[#e9e6ff]" /> AI says commit
+        <span className="h-3 w-3 rounded-full bg-ai" /> AI says commit
       </li>
       <li className="flex items-center gap-2">
         <span className="h-3 w-3 rounded-full border border-night-ink" /> Best case
       </li>
       <li className="flex items-center gap-2">
-        <span className="h-3 w-3 rounded-full border-2 border-dashed border-[#f2b45a] shadow-[0_0_10px_rgb(242_180_90/0.6)]" />{' '}
-        Commit with no buyer reply in a month: may be dead
+        <span className="h-3 w-3 rounded-full border-2 border-dashed border-amber " /> Commit with
+        no buyer reply in a month: may be dead
       </li>
       <li className="flex items-center gap-2">
         <span className="h-3 w-3 rounded-full border border-dashed border-night-ink" /> Slipped to
         Q2
       </li>
       <li className="flex items-center gap-2">
-        <span className="h-3 w-3 rounded-full border-2 border-glow bg-[#2a2350]" /> Needs Maya
+        <span className="h-3 w-3 rounded-full border-2 border-glow bg-ai-wash" /> Needs Maya
       </li>
       <li className="flex items-center gap-2" data-note="disagree">
         <HalfDot /> Rep says commit, the AI doesn’t
       </li>
       <li>↑ ↓ moved since the last forecast call</li>
       <li className="flex items-center gap-2">
-        <span className="relative h-1 w-6 rounded-full bg-[#7fd3b0]">
-          <span className="absolute -top-1 left-4 h-3 w-px bg-white/70" />
+        <span className="relative h-1 w-6 rounded-full bg-up">
+          <span className="absolute -top-1 left-4 h-3 w-px bg-ink/60" />
         </span>
         Q2 pipeline against today’s pace
       </li>
@@ -193,7 +195,7 @@ function LaneRow({
           {money(lane.won)} won · {money(lane.onRoad)} to go
         </span>
         {lane.quiet > 0 ? (
-          <span className="mt-0.5 text-xs font-medium text-[#f2c98a]">
+          <span className="mt-0.5 text-xs font-medium text-caution">
             {money(lane.quiet)} of commit gone quiet
           </span>
         ) : null}
@@ -201,7 +203,7 @@ function LaneRow({
       </div>
       <div ref={measure} className="relative" style={{ height: LANE_H }}>
         <div
-          className="absolute inset-y-3 left-0 rounded-2xl bg-white/[0.035]"
+          className="absolute inset-y-3 left-0 rounded-2xl bg-surface border border-line"
           style={{ width: `${FINISH * 100}%` }}
           aria-hidden
         />
@@ -243,12 +245,12 @@ function LaneRow({
 
 const DISPUTED = ', the rep says commit and the AI doesn’t'
 /** Half filled: the rep's commit on the left, the AI's doubt on the right. */
-const HALF = 'linear-gradient(90deg, #e9e6ff 50%, transparent 50%)'
+const HALF = 'linear-gradient(90deg, var(--color-ai) 50%, transparent 50%)'
 
 function HalfDot() {
   return (
     <span
-      className="block h-3 w-3 rounded-full border-[1.5px] border-[#e9e6ff]"
+      className="block h-3 w-3 rounded-full border-[1.5px] border-ai"
       style={{ background: `${HALF}, var(--color-night)` }}
     />
   )
@@ -277,13 +279,13 @@ function CallRecord({ calls }: { calls: Lane['calls'] }) {
             cx={4 + (i * (W - 8)) / (calls.errors.length - 1 || 1)}
             cy={y(e)}
             r={i === calls.errors.length - 1 ? 3 : 2.2}
-            className={calls.coach ? 'fill-[#a6e6c9]' : 'fill-[#c9c6e6]'}
+            className={calls.coach ? 'fill-up' : 'fill-line-2'}
           />
         ))}
       </svg>
       <span>
         Calls run {Math.abs(high)}% {high >= 0 ? 'high' : 'low'}
-        <span className={cx('block', calls.coach && 'font-medium text-[#a6e6c9]')}>
+        <span className={cx('block', calls.coach && 'font-medium text-up')}>
           {TREND[calls.trend]}
         </span>
         <span className="sr-only"> over the last four quarters</span>
@@ -299,8 +301,8 @@ function Q2Meter({ have, q2 }: { have: number; q2: Lane['q2'] }) {
   const behind = q2.status === 'behind'
   return (
     <div className="text-[11px] leading-tight text-night-ink">
-      <span className={cx('block whitespace-nowrap', behind && 'text-[#f2c98a]')}>
-        Q2 <span className="num font-semibold text-white">{money(have)}</span>
+      <span className={cx('block whitespace-nowrap', behind && 'text-caution')}>
+        Q2 <span className="num font-semibold text-ink">{money(have)}</span>
         <span aria-hidden className="hidden @[8rem]:inline">
           {' · '}
           {behind ? 'behind' : q2.status === 'ahead' ? 'ahead' : 'on pace'}
@@ -310,15 +312,12 @@ function Q2Meter({ have, q2 }: { have: number; q2: Lane['q2'] }) {
           in pipeline, {q2.status}. It should carry {money(q2.need)} into Apr 1.
         </span>
       </span>
-      <span className="relative mt-1.5 block h-1 rounded-full bg-white/10" aria-hidden>
+      <span className="relative mt-1.5 block h-1 rounded-full bg-ink/[0.06]" aria-hidden>
         <span
-          className={cx(
-            'absolute inset-y-0 left-0 rounded-full',
-            behind ? 'bg-[#f2b45a]' : 'bg-[#7fd3b0]',
-          )}
+          className={cx('absolute inset-y-0 left-0 rounded-full', behind ? 'bg-amber' : 'bg-up')}
           style={{ width: `${fill * 100}%` }}
         />
-        <span className="absolute -top-1 h-3 w-px bg-white/70" style={{ left: `${tick * 100}%` }} />
+        <span className="absolute -top-1 h-3 w-px bg-ink/60" style={{ left: `${tick * 100}%` }} />
       </span>
     </div>
   )
@@ -364,9 +363,9 @@ function StopMark({
       <li ref={open ? keepInView : undefined} className="absolute z-10" style={style}>
         <span className="pointer-events-none absolute bottom-full left-1/2 mb-[22px] -translate-x-1/2 text-center whitespace-nowrap">
           <span className="block text-[12px] font-bold text-glow">{verb}</span>
-          <span className="block text-[11.5px] text-white">{stop.account}</span>
+          <span className="block text-[11.5px] text-ink">{stop.account}</span>
           {asked != null ? (
-            <span className="block text-[11px] text-[#f2c98a]">Waiting on {stop.rep}</span>
+            <span className="block text-[11px] text-caution">Waiting on {stop.rep}</span>
           ) : null}
         </span>
         <button
@@ -375,8 +374,8 @@ function StopMark({
           aria-label={`Shape this move: ${verb}, ${stop.account}, ${money(stop.amount)}${stop.rank ? `, number ${stop.rank}` : ''}${stop.disputed ? DISPUTED : ''}`}
           onClick={() => openMove(open ? null : stop.id)}
           className={cx(
-            'absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 bg-[#2a2350] text-[11px] font-bold text-white shadow-[0_0_24px_rgb(139_115_255/0.55)] transition-transform duration-[var(--dur-fast)] hover:scale-105',
-            open ? 'border-white' : 'border-glow',
+            'absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 bg-ai-wash text-[11px] font-bold text-ai-ink shadow-[0_2px_10px_rgb(106_76_224/0.25)] transition-transform duration-[var(--dur-fast)] hover:scale-105',
+            open ? 'border-ink' : 'border-glow',
           )}
           style={{ width: r * 2, height: r * 2 }}
         >
@@ -401,9 +400,9 @@ function StopMark({
 
   const ring =
     stop.kind === 'commit'
-      ? 'bg-[#e9e6ff] border-[#e9e6ff]'
+      ? 'bg-ai border-ai'
       : stop.kind === 'quiet'
-        ? 'border-2 border-dashed border-[#f2b45a] bg-[#f2b45a]/10 shadow-[0_0_16px_rgb(242_180_90/0.55)]'
+        ? 'border-2 border-dashed border-amber bg-amber/10 '
         : stop.kind === 'slipped'
           ? 'border-dashed border-night-ink'
           : stop.kind === 'decided'
@@ -423,7 +422,7 @@ function StopMark({
           width: r * 2,
           height: r * 2,
           ...(stop.disputed && stop.kind === 'best'
-            ? { background: HALF, borderColor: '#e9e6ff' }
+            ? { background: HALF, borderColor: 'var(--color-ai)' }
             : {}),
         }}
         title={stop.account}
@@ -433,7 +432,7 @@ function StopMark({
           className={cx(
             'pointer-events-none absolute left-0 -translate-x-1/2 text-[10.5px] whitespace-nowrap',
             place.label === 'below' ? '' : '-translate-y-full',
-            stop.kind === 'quiet' ? 'text-[#f2c98a]' : 'text-night-ink',
+            stop.kind === 'quiet' ? 'text-caution' : 'text-night-ink',
           )}
           style={{ top: place.label === 'below' ? r + 2 : -r - 2 }}
           aria-hidden
@@ -466,16 +465,16 @@ function OffRoad({
         className={cx(
           'mt-0.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold whitespace-nowrap',
           tag === 'Product'
-            ? 'bg-ai-2/25 text-glow'
+            ? 'bg-ai-wash text-ai-ink'
             : coach
-              ? 'bg-[#7fd3b0]/15 text-[#a6e6c9]'
-              : 'bg-[#f2b45a]/20 text-[#f2c98a]',
+              ? 'bg-up-wash text-up'
+              : 'bg-caution-wash text-caution',
         )}
       >
         {tag}
       </span>
       <span className="min-w-0 leading-snug">
-        <span className="font-semibold text-white">{title}.</span>{' '}
+        <span className="font-semibold text-ink">{title}.</span>{' '}
         <span className="text-night-ink">{ask}.</span>{' '}
         <button
           type="button"

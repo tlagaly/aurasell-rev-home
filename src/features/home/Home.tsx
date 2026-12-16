@@ -31,7 +31,7 @@ export function Home() {
   const onRoad = phase !== 'account'
 
   return (
-    <div className="surface-night min-h-full bg-night">
+    <div className="min-h-full bg-night">
       <ArcBand />
       <TodayBand />
       {onRoad ? <Road /> : null}

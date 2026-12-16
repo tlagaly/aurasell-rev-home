@@ -12,13 +12,13 @@ const NAV = [
     active: true,
     d: 'M3 10.5 10 4l7 6.5V17a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1z',
   },
-  { label: 'Forecast', d: 'M3 16 8 10l3 3 6-7M13 6h4v4' },
-  { label: 'Deals', d: 'M3 6h14M3 10h14M3 14h9' },
+  { label: 'Accounts', d: 'M4 17V4h8v13M12 8h4v9M2 17h16M7 7h2M7 10h2M7 13h2' },
   {
-    label: 'Team',
+    label: 'Contacts',
     d: 'M7 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm6 0a2.5 2.5 0 1 0 0-5M2 17c0-2.8 2.2-5 5-5s5 2.2 5 5M14 12c2.2.4 4 2.4 4 5',
   },
-  { label: 'Agents', d: 'M10 2v3M10 15v3M2 10h3M15 10h3M5 5l2 2M13 13l2 2M15 5l-2 2M7 13l-2 2' },
+  { label: 'Opportunities', d: 'M3 6h14M3 10h14M3 14h9' },
+  { label: 'Forecast', d: 'M3 16 8 10l3 3 6-7M13 6h4v4' },
   { label: 'Analytics', d: 'M4 17V9M10 17V4M16 17v-6' },
 ]
 

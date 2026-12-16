@@ -143,3 +143,9 @@ Tyler then flagged the calls card as wasted space: the change list ran tall with
 Last, Tyler split both pairs into their own cards: the morning brief and Worth asking side by side, and the bridge beside who's calling what. Four cards, two rows, everything else still on the canvas. After quarter end, how close each call was moved under who's calling what, so the CRO draft and the calls end together.
 
 Then the brief and Worth asking stacked, both full width: the brief on top, the three questions side by side under it.
+
+## Back in the Aurasell family
+
+With the layout settled, Tyler asked to align the visuals with the app itself. The home kept its structure (the arc, the road, four cards, the side panel) and took the app's look: the light canvas, white cards with a hairline and a soft shadow, one sans typeface with bold page headlines, the navy icon rail with the app's own sections, the violet AI voice, and the Ask Aurasell button in its usual top-right spot (it jumps to the ask box). The night palette is gone; deals on the road are violet when the AI says commit and amber when they've gone quiet. No purple outlines.
+
+![The home in the Aurasell look](img/aurasell-look.png)

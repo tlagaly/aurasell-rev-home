@@ -33,25 +33,39 @@ export function ArcBand() {
     <section
       data-note="arc"
       aria-label="The quarter so far"
-      className="relative overflow-hidden bg-night text-white"
+      className="relative overflow-hidden bg-night text-ink"
       style={{
         backgroundImage:
-          'radial-gradient(900px 420px at 82% 20%, rgb(106 76 224 / 0.28), transparent 70%)',
+          'radial-gradient(900px 420px at 82% 20%, rgb(106 76 224 / 0.07), transparent 70%)',
       }}
     >
       <div className="mx-auto max-w-[1320px] px-6 pt-5 pb-3 @4xl:px-8">
-        <p data-note="phase" className="text-[12px] text-night-ink">
-          <span className="font-semibold tracking-[0.12em] text-glow uppercase">{label}</span>
-          <span className="mx-2 text-night-dim">·</span>
-          {cue}
-          <span className="mx-2 text-night-dim">·</span>
-          <span className="num">
-            {after ? 'Quarter closed Mar 31' : `Week ${weekOf(day)} · ${daysLeft(day)} days left`}
-          </span>
-        </p>
+        <div className="flex items-center justify-between gap-4">
+          <p data-note="phase" className="text-[12px] text-night-ink">
+            <span className="font-semibold tracking-[0.12em] text-glow uppercase">{label}</span>
+            <span className="mx-2 text-night-dim">·</span>
+            {cue}
+            <span className="mx-2 text-night-dim">·</span>
+            <span className="num">
+              {after ? 'Quarter closed Mar 31' : `Week ${weekOf(day)} · ${daysLeft(day)} days left`}
+            </span>
+          </p>
+          {/* The app's own Ask Aurasell, as it sits on every Aurasell page. */}
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById('ask-input')
+              el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+              el?.focus({ preventScroll: true })
+            }}
+            className="flex shrink-0 items-center gap-2 rounded-lg border border-ai/25 bg-ai-wash px-3 py-1.5 text-[13px] font-semibold text-ai-ink transition-colors duration-[var(--dur-fast)] hover:border-ai/50"
+          >
+            <AiWave /> Ask Aurasell
+          </button>
+        </div>
 
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <h1 className="max-w-[760px] font-serif text-[clamp(26px,3.2cqw,40px)] leading-[1.12] font-normal tracking-[-0.01em]">
+        <div className="mt-3 flex flex-wrap items-start justify-between gap-x-10 gap-y-3">
+          <h1 className="max-w-[760px] text-[clamp(24px,2.8cqw,34px)] leading-[1.15] font-semibold tracking-[-0.02em]">
             {head.before}
             <em className="text-glow not-italic underline decoration-ai-2/60 decoration-2 underline-offset-[6px]">
               {head.emph}
@@ -86,7 +100,7 @@ export function ArcBand() {
                     : `Plan ${money(l.quota)}.`}
                 </p>
                 {l.quiet > 0 ? (
-                  <p className="mt-1 text-xs text-[#f2c98a]">
+                  <p className="mt-1 text-xs text-caution">
                     {money(l.asIs)} counts {money(l.quiet)} of quiet commit. Without it,{' '}
                     {money(l.low)}.
                   </p>
@@ -151,19 +165,19 @@ function ArcChart() {
       >
         <defs>
           <linearGradient id="arc-won" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#fff" stopOpacity="0.2" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0" stopColor="#12131c" stopOpacity="0.08" />
+            <stop offset="1" stopColor="#12131c" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="arc-moves" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="var(--color-ai-2)" stopOpacity="0.05" />
             <stop offset="1" stopColor="var(--color-ai-2)" stopOpacity="0.5" />
           </linearGradient>
           <linearGradient id="arc-asis" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#fff" stopOpacity="0.02" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0.14" />
+            <stop offset="0" stopColor="#12131c" stopOpacity="0.02" />
+            <stop offset="1" stopColor="#12131c" stopOpacity="0.08" />
           </linearGradient>
           <filter id="arc-glow">
-            <feGaussianBlur stdDeviation="5" />
+            <feGaussianBlur stdDeviation="3" />
           </filter>
         </defs>
         {[4e6, 8e6, 12e6].map((v) => (
@@ -196,18 +210,24 @@ function ArcChart() {
           x2={W - pad.r + 6}
           y1={Y(l.quota)}
           y2={Y(l.quota)}
-          stroke="#fff"
+          stroke="var(--color-ink)"
           strokeOpacity="0.7"
           strokeDasharray="6 5"
         />
         {labels ? (
-          <text x={pad.l + 6} y={Y(l.quota) - 7} fill="#fff" fontSize="12" fontWeight="600">
+          <text
+            x={pad.l + 6}
+            y={Y(l.quota) - 7}
+            fill="var(--color-ink)"
+            fontSize="12"
+            fontWeight="600"
+          >
             Plan {money(l.quota)}
           </text>
         ) : null}
 
         <path d={`${line('won')} L${x0},${Y(0)} L${X(0)},${Y(0)} Z`} fill="url(#arc-won)" />
-        <path d={line('won')} stroke="#fff" strokeWidth="2.5" fill="none" />
+        <path d={line('won')} stroke="var(--color-ink)" strokeWidth="2.5" fill="none" />
         <path
           d={line('ai', 5)}
           stroke="var(--color-ai-2)"
@@ -324,12 +344,12 @@ function ArcChart() {
           )
         })}
 
-        <circle cx={x0} cy={y0} r="5" fill="#fff" />
-        <circle cx={x0} cy={y0} r="12" fill="none" stroke="#fff" strokeOpacity="0.35" />
+        <circle cx={x0} cy={y0} r="5" fill="var(--color-ink)" />
+        <circle cx={x0} cy={y0} r="12" fill="none" stroke="var(--color-ink)" strokeOpacity="0.35" />
         <text
           x={x0 + (open ? 12 : -12)}
           y={y0 + 26}
-          fill="#fff"
+          fill="var(--color-ink)"
           fontSize="12"
           fontWeight="600"
           textAnchor={open ? 'start' : 'end'}
@@ -339,7 +359,7 @@ function ArcChart() {
       </svg>
       <ul className="flex flex-wrap gap-x-5 gap-y-1 pb-1 text-xs text-night-ink">
         <li className="flex items-center gap-2">
-          <span className="h-0.5 w-4 bg-white" /> Closed won
+          <span className="h-0.5 w-4 bg-ink" /> Closed won
         </li>
         <li className="flex items-center gap-2">
           <span className="h-0.5 w-4 bg-ai-2" /> Aurasell AI forecast
@@ -349,5 +369,26 @@ function ArcChart() {
         </li>
       </ul>
     </div>
+  )
+}
+
+/** Aurasell's waveform mark, in the AI gradient. */
+function AiWave() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden>
+      <defs>
+        <linearGradient id="aiwave" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#6a4ce0" />
+          <stop offset="0.55" stopColor="#c04fd8" />
+          <stop offset="1" stopColor="#f08a4b" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M2 7v2M4.5 5v6M7 3v10M9.5 5v6M12 6.5v3M14 7.5v1"
+        stroke="url(#aiwave)"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
   )
 }

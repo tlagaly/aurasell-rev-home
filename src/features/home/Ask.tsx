@@ -68,12 +68,12 @@ export function TodayBand() {
                     className={cx(
                       'group flex w-full items-start justify-between gap-4 rounded-xl px-4 py-3 text-left transition-colors duration-[var(--dur-fast)]',
                       on
-                        ? 'bg-[#2a2350]'
-                        : 'bg-gradient-to-r from-ai-2/20 to-ai-2/[0.05] hover:from-ai-2/30',
+                        ? 'bg-ai-wash'
+                        : 'bg-gradient-to-r from-ai-wash to-ai-wash hover:from-[#ebe5ff] hover:to-[#ebe5ff]',
                     )}
                   >
                     <span className="min-w-0">
-                      <span className="block font-serif text-[16px] leading-snug text-white">
+                      <span className="block text-[14px] leading-snug font-medium text-ink">
                         {o.q}
                       </span>
                       <span className="mt-0.5 block text-[11.5px] text-night-ink">
@@ -96,13 +96,14 @@ export function TodayBand() {
               <AiMark />
             </span>
             <input
+              id="ask-input"
               aria-label="Ask a question"
               placeholder="Or ask Aurasell anything"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="min-w-0 flex-1 bg-transparent py-2.5 text-[13.5px] text-white outline-none placeholder:text-night-ink"
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-[13.5px] text-ink outline-none placeholder:text-night-ink"
             />
-            <button type="submit" className="text-[13px] font-semibold text-glow hover:text-white">
+            <button type="submit" className="text-[13px] font-semibold text-glow hover:text-ink">
               Ask
             </button>
           </form>
@@ -130,7 +131,10 @@ export function AnswerSheet() {
           <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
             <AiMark /> Aurasell AI
           </p>
-          <h2 id="ask-answer-title" className="mt-2 font-serif text-[20px] leading-snug text-white">
+          <h2
+            id="ask-answer-title"
+            className="mt-2 text-[18px] leading-snug font-semibold text-ink"
+          >
             {asked.q}
           </h2>
           {asked.typed && s ? (
@@ -141,7 +145,7 @@ export function AnswerSheet() {
           type="button"
           onClick={() => askAbout(null)}
           autoFocus
-          className="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-ink-2 hover:bg-white/15"
+          className="shrink-0 rounded-full bg-ink/[0.06] px-3.5 py-1.5 text-[13px] font-semibold text-ink-2 hover:bg-ink/10"
         >
           Close
         </button>
@@ -149,7 +153,7 @@ export function AnswerSheet() {
       <div className="mt-4">
         {answer ? (
           <>
-            <p className="mt-2 font-serif text-[15.5px] leading-[1.55] text-ink">
+            <p className="mt-2 text-[14px] leading-[1.6] text-ink">
               <RichText text={answer.text} />
             </p>
             <p className="mt-2 text-xs text-ink-3">

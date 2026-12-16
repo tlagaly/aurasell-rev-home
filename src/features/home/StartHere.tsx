@@ -62,7 +62,7 @@ export function StartHere() {
         type="button"
         onClick={() => openMove(m.deal.id)}
         aria-label={`Move ${i + 1}: ${m.deal.account}`}
-        className="font-semibold text-white underline decoration-glow/50 decoration-2 underline-offset-4 hover:decoration-glow"
+        className="font-semibold text-ink underline decoration-glow/50 decoration-2 underline-offset-4 hover:decoration-glow"
       >
         <Num n={i + 1} />
         {m.deal.account.split(' ')[0]}
@@ -80,7 +80,7 @@ export function StartHere() {
           `Asked ${listJoin(quietOwners)} which quiet commit is real, by Thursday. Answers will show on the road.`,
         )
       }
-      className="font-semibold text-[#f2c98a] underline decoration-[#f2c98a]/50 underline-offset-4 hover:decoration-[#f2c98a]"
+      className="font-semibold text-caution underline decoration-caution/50 underline-offset-4 hover:decoration-caution"
     >
       Ask {who}
     </button>
@@ -109,7 +109,7 @@ export function StartHere() {
   return (
     <div data-note="start" aria-label="Start here" role="region" className="mt-4 max-w-[780px]">
       {askFirst ? (
-        <p className="text-[16px] leading-relaxed text-[#f2c98a]">
+        <p className="text-[16px] leading-relaxed text-caution">
           {label('First')}
           {money(l.quiet)} of commit has had no buyer reply in a month
           {moves.length ? ', more than the moves add' : ''}. {ask} which of it is real, by Thursday.
@@ -120,21 +120,21 @@ export function StartHere() {
         <p
           className={
             askFirst
-              ? 'mt-1.5 text-[16px] leading-relaxed text-white'
-              : 'text-[17px] leading-relaxed text-white'
+              ? 'mt-1.5 text-[16px] leading-relaxed text-ink'
+              : 'text-[17px] leading-relaxed text-ink'
           }
         >
           {label(askFirst ? 'Then' : 'Start here')}
           {movesLine}
         </p>
       ) : look ? (
-        <p className="mt-1.5 text-[16px] leading-relaxed text-white">
+        <p className="mt-1.5 text-[16px] leading-relaxed text-ink">
           {label(askFirst ? 'Then' : 'Start here')}
           Nothing needs you in a deal. Read{' '}
           <button
             type="button"
             onClick={() => scrollToNote(look.note)}
-            className="font-semibold text-white underline decoration-glow/50 decoration-2 underline-offset-4 hover:decoration-glow"
+            className="font-semibold text-ink underline decoration-glow/50 decoration-2 underline-offset-4 hover:decoration-glow"
           >
             {look.text}
           </button>
@@ -142,7 +142,7 @@ export function StartHere() {
         </p>
       ) : null}
       {!askFirst && l.quiet > 0 && phase !== 'account' ? (
-        <p className="mt-1.5 text-[14px] leading-relaxed text-[#f2c98a]">
+        <p className="mt-1.5 text-[14px] leading-relaxed text-caution">
           <span className="font-semibold">Also:</span> {money(l.quiet)} of commit has had no buyer
           reply in a month. {ask} which of it is real.
         </p>
