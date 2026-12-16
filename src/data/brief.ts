@@ -131,13 +131,7 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
         cite: 'Closed-won this quarter, and the last call Maya submitted.',
       },
     ]
-    if (queue.length) {
-      lines.push({
-        text: 'The managers have the rest. Each move shows what to check before you act.',
-        cite: 'Open deals where the next step needs VP authority, an exec contact, or a cross-team unblock.',
-        tone: 'ai',
-      })
-    }
+    // Closed loops come first: the brief shows only three lines until expanded.
     for (const d of decisions) {
       const deal = dealById(d.dealId)
       const outcomeDay = d.day + 6
@@ -148,6 +142,13 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
           tone: 'up',
         })
       }
+    }
+    if (queue.length) {
+      lines.push({
+        text: 'The managers have the rest. Each move shows what to check before you act.',
+        cite: 'Open deals where the next step needs VP authority, an exec contact, or a cross-team unblock.',
+        tone: 'ai',
+      })
     }
     if (!queue.length && decisions.every((d) => day < d.day + 6))
       return { headline: 'Nothing needs you today.', lines, calm: true }
