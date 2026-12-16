@@ -36,33 +36,35 @@ export function Home() {
       <TodayBand />
       {onRoad ? <Road /> : null}
       {/*
-        One band under the road: what the phase calls for, and who's calling what. The brief
-        moved up beside the number. No boxes, just columns and hairlines.
+        One card under the road: what the phase calls for (what changed since the last call,
+        say) beside who's calling what, since both are about how much to trust the number.
       */}
-      <div
-        className={cx(
-          'mx-auto grid max-w-[1320px] grid-cols-1 gap-x-10 px-6 pt-2 pb-10 @4xl:px-8',
-          Context ? '@4xl:grid-cols-2' : '@4xl:grid-cols-[5fr_7fr]',
-        )}
-      >
-        {Context ? (
-          <div className="min-w-0 px-5">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={phase}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
-              >
-                <Context />
-              </motion.div>
-            </AnimatePresence>
+      <div className="mx-auto max-w-[1320px] px-6 pt-2 pb-10 @4xl:px-8">
+        <div
+          className={cx(
+            'card-night grid grid-cols-1 divide-night-line pb-4 max-@4xl:divide-y @4xl:divide-x',
+            Context ? '@4xl:grid-cols-2' : '',
+          )}
+        >
+          {Context ? (
+            <div className="min-w-0 px-6">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={phase}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
+                >
+                  <Context />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          ) : null}
+          <div className="grid min-w-0 content-start px-6">
+            <NumberCard />
+            <InMotion />
           </div>
-        ) : null}
-        <div className="grid min-w-0 content-start px-5">
-          <NumberCard />
-          <InMotion />
         </div>
       </div>
     </div>

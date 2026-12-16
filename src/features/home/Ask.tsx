@@ -36,7 +36,7 @@ export function TodayBand() {
       aria-labelledby="today-title"
       className="@container mx-auto max-w-[1320px] px-6 pt-2 pb-8 @4xl:px-8"
     >
-      <div className="border-t border-night-line pt-5">
+      <div className="card-night px-6 pt-5 pb-6 @4xl:px-7">
         <div className="flex flex-wrap items-baseline gap-x-2 text-xs text-night-ink">
           <h2
             id="today-title"
