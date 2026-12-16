@@ -14,3 +14,4 @@ In review now:
 - #36 Night scheme back, with Maya's call as a range bar
 - #37 Right rail: Needs you + quarter health
 - #38 No mode switch; louder quarter timeline
+- #39 Maya's call on the arc; subheadline back
