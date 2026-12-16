@@ -5,6 +5,7 @@ import { RESOURCE, movesFor } from '../../data/moves'
 import { firstName, managerOf } from '../../data/people'
 import { cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
+import { AnswerSheet } from './Ask'
 import { MoveWorkspace } from './MoveWorkspace'
 
 /**
@@ -19,21 +20,28 @@ export function MovePanel() {
   const openMove = useStore((s) => s.openMove)
   // Beside the road when there's room. Over it in the story, where the rail takes the space.
   const beside = useStore((s) => s.mode !== 'story')
+  const openAsk = useStore((s) => s.openAsk)
+  const askAbout = useStore((s) => s.askAbout)
   const move = openMoveId ? movesFor(day, decisions).find((m) => m.deal.id === openMoveId) : null
+  const open = Boolean(move || openAsk)
   useEffect(() => {
-    if (!move) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && openMove(null)
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      openMove(null)
+      askAbout(null)
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [move, openMove])
+  }, [open, openMove, askAbout])
   return (
     <AnimatePresence initial={false}>
-      {move ? (
+      {open ? (
         <motion.aside
           key="move-panel"
           role="dialog"
           aria-modal={false}
-          aria-labelledby="move-title"
+          aria-labelledby={move ? 'move-title' : 'ask-answer-title'}
           className={cx(
             'surface-night fixed inset-y-0 right-0 z-30 w-[560px] max-w-full overflow-hidden border-l border-night-line bg-night shadow-[var(--shadow-pop)]',
             beside && 'xl:relative xl:inset-auto xl:z-auto xl:shrink-0 xl:shadow-none',
@@ -44,7 +52,11 @@ export function MovePanel() {
           transition={{ duration: 0.3, ease: [0.2, 0, 0, 1] }}
         >
           <div className="h-full w-[560px] max-w-[100vw] overflow-y-auto">
-            <MoveSheet key={move.deal.id} moveId={move.deal.id} />
+            {move ? (
+              <MoveSheet key={move.deal.id} moveId={move.deal.id} />
+            ) : (
+              <AnswerSheet key={openAsk?.q} />
+            )}
           </div>
         </motion.aside>
       ) : null}
