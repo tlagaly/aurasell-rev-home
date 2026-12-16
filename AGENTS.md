@@ -37,7 +37,7 @@ Run format, lint, typecheck and unit tests before every push. CI runs all of the
 
 1. **One issue, one branch, one PR.** Branch names: `feat/…`, `fix/…`, `docs/…`, `chore/…`. Keep PRs small enough to review in ten minutes.
 2. **Never push to `main` and never merge your own PR.** A human reviews and merges everything.
-3. **Conventional Commits.** `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`. commitlint enforces this in CI.
+3. **Conventional Commits.** `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`. PRs are squash-merged, so the PR title is what lands on `main`, and CI checks it. Keep the subject lowercase.
 4. **Credit honestly.** Commits you write end with a `Co-Authored-By:` trailer for the model that wrote them.
 5. **Tests come with logic.** Any change to `src/data/` needs a unit test. A new flow needs an e2e test.
 6. **No new dependencies without a reason** written in the PR description. Prefer what is already here.

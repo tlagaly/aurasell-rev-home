@@ -6,7 +6,7 @@ This is a one-designer project built with an AI pair. The process is the same on
 
 1. Every piece of work starts as an issue, grouped into a milestone that matches a build phase.
 2. Branch from `main`: `feat/short-name`, `fix/short-name`, `docs/…`, `chore/…`.
-3. Commit with [Conventional Commits](https://www.conventionalcommits.org/). The commit type feeds the changelog.
+3. Write [Conventional Commits](https://www.conventionalcommits.org/). Merges are squash-only, so the PR title is the commit that lands on `main`. CI checks the title, and its type feeds the changelog.
 4. Open a pull request using the template. Fill in "AI involvement": what the AI drafted, what you changed, and what you rejected.
 5. CI must pass and the PR needs a review before it merges. Merges are squash-only, so the PR title must also be a conventional commit.
 6. Release Please keeps a release PR open. Merging it tags a version, updates `CHANGELOG.md`, and that version is what is live.
