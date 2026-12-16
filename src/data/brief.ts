@@ -165,7 +165,7 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
     headline: `Q1 closed at ${money(end.won)}, ${pct(att)} of plan.`,
     lines: [
       {
-        text: `Your week-6 call was ${money(vpCallAt(35, decisions) ?? 0)}. The AI’s was ${money(commitOf(totals(35, decisions), 'ai'))}, the reps’ roll-up was ${money(commitOf(totals(35, decisions), 'rep'))}.`,
+        text: `At the week-5 forecast call your number was ${money(vpCallAt(31, decisions) ?? 0)}. The AI’s was ${money(commitOf(totals(31, decisions), 'ai'))} and the reps’ roll-up was ${money(commitOf(totals(31, decisions), 'rep'))}.`,
         cite: 'Calls as submitted on Thu Feb 4, against closed-won at quarter end.',
       },
       {
