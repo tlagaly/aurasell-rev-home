@@ -164,3 +164,11 @@ Six small fixes went in before the link went out:
 - **One quiet rule.** Quiet means no buyer reply in a month, everywhere. The close-week brief leads with it.
 
 ![The home after the audit fixes](img/audit-fixes.png)
+
+## Back to night
+
+Tyler pushed on two things. Maya's call had turned into a paragraph, and the header text left dead space under the headline. Her call is now a picture: one line from downside to plan, with a band for where the four calls likely land, a diamond for her call, a dot for the AI, amber for quiet commit and a dashed run for what the moves could add. The sentences moved into the tooltip. Start here moved up beside the number, so the top has no hole in it.
+
+He then asked to try the app's Focus Mode language: a night sky behind white panels. It popped too much, and the top felt wrong boxed in a card. So the home went back to the original night scheme: the arc open on the canvas, the road open below it, dark cards only for Today and the calls. The app's nav, Ask Aurasell button and one sans typeface stayed. The lesson: matching the app's chrome matters more than matching its page color.
+
+![Back on the night surface](img/back-to-night.png)

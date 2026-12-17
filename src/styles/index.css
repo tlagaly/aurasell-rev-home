@@ -35,15 +35,15 @@
   --color-caution-wash: #fdf4e3;
 
   /*
-   * The home surface. These were a night palette; the home now matches the Aurasell app's
-   * light canvas, so the names stay (fewer moving parts) and the values are light.
+   * The home surface: the quarter at night, so the one bright line is the one that matters.
+   * (Tried the app's light canvas on Dec 16; Tyler preferred the night.)
    */
-  --color-night: #f5f6fa;
-  --color-night-2: #ffffff;
-  --color-night-line: #e6e7ee;
-  --color-night-ink: #5d6075;
-  --color-night-dim: #8a8da0;
-  --color-glow: #6a4ce0;
+  --color-night: #0e1020;
+  --color-night-2: #1a1c33;
+  --color-night-line: #2b2c45;
+  --color-night-ink: #a6a5c2;
+  --color-night-dim: #6f6e8c;
+  --color-glow: #cdbfff;
   /* Violet that reads on the navy sidebar and dark callouts. */
   --color-lilac: #cdbfff;
   --color-amber: #c98a1c;
@@ -78,6 +78,40 @@ body,
   letter-spacing: -0.01em;
 }
 
+/*
+ * The home is one night surface: the arc, the road and the detail under it. Cards below the
+ * road keep their markup and pick up dark tokens here, so there is one product, not two.
+ */
+.surface-night {
+  --color-canvas: #14162a;
+  --color-surface: #1a1c33;
+  --color-ink: #f2f1fa;
+  --color-ink-2: #c9c8dc;
+  --color-ink-3: #a6a5c2;
+  --color-line: #2b2c45;
+  --color-line-2: #3a3b58;
+  --color-ai: #a996ff;
+  --color-ai-wash: #2a2350;
+  --color-ai-ink: #cdbfff;
+  --color-up: #5fd39a;
+  --color-up-wash: #133126;
+  --color-down: #ff8f7a;
+  --color-down-wash: #3a1d1a;
+  --color-steady: #a9b6d3;
+  --color-caution: #f2c98a;
+  --color-caution-wash: #33280f;
+  --color-amber: #e0a53c;
+  --shadow-card: none;
+  color: var(--color-ink);
+}
+/* Solid ink and signal fills flip to light on night, so their text flips to dark. */
+.surface-night :is(.bg-ink, .bg-up, .bg-ai) {
+  color: var(--color-night);
+}
+.surface-night .bg-ink .text-white\/70 {
+  color: rgb(14 16 32 / 0.7);
+}
+
 :focus-visible {
   outline: 2px solid var(--color-ai);
   outline-offset: 2px;
@@ -98,10 +132,9 @@ body,
  * the calls band). Everything else stays on the open canvas.
  */
 .card-night {
-  border-radius: 12px;
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  border-radius: 1rem;
+  border: 1px solid var(--color-night-line);
+  background: rgb(255 255 255 / 0.03);
 }
 /* Inside a card, the first section in each column drops its hairline: the card edge does that job. */
 .card-night section[data-note]:first-child {
