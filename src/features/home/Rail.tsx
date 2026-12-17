@@ -1,0 +1,316 @@
+import { useMemo } from 'react'
+import { QUARTER_DAYS, formatDay, lastForecastCall, phaseOf, type Phase } from '../../data/calendar'
+import { coverage, dataHealth, totals } from '../../data/forecast'
+import { landing, movesFor, unblocks } from '../../data/moves'
+import { firstName, managerOf } from '../../data/people'
+import { Q2_NEED, roadFor } from '../../data/road'
+import { cx, money } from '../../lib/format'
+import { useStore } from '../../state/store'
+
+/** With no move to make, the one place the phase says to look first. */
+function lookFirst(phase: Phase, day: number): { text: string; note: string } | null {
+  if (phase === 'reset') return { text: 'Is there enough pipeline for Q2?', note: 'coverage' }
+  if (phase === 'inspect')
+    return {
+      text: `What changed since the ${formatDay(lastForecastCall(day))} call`,
+      note: 'changes',
+    }
+  if (phase === 'account') return { text: 'Whose calls held up this quarter', note: 'calibration' }
+  return null
+}
+
+const scrollToNote = (note: string) =>
+  document
+    .querySelector(`[data-note="${note}"]`)
+    ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+
+const listJoin = (xs: string[]) =>
+  xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`
+
+type Status = 'Healthy' | 'Watch' | 'At risk'
+const TONE: Record<Status, { dot: string; text: string }> = {
+  Healthy: { dot: 'bg-up', text: 'text-up' },
+  Watch: { dot: 'bg-amber', text: 'text-caution' },
+  'At risk': { dot: 'bg-down', text: 'text-down' },
+}
+
+/**
+ * The right rail: what needs Maya, in order, and three plain health reads on the quarter.
+ * Each read says what it's built from and what it can't see, so it's never a black-box score.
+ * A move or an answer opens in this same spot; closing it brings the rail back.
+ */
+export function Rail() {
+  const day = useStore((s) => s.day)
+  const decisions = useStore((s) => s.decisions)
+  const asked = useStore((s) => s.asked)
+  const openMove = useStore((s) => s.openMove)
+  const showToast = useStore((s) => s.showToast)
+  const panelOpen = useStore((s) => Boolean(s.openMoveId || s.openAsk))
+  const phase = phaseOf(day)
+  const d = Math.min(day, QUARTER_DAYS)
+  const after = day > QUARTER_DAYS
+
+  const l = useMemo(() => landing(day, decisions), [day, decisions])
+  const moves = useMemo(() => movesFor(day, decisions), [day, decisions])
+  const lanes = useMemo(() => roadFor(day, decisions), [day, decisions])
+  const people = useMemo(() => unblocks(day, decisions), [day, decisions])
+  const cov = useMemo(() => coverage(d, decisions), [d, decisions])
+  const health = useMemo(() => dataHealth(d, decisions), [d, decisions])
+  const won = useMemo(() => totals(d, decisions).won, [d, decisions])
+
+  const quietOwners = lanes.filter((x) => x.quiet > 0).map((x) => x.name)
+  const showQuiet = l.quiet > 0 && !after
+  const look = lookFirst(phase, day)
+
+  // Progress: closed and the AI forecast against plan.
+  const prog = after ? won / l.quota : l.asIs / l.quota
+  const progStatus: Status = prog >= 1 ? 'Healthy' : prog >= 0.93 ? 'Watch' : 'At risk'
+
+  // Pipeline: open this quarter against what's left to close, and Q2 pipeline against pace.
+  const q2Have = lanes.reduce((s, x) => s + x.nextQ, 0)
+  const q2Pace = Q2_NEED * lanes.length * Math.min(1, Math.max(d, 1) / QUARTER_DAYS)
+  const q2Ratio = q2Pace ? q2Have / q2Pace : 0
+  const covOk = after || cov.remaining === 0 || cov.thisRatio >= 1.5
+  const pipeStatus: Status =
+    covOk && q2Ratio >= 0.9
+      ? 'Healthy'
+      : q2Ratio >= 0.6 && (covOk || cov.thisRatio >= 1)
+        ? 'Watch'
+        : 'At risk'
+
+  // Data integrity: commit that has gone quiet, and close dates already past.
+  const past = health.filter((h) => h.issue.startsWith('Close date')).length
+  const quietShare = l.asIs ? l.quiet / l.asIs : 0
+  const dataStatus: Status =
+    quietShare < 0.03 && past === 0 ? 'Healthy' : quietShare < 0.12 ? 'Watch' : 'At risk'
+
+  // One right panel at a time: a move or an answer takes this spot, and closing it brings
+  // the rail back.
+  if (panelOpen) return null
+
+  let n = 0
+  return (
+    <aside
+      aria-label="Needs you and quarter health"
+      className="surface-night hidden h-full w-[340px] shrink-0 overflow-y-auto border-l border-night-line bg-night text-ink lg:block"
+    >
+      <div className="px-5 pt-5 pb-8">
+        <section data-note="start" role="region" aria-label="Needs you">
+          <h2 className="text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
+            Needs you
+          </h2>
+          <ol className="mt-3 grid gap-2">
+            {showQuiet ? (
+              <Item n={++n} tone="caution">
+                <p className="font-semibold">
+                  {money(l.quiet)} of commit has had no buyer reply in a month
+                </p>
+                <p className="mt-0.5 text-night-ink">Managers only, by Thursday.</p>
+                <ActionLink
+                  onClick={() =>
+                    showToast(
+                      `Asked ${listJoin(quietOwners)} which quiet commit is real, by Thursday. Answers will show on the road.`,
+                    )
+                  }
+                >
+                  Ask {listJoin(quietOwners.map((x) => x.split(' ')[0]!)) || 'the managers'}
+                </ActionLink>
+              </Item>
+            ) : null}
+            {moves.map((m, i) => (
+              <Item key={m.deal.id} n={++n}>
+                <button
+                  type="button"
+                  onClick={() => openMove(m.deal.id)}
+                  aria-label={`Move ${i + 1}: ${m.deal.account}`}
+                  className="block w-full text-left"
+                >
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="font-semibold">{m.deal.account}</span>
+                    {m.lift ? (
+                      <span className="num shrink-0 text-[12px] font-semibold text-glow">
+                        +{money(m.lift)}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="mt-0.5 block text-night-ink">
+                    {m.spec.hook.charAt(0).toUpperCase() + m.spec.hook.slice(1)}.{' '}
+                    {firstName(managerOf(m.deal.ownerId).id)} sees it first.
+                    {asked[m.deal.id] != null ? ' Waiting on the rep.' : ''}
+                  </span>
+                  <span className="mt-1 inline-block text-[12px] font-semibold text-glow">
+                    Shape the move →
+                  </span>
+                </button>
+              </Item>
+            ))}
+            {people.map((u) => {
+              const coach = u.tag === 'Coaching'
+              return (
+                <Item key={u.id} n={++n} tag={u.tag}>
+                  <p className="font-semibold">{u.title}</p>
+                  <p className="mt-0.5 text-night-ink">{u.ask}.</p>
+                  <ActionLink
+                    onClick={() =>
+                      showToast(
+                        coach
+                          ? `Offered ${u.who} time before Thursday. Nothing is booked until ${u.who} picks a slot.`
+                          : `Asked ${u.who}. Their answer will show up here.`,
+                      )
+                    }
+                  >
+                    {u.action ?? `Ask ${u.who.split(' ')[0]}`}
+                  </ActionLink>
+                </Item>
+              )
+            })}
+            {n === 0 && look ? (
+              <Item n={++n}>
+                <p className="font-semibold">Nothing needs you in a deal.</p>
+                <ActionLink onClick={() => scrollToNote(look.note)}>{look.text} →</ActionLink>
+              </Item>
+            ) : null}
+          </ol>
+        </section>
+
+        <section data-note="health" aria-label="Quarter health" className="mt-7">
+          <h2 className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
+            Quarter health
+          </h2>
+          <div className="mt-3 grid gap-4">
+            <Gauge
+              label="Progress"
+              status={progStatus}
+              value={after ? money(won) : money(l.asIs)}
+              sub={after ? `closed of ${money(l.quota)}` : `forecast of ${money(l.quota)} plan`}
+              bars={[
+                { v: won / l.quota, cls: 'bg-ink' },
+                ...(after ? [] : [{ v: l.asIs / l.quota, cls: 'bg-ai/60' }]),
+              ]}
+              from={
+                after
+                  ? 'Closed won against plan.'
+                  : `${money(won)} closed plus AI commit, against plan.`
+              }
+            />
+            <Gauge
+              label="Pipeline"
+              status={pipeStatus}
+              value={after ? money(q2Have) : `${cov.thisRatio.toFixed(1)}x`}
+              sub={after ? 'open for Q2' : `coverage of the ${money(cov.remaining)} left`}
+              bars={[{ v: Math.min(1, q2Ratio), cls: q2Ratio >= 0.9 ? 'bg-up' : 'bg-amber' }]}
+              barLabel={`Q2 pipeline ${money(q2Have)}, ${q2Ratio >= 1 ? 'ahead of' : 'behind'} today’s pace`}
+              from="Open deals closing by Mar 31 against what’s left; Q2 pipeline against 1.2x plan, built evenly."
+            />
+            <Gauge
+              label="Data integrity"
+              status={dataStatus}
+              value={l.quiet ? money(l.quiet) : 'Clean'}
+              sub={l.quiet ? 'of commit gone quiet' : 'commit has buyer activity'}
+              bars={[{ v: Math.min(1, quietShare * 4), cls: 'bg-amber' }]}
+              from={`Commit with no buyer reply in 30 days${past ? `, ${past} close date${past > 1 ? 's' : ''} already past` : ''}.`}
+              blind="Can’t see calls or texts that never reach the CRM. Kai in RevOps can check."
+            />
+          </div>
+        </section>
+      </div>
+    </aside>
+  )
+}
+
+function Item({
+  n,
+  tag,
+  tone,
+  children,
+}: {
+  n: number
+  tag?: string
+  tone?: 'caution'
+  children: React.ReactNode
+}) {
+  return (
+    <li className="card-night flex gap-3 px-3.5 py-3 text-[13px] leading-snug">
+      <span
+        className={cx(
+          'mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold text-night',
+          tone === 'caution' ? 'bg-amber' : 'bg-glow',
+        )}
+        aria-hidden
+      >
+        {n}
+      </span>
+      <div className="min-w-0 flex-1">
+        {tag ? (
+          <span className="mb-1 inline-block text-[10.5px] font-semibold tracking-[0.08em] text-night-ink uppercase">
+            {tag}
+          </span>
+        ) : null}
+        {children}
+      </div>
+    </li>
+  )
+}
+
+function ActionLink({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="mt-1 text-[12px] font-semibold text-glow underline decoration-glow/40 underline-offset-2 hover:decoration-glow"
+    >
+      {children}
+    </button>
+  )
+}
+
+function Gauge({
+  label,
+  status,
+  value,
+  sub,
+  bars,
+  barLabel,
+  from,
+  blind,
+}: {
+  label: string
+  status: Status
+  value: string
+  sub: string
+  bars: { v: number; cls: string }[]
+  barLabel?: string
+  from: string
+  blind?: string
+}) {
+  const t = TONE[status]
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-[13px] font-semibold">{label}</span>
+        <span className={cx('flex items-center gap-1.5 text-[11.5px] font-semibold', t.text)}>
+          <span className={cx('h-1.5 w-1.5 rounded-full', t.dot)} aria-hidden />
+          {status}
+        </span>
+      </div>
+      <p className="num mt-0.5 text-[13px]">
+        <span className="text-[18px] font-semibold tracking-[-0.01em]">{value}</span>{' '}
+        <span className="text-night-ink">{sub}</span>
+      </p>
+      <div className="relative mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink/10" aria-hidden>
+        {[...bars].reverse().map((b, i) => (
+          <span
+            key={i}
+            className={cx('absolute inset-y-0 left-0 rounded-full', b.cls)}
+            style={{ width: `${Math.max(2, Math.min(1, b.v) * 100)}%` }}
+          />
+        ))}
+      </div>
+      {barLabel ? <p className="mt-1 text-[11.5px] text-night-ink">{barLabel}</p> : null}
+      <p className="mt-1 text-[11.5px] leading-snug text-night-ink">
+        <span className="font-semibold text-ink-2">Built from:</span> {from}
+        {blind ? <> {blind}</> : null}
+      </p>
+    </div>
+  )
+}
