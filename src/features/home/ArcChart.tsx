@@ -4,6 +4,7 @@ import { arcModel } from '../../data/arc'
 import { dealById } from '../../data/dataset'
 import { MANAGERS } from '../../data/people'
 import { money } from '../../lib/format'
+import { track } from '../../lib/track'
 import { useStore } from '../../state/store'
 
 type Series = 'won' | 'ai' | 'vp' | 'manager' | 'rep'
@@ -158,7 +159,10 @@ export function ArcChart() {
               key={s.key}
               type="button"
               aria-pressed={show[s.key]}
-              onClick={() => setShow((v) => ({ ...v, [s.key]: !v[s.key] }))}
+              onClick={() => {
+                track('chart_series', { series: s.key, on: !show[s.key] })
+                setShow((v) => ({ ...v, [s.key]: !v[s.key] }))
+              }}
               className={`flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs transition-colors duration-[var(--dur-fast)] ${
                 show[s.key]
                   ? 'border-night-ink/40 bg-white/[0.08] text-ink'
@@ -181,7 +185,10 @@ export function ArcChart() {
               type="button"
               role="radio"
               aria-checked={team === id}
-              onClick={() => setTeam(id)}
+              onClick={() => {
+                track('chart_team', { team: id ?? 'all' })
+                setTeam(id)
+              }}
               className={`rounded-full px-2.5 py-0.5 text-xs transition-colors duration-[var(--dur-fast)] ${
                 team === id
                   ? 'bg-white/[0.12] font-semibold text-ink'
