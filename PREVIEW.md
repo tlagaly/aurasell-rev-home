@@ -18,3 +18,4 @@ In review now:
 - #40 Mar 31 zoom zone; brief + Worth asking in one card; tighter rail
 - #41 feat/chart-overlay: forecast cone + chart filter chips
 - #42 feat/pills-avatars: company pills with logos + team avatars
+- #43 feat/header-over-rail: global header spans above the rail
