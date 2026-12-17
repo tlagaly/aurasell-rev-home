@@ -3,6 +3,7 @@ import { phaseOf, type Phase } from '../../data/calendar'
 import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { CalibrationCard, StoryDraftCard } from './AccountModule'
+import { FocusView } from './FocusView'
 import { ArcBand } from './ArcBand'
 import { TodayBand } from './Ask'
 import { InspectModule } from './InspectModule'
@@ -30,6 +31,8 @@ export function Home() {
   const phase = phaseOf(day)
   const Context = CONTEXT[phase]
   const onRoad = phase !== 'account'
+  const focus = useStore((s) => s.focus)
+  if (focus) return <FocusView />
 
   return (
     <div className="surface-night min-h-full bg-night">

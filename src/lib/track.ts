@@ -30,6 +30,7 @@ export function startTracking() {
     // Changes the story makes on its own are tagged, so they don't read as exploration.
     const via = s.mode === 'story' ? 'story' : 'user'
     if (s.mode !== p.mode) track('presenter_mode', { mode: s.mode })
+    if (s.focus !== p.focus) track('focus_view', { on: s.focus })
     if (s.mode === 'story' && (s.step !== p.step || p.mode !== 'story'))
       track('story_step', { step: s.step + 1 })
     if (s.day !== p.day) {

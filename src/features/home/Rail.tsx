@@ -20,10 +20,17 @@ function lookFirst(phase: Phase, day: number): { text: string; note: string } | 
   return null
 }
 
-const scrollToNote = (note: string) =>
-  document
-    .querySelector(`[data-note="${note}"]`)
-    ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+/** Scrolls to a part of the home. From the focused view, it goes back to the full home first. */
+const scrollToNote = (note: string) => {
+  const go = () =>
+    document
+      .querySelector(`[data-note="${note}"]`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  const s = useStore.getState()
+  if (!s.focus) return go()
+  s.setFocus(false)
+  requestAnimationFrame(() => requestAnimationFrame(go))
+}
 
 const listJoin = (xs: string[]) =>
   xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`
@@ -40,7 +47,7 @@ const TONE: Record<Status, { dot: string; text: string }> = {
  * Each read says what it's built from and what it can't see, so it's never a black-box score.
  * A move or an answer opens in this same spot; closing it brings the rail back.
  */
-export function Rail() {
+export function Rail({ inline = false }: { inline?: boolean }) {
   const day = useStore((s) => s.day)
   const decisions = useStore((s) => s.decisions)
   const asked = useStore((s) => s.asked)
@@ -87,15 +94,19 @@ export function Rail() {
 
   // One right panel at a time: a move or an answer takes this spot, and closing it brings
   // the rail back.
-  if (panelOpen) return null
+  if (panelOpen && !inline) return null
 
   let n = 0
   return (
     <aside
       aria-label="Needs you and quarter health"
-      className="surface-night hidden h-full w-[340px] shrink-0 overflow-y-auto border-l border-night-line bg-night text-ink lg:block"
+      className={
+        inline
+          ? 'text-ink'
+          : 'surface-night hidden h-full w-[340px] shrink-0 overflow-y-auto border-l border-night-line bg-night text-ink lg:block'
+      }
     >
-      <div className="px-5 pt-5 pb-8">
+      <div className={inline ? '' : 'px-5 pt-5 pb-8'}>
         <section data-note="start" role="region" aria-label="Needs you">
           <h2 className="text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
             Needs you

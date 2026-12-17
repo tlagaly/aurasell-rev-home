@@ -237,3 +237,9 @@ After two days of changes the story and the design notes described a home that n
 The Story/Notes/Explore toggle came out of the header because it looked like Aurasell UI. Tyler still needed a way in and out of presentation mode, so Tyler brought it back as a presenter layer instead: a small yellow sticky-note bar, monospace, dashed edge, labeled "Presenter, not in the product". It floats bottom left (bottom center is where the product's toasts live), folds down to a tab, and the note markers in Notes mode now share its yellow so everything on the presenter layer reads as one thing on top of the product.
 
 ![A presenter layer](img/presenter-bar.png)
+
+## Notes in reading order, and a focused view
+
+Tyler flagged two things. The note markers jumped around (7, 3, 4, 6, 1, 25) and sat on top of the text they described. They're now numbered in the order the page reads, counting every note on the page so a number never changes on scroll, and each marker sits in the gutter just left of its section.
+
+Tyler also wanted the option of a focused view, like the core product's Focus Mode. A Focus button beside Ask Aurasell swaps the home for a night sky with three bright panels: where the quarter lands, the brief with the questions worth asking, and the numbered list of what needs the VP with quarter health. The arc, the road and the calls are one click away. It's opt-in and linkable (`view=focus`); the full home stays the default.

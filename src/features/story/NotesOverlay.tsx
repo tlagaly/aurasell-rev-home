@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Pill } from '../../components/ui'
 import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
-import { NOTES, NOTE_BY_ID } from './notes'
+import { NOTE_BY_ID } from './notes'
 
 interface Marker {
   id: string
@@ -24,13 +24,31 @@ export function NotesOverlay() {
     let raf = 0
     let last = ''
     const tick = () => {
+      // Number the notes in reading order (the order they appear in the page), counting every
+      // note on the page, not just the ones in view, so a number never changes on scroll.
+      const els = Array.from(document.querySelectorAll<HTMLElement>('[data-note]')).filter(
+        (el) => NOTE_BY_ID.has(el.dataset.note!) && el.getBoundingClientRect().width > 0,
+      )
+      const order = new Map<string, number>()
+      els.forEach((el) => {
+        const id = el.dataset.note!
+        if (!order.has(id)) order.set(id, order.size + 1)
+      })
       const next: Marker[] = []
-      NOTES.forEach((note, i) => {
-        document.querySelectorAll<HTMLElement>(`[data-note="${note.id}"]`).forEach((el) => {
-          const r = el.getBoundingClientRect()
-          if (r.width === 0 || r.bottom < 60 || r.top > window.innerHeight) return
-          next.push({ id: note.id, n: i + 1, x: r.left + 10, y: Math.max(r.top + 10, 64) })
-        })
+      els.forEach((el) => {
+        const id = el.dataset.note!
+        const r = el.getBoundingClientRect()
+        // The global header (the quarter timeline) keeps its marker; anything scrolled under
+        // the header drops its marker.
+        const inHeader = r.top >= 0 && r.bottom <= 64
+        if ((!inHeader && r.bottom < 80) || r.top > window.innerHeight) return
+        // Sit in the gutter just left of the element, so the marker never covers its text.
+        let x = Math.max(r.left - 15, 76)
+        let y = inHeader ? r.top + r.height / 2 : Math.max(r.top + 12, 76)
+        // Nudge down past any marker already in that spot.
+        while (next.some((m) => Math.abs(m.x - x) < 26 && Math.abs(m.y - y) < 26)) y += 28
+        if (x === 76 && r.left < 92) x = r.left + 4
+        next.push({ id, n: order.get(id)!, x, y })
       })
       const key = next.map((m) => `${m.id}${Math.round(m.x)}${Math.round(m.y)}`).join()
       if (key !== last) {
