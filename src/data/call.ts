@@ -1,5 +1,5 @@
 /**
- * The call Maya can defend: her own last call, and the range the four calls point to once each
+ * The call Maya can defend: their own last call, and the range the four calls point to once each
  * is corrected by its track record. Shared by the headline number and "Who's calling what", so
  * the page shows one range, not two.
  */

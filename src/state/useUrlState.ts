@@ -5,7 +5,7 @@ import { useStore, type Mode } from './store'
 
 const MODES: Mode[] = ['explore', 'annotate', 'story']
 
-/** Keeps day, mode, story step and open deal in the URL, so any moment can be linked. */
+/** Keeps day, mode, story step, open deal and the focused view in the URL, so any moment can be linked. */
 export function useUrlState() {
   const [params, setParams] = useSearchParams()
   const hydrated = useRef(false)
@@ -22,6 +22,7 @@ export function useUrlState() {
     if (params.has('step') && Number.isFinite(step)) s.setStep(step)
     const deal = params.get('deal')
     if (deal) s.openDeal(deal)
+    if (params.get('view') === 'focus' && s.mode !== 'story') s.setFocus(true)
   }, [params])
 
   useEffect(
@@ -32,6 +33,7 @@ export function useUrlState() {
         if (s.mode === 'story') next.set('step', String(s.step))
         else next.set('day', String(s.day))
         if (s.openDealId) next.set('deal', s.openDealId)
+        if (s.focus) next.set('view', 'focus')
         setParams(next, { replace: true })
       }),
     [setParams],

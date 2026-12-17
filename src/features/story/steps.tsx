@@ -198,7 +198,7 @@ export const STEPS: Step[] = [
         </p>
         <p>
           Stale commits show up as a count and an ask for RevOps, not as a list of deals for Maya to
-          chase. She unblocks her people. She doesn’t do their data entry.
+          chase. They unblock people. They don’t do their data entry.
         </p>
       </>
     ),
@@ -215,15 +215,15 @@ export const STEPS: Step[] = [
     body: (
       <>
         <p>
-          A VP doesn’t run a quarter as a list of deals. She runs it as a road: a lane per manager,
+          A VP doesn’t run a quarter as a list of deals. They run it as a road: a lane per manager,
           deals spread out by when they close, the finish line on Mar 31 and Q2 already in view.
           Commit that’s gone quiet gets an amber ring, because it may be dead.
         </p>
         <p>
-          The defining decision is what glows. Maya’s scarce resources are her time, her title, her
-          pricing authority and her ability to unblock people. In week 11 three deals need one of
-          those, worth about $1M. They’re numbered on the road and in the same order on the right.
-          Everything else stays with her managers.
+          The defining decision is what glows. Maya’s scarce resources are their time, their title,
+          their pricing authority and their ability to unblock people. In week 11 three deals need
+          one of those, worth about $1M. They’re numbered on the road and in the same order on the
+          right. Everything else stays with their managers.
         </p>
       </>
     ),
@@ -244,9 +244,9 @@ export const STEPS: Step[] = [
           is approved” only came from the champion.
         </p>
         <p>
-          If she’s not sure, the move turns into a question for Marcus first. If she’s sure, she
-          shapes it (who joins, what to ask), reads the draft that results, and leaves one line on
-          why. It goes through Rosa, so she isn’t going around her manager.
+          If they’re not sure, the move turns into a question for Marcus first. If they’re sure,
+          they shapes it (who joins, what to ask), reads the draft that results, and leaves one line
+          on why. It goes through Rosa, so Maya isn’t going around the manager.
         </p>
       </>
     ),
@@ -267,8 +267,8 @@ export const STEPS: Step[] = [
           date is set.
         </p>
         <p>
-          The record keeps how she shaped the move, too. Over a quarter, that teaches the team which
-          moves actually work.
+          The record keeps how they shaped the move, too. Over a quarter, that teaches the team
+          which moves actually work.
         </p>
       </>
     ),
@@ -283,7 +283,7 @@ export const STEPS: Step[] = [
     body: (
       <>
         <p>
-          After quarter end, Maya has to explain what happened to her CRO. The home drafts it,
+          After quarter end, Maya has to explain what happened to their CRO. The home drafts it,
           leading with what we learned and how close each call was, not just what we hit.
         </p>
         <p>

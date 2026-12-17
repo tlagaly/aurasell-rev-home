@@ -3,6 +3,7 @@ import { phaseOf, type Phase } from '../../data/calendar'
 import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { CalibrationCard, StoryDraftCard } from './AccountModule'
+import { FocusView } from './FocusView'
 import { ArcBand } from './ArcBand'
 import { TodayBand } from './Ask'
 import { InspectModule } from './InspectModule'
@@ -22,7 +23,7 @@ const CONTEXT: Record<Phase, (() => React.JSX.Element) | null> = {
 /**
  * The leader home, built the way a VP thinks about the quarter: a road to Mar 31. The arc on
  * top says where it lands. The road below shows each manager's lane, where their deals close,
- * which ones look stale, and the few that need Maya. She shapes those moves on the road itself.
+ * which ones look stale, and the few that need Maya. They shape those moves on the road itself.
  * After quarter end the road is gone and the home tells the story of what happened.
  */
 export function Home() {
@@ -30,6 +31,8 @@ export function Home() {
   const phase = phaseOf(day)
   const Context = CONTEXT[phase]
   const onRoad = phase !== 'account'
+  const focus = useStore((s) => s.focus)
+  if (focus) return <FocusView />
 
   return (
     <div className="surface-night min-h-full bg-night">

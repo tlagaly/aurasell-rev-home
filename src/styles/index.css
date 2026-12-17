@@ -140,3 +140,58 @@ body,
 .card-night section[data-note]:first-child {
   border-top-color: transparent;
 }
+
+/*
+ * The focused view, after the app's Focus Mode: a starry navy sky behind bright panels.
+ * Dark behind, light content, never dark on dark. It's opt-in; the home stays on night.
+ */
+.focus-sky {
+  background-color: #0b0d1f;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 30%, rgb(255 255 255 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 63% 12%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1px 1px at 71% 74%, rgb(255 255 255 / 0.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 86% 40%, rgb(255 255 255 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 93% 86%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 6% 90%, rgb(255 255 255 / 0.45), transparent 60%),
+    radial-gradient(1100px 520px at 75% -10%, rgb(106 76 224 / 0.35), transparent 70%),
+    radial-gradient(900px 600px at 0% 110%, rgb(192 79 216 / 0.14), transparent 70%);
+}
+/* A bright panel on the sky: day tokens, including the night ones its content borrows. */
+.surface-day {
+  --color-canvas: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-ink: #12131c;
+  --color-ink-2: #4a4d5e;
+  --color-ink-3: #696c80;
+  --color-line: #e6e7ee;
+  --color-line-2: #d5d7e1;
+  --color-ai: #6a4ce0;
+  --color-ai-wash: #f3f0ff;
+  --color-ai-ink: #3d2a8f;
+  --color-up: #177a4f;
+  --color-up-wash: #e8f5ee;
+  --color-down: #b73a26;
+  --color-down-wash: #fcece9;
+  --color-steady: #5b6b8c;
+  --color-caution: #93600f;
+  --color-caution-wash: #fdf4e3;
+  --color-amber: #b5760f;
+  --color-night: #ffffff;
+  --color-night-line: #e6e7ee;
+  --color-night-ink: #4a4d5e;
+  --color-night-dim: #696c80;
+  --color-glow: #5a3fd0;
+  --color-lilac: #5a3fd0;
+  --shadow-card: 0 1px 2px rgb(18 19 28 / 0.04), 0 1px 1px rgb(18 19 28 / 0.02);
+  color: var(--color-ink);
+  background: #ffffff;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55);
+}
+.surface-day .card-night {
+  border-color: var(--color-line);
+  background: var(--color-canvas);
+}

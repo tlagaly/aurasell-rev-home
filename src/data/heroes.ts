@@ -76,7 +76,7 @@ export const HEROES: Deal[] = [
         hint: 'CFO has never met us. I can open that door.',
         why: 'Their CFO has never been on a call. A VP-to-CFO conversation is the fastest way to multi-thread before Mar 31.',
         draft:
-          'Hi Ruth, I lead sales at Ledgerline. Dana and her team have done a lot of work with Marcus on the AP rollout, and I wanted to make sure you have what you need from us before quarter end. Would 30 minutes this week work to walk through the business case and timing? Marcus will join, and I’ll keep it tight.',
+          'Hi Ruth, I lead sales at Ledgerline. Dana and their team have done a lot of work with Marcus on the AP rollout, and I wanted to make sure you have what you need from us before quarter end. Would 30 minutes this week work to walk through the business case and timing? Marcus will join, and I’ll keep it tight.',
         outcome:
           'Ruth (CFO) joined a 30-minute call on Mar 18. Redlines came back Mar 21 and the champion confirmed a Mar 30 signature.',
       },

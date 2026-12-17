@@ -1,10 +1,10 @@
 /**
  * Moves: the places where the VP's own resources change an outcome. This is the
- * "resource allocator" idea. The home doesn't show Maya everything. It shows where her
- * time, her title and her authority are worth spending, and where her people are stuck.
+ * "resource allocator" idea. The home doesn't show Maya everything. It shows where their
+ * time, title and authority are worth spending, and where their people are stuck.
  *
  * Each move carries the assumptions the AI made to propose it. Maya checks those before
- * anything goes out, and she shapes the move itself. Approval is never a single yes.
+ * anything goes out, and they shape the move itself. Approval is never a single yes.
  */
 import { decisionQueue } from './brief'
 import { PHASE_START, QUARTER_DAYS, QUOTA } from './calendar'
@@ -96,7 +96,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
         choices: [
           { id: '1.5x', label: '1.5x fees' },
           { id: '2x', label: '2x fees' },
-          { id: 'elena', label: 'Her call', note: 'Elena decides on the call' },
+          { id: 'elena', label: 'Their call', note: 'Elena decides on the call' },
         ],
         // The 2x claim rests on weak evidence, so the default leaves it to Elena.
         default: 'elena',
@@ -175,7 +175,7 @@ export const MOVE_SPECS: Record<string, MoveSpec> = {
         p.ask === 'note'
           ? 'If it helps, I can send a one-page comparison against your current setup so you have it before you decide.'
           : 'Would 30 minutes this week work to walk through the business case and how we compare with your current setup? Marcus will join, and I’ll keep it tight.'
-      return `Hi Ruth, I lead sales at Ledgerline. Dana and her team have done a lot of work with Marcus on the AP rollout, and I want to make sure you have what you need from us before quarter end.${who} ${ask}`
+      return `Hi Ruth, I lead sales at Ledgerline. Dana and their team have done a lot of work with Marcus on the AP rollout, and I want to make sure you have what you need from us before quarter end.${who} ${ask}`
     },
     checkFirst:
       'Marcus, before I reach out to Ruth: do we have anything from Brightwater in writing that says budget is approved?',
@@ -357,7 +357,7 @@ export function unblocks(day: Day, decisions: readonly VpDecision[]): Unblock[] 
     })
   }
   // Coaching, from the inspect phase through quarter end: the manager whose calls run high and
-  // keep climbing. Framed as time she gives, not a grade.
+  // keep climbing. Framed as time they give, not a grade.
   if (day >= 21 && day <= QUARTER_DAYS) {
     for (const m of MANAGERS) {
       const errors = MANAGER_RECORDS[m.id] ?? []
@@ -378,7 +378,7 @@ export function unblocks(day: Day, decisions: readonly VpDecision[]): Unblock[] 
   return out
 }
 
-/** The one sentence at the top of the home. Split so the part that needs her can stand out. */
+/** The one sentence at the top of the home. Split so the part that needs Maya can stand out. */
 export function arcHeadline(day: Day, decisions: readonly VpDecision[]) {
   const l = landing(day, decisions)
   const n = l.moves.length

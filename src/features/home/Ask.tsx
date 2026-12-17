@@ -10,7 +10,7 @@ import { BriefCard } from './BriefCard'
 
 /**
  * What needs Maya today, in one block: the morning brief on the left (what moved, what it
- * means) and the questions worth asking on the right, both written from her own numbers.
+ * means) and the questions worth asking on the right, both written from their own numbers.
  * They used to be two sections, but they answer the same question, so they share one header.
  * Answers open beside the road, like a move. Anything typed goes to Ask Aurasell, the app's
  * own chat, so the home doesn't grow a second one.

@@ -64,7 +64,7 @@ export function ProblemPage() {
         />
         <Finding
           theme="The VP’s job is to unblock"
-          quote="He wants to know if any deals need a big discount to close."
+          quote="[They] want to know if any deals need a big discount to close."
         />
       </div>
       <div className="mt-8 grid gap-6 rounded-2xl border border-line bg-surface p-6 md:grid-cols-[1fr_280px]">
@@ -131,14 +131,14 @@ const PRINCIPLES = [
 
 export function PrinciplesPage() {
   return (
-    <Page eyebrow="The idea" title="A home that tells Maya where to spend herself.">
+    <Page eyebrow="The idea" title="A home that tells Maya where to spend themselves.">
       <div className="mb-6 rounded-2xl bg-nav p-6 text-white">
         <p className="text-[11px] font-semibold tracking-[0.12em] text-lilac uppercase">
           The defining decision
         </p>
         <p className="mt-2 font-serif text-[22px] leading-snug">
-          A VP doesn’t need the nitty gritty. She needs to know where her time, her title and her
-          authority change an outcome, and where her people are stuck.
+          A VP doesn’t need the nitty gritty. They need to know where their time, title and
+          authority change an outcome, and where their people are stuck.
         </p>
         <p className="mt-3 text-[14px] leading-relaxed text-nav-ink">
           So the home is a resource allocator, framed by the quarter as one arc. The six principles
@@ -191,7 +191,7 @@ const CHOICES: { label: string; tone: string; items: [string, string][] }[] = [
     items: [
       ['The quarter as one arc', 'Where it’s been, where it lands, what the moves add.'],
       ['A home that knows the phase', 'Reset, inspect, close, account.'],
-      ['Decisions with memory', 'Why she acted, and whether it worked six days later.'],
+      ['Decisions with memory', 'Why they acted, and whether it worked six days later.'],
     ],
   },
   {
@@ -246,7 +246,7 @@ export function ChoicesPage() {
       </div>
       <p className="mt-4 text-[13px] text-ink-2">
         What comes first: where the quarter lands, then the moves. The brief explains them. Who’s
-        calling what, and what changed, can wait until she has a minute.
+        calling what, and what changed, can wait until they have a minute.
       </p>
     </Page>
   )
@@ -430,7 +430,7 @@ export function EndPage() {
   return (
     <Page
       eyebrow="That’s the concept"
-      title="A number Maya can trust, and the few moves only she can make."
+      title="A number Maya can trust, and the few moves only they can make."
     >
       <div className="flex flex-wrap gap-3">
         <button

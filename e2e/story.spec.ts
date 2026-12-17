@@ -43,6 +43,34 @@ test.describe('Story and notes', () => {
     await expect(note).toHaveCount(0)
   })
 
+  test('note markers count up in reading order', async ({ page }) => {
+    await page.goto('./prototype?mode=annotate&day=92')
+    await page.waitForTimeout(400)
+    const labels = await page
+      .getByRole('button', { name: /^Design note \d+:/ })
+      .evaluateAll((els) =>
+        els.map((e) => Number(/note (\d+)/.exec(e.getAttribute('aria-label') ?? '')?.[1])),
+      )
+    expect(labels.length).toBeGreaterThan(3)
+    expect(labels[0]).toBe(1)
+    expect([...labels].sort((a, b) => a - b)).toEqual(labels)
+  })
+
+  test('the focused view toggles on and off and keeps it in the URL', async ({ page }) => {
+    await page.goto('./prototype?mode=explore&day=35')
+    await page.getByRole('button', { name: 'Focus', exact: true }).click()
+    await expect(page).toHaveURL(/view=focus/)
+    await expect(page.getByRole('region', { name: 'Needs you' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'The road to quarter end' })).toHaveCount(0)
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+    expect(
+      results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+    ).toEqual([])
+    await page.getByRole('button', { name: 'Exit focus' }).click()
+    await expect(page).not.toHaveURL(/view=focus/)
+    await expect(page.getByRole('region', { name: 'The road to quarter end' })).toBeVisible()
+  })
+
   test('the Account phase drafts the story upward', async ({ page }) => {
     await page.goto('./prototype?mode=explore&day=92')
     await expect(page.locator('[data-note="story-draft"]').getByText(/Q1 closed at/)).toBeVisible()

@@ -23,6 +23,8 @@ interface State {
   /** Moves where the VP asked the rep to confirm the evidence first, keyed by deal. */
   asked: Record<string, Day>
   activeNote: string | null
+  /** The focused view: just the number, the brief and what needs the VP, like the app's Focus Mode. */
+  focus: boolean
   toast: { id: number; text: string; undo?: () => void } | null
   setDay: (day: Day) => void
   setMode: (mode: Mode) => void
@@ -32,6 +34,7 @@ interface State {
   askAbout: (a: AskOpen | null) => void
   askFirst: (dealId: string, who: string) => void
   setActiveNote: (id: string | null) => void
+  setFocus: (on: boolean) => void
   decide: (d: { dealId: string; lever: Lever; reason: string; shaped?: string[] }) => void
   undoDecision: (dealId: string) => void
   setDecisions: (d: VpDecision[]) => void
@@ -49,9 +52,12 @@ export const useStore = create<State>((set, get) => ({
   openAsk: null,
   asked: {},
   activeNote: null,
+  focus: false,
   toast: null,
   setDay: (day) => set({ day, openAsk: null }),
-  setMode: (mode) => set({ mode, activeNote: null }),
+  // The story walks the full home, so it always leaves the focused view.
+  setMode: (mode) =>
+    set(mode === 'story' ? { mode, activeNote: null, focus: false } : { mode, activeNote: null }),
   setStep: (step) => set({ step }),
   openDeal: (openDealId) => set({ openDealId }),
   // One side panel at a time: a move or an answer.
@@ -67,6 +73,7 @@ export const useStore = create<State>((set, get) => ({
     )
   },
   setActiveNote: (activeNote) => set({ activeNote }),
+  setFocus: (focus) => set({ focus }),
   decide: ({ dealId, lever, reason, shaped }) => {
     const day = get().day
     set((s) => ({

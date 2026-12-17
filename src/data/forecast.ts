@@ -61,7 +61,7 @@ export function commitOf(t: Totals, c: Exclude<Caller, 'vp'>): number {
 }
 
 /**
- * The VP's own call, made each Thursday. Maya blends her managers' number with the AI's
+ * The VP's own call, made each Thursday. Maya blends their managers' number with the AI's
  * and rounds to the nearest $50K. Between calls it holds.
  */
 export function vpCallAt(day: Day, decisions: readonly VpDecision[] = []): number | null {
