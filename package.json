@@ -1,6 +1,6 @@
 {
   "name": "aurasell-rev-home",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Concept prototype: rethinking the revenue home for a VP of Sales",
   "scripts": {
     "dev": "vite",
