@@ -15,6 +15,21 @@ import { arcHeadline, landing } from '../../data/moves'
 import { money } from '../../lib/format'
 import { useStore } from '../../state/store'
 
+/** One line under the headline: what to do about it, in the order it matters. */
+function subline(phase: string, l: Readonly<ReturnType<typeof landing>>, after: boolean): string {
+  const n = l.moves.length
+  const moves =
+    n === 1 ? 'one deal needs you' : `${['', '', 'two', 'three', 'four'][n] ?? n} deals need you`
+  if (after) return 'The quarter is closed. Tell the story while it’s fresh.'
+  if (phase === 'reset') return 'A fresh quarter. Check the pipeline before the first call.'
+  if (n && l.quiet > l.lift) return `Find out what’s real in the quiet commit first. Then ${moves}.`
+  if (n)
+    return `Nothing is lost yet. ${moves[0]!.toUpperCase() + moves.slice(1)}, and they’re numbered on the right.`
+  if (l.quiet > 0)
+    return `Nothing needs you in a deal. The risk is ${money(l.quiet)} of commit gone quiet.`
+  return 'Nothing needs you in a deal. Keep the managers honest on Thursday.'
+}
+
 /**
  * The frame of the home: the quarter as one arc. Where it's been, where it lands as it
  * stands, and where it lands if Maya makes her moves. Principle 1 (trajectory over
@@ -28,6 +43,7 @@ export function ArcBand() {
   const l = useMemo(() => landing(day, decisions), [day, decisions])
   const call = useMemo(() => likelyRange(day, decisions), [day, decisions])
   const after = day > QUARTER_DAYS
+  const sub = useMemo(() => subline(phase, l, after), [phase, l, after])
   const { label, cue } = PHASES.find((p) => p.id === phase)!
 
   return (
@@ -74,6 +90,7 @@ export function ArcBand() {
               </em>
               {head.after}
             </h1>
+            <p className="mt-2 max-w-[680px] text-[16px] leading-snug text-night-ink">{sub}</p>
           </div>
           <div data-note="number" className="text-right">
             <p className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
@@ -85,16 +102,9 @@ export function ArcBand() {
             {after ? (
               <p className="mt-1.5 text-xs text-night-ink">Plan was {money(l.quota)}.</p>
             ) : (
-              <CallBar
-                ai={l.asIs}
-                low={l.low}
-                quiet={l.quiet}
-                lift={l.lift}
-                quota={l.quota}
-                vp={call.vp}
-                lo={call.lo}
-                hi={call.hi}
-              />
+              <p className="num mt-1.5 text-xs text-night-ink">
+                {call.vp > 0 ? `Your call ${money(call.vp)} · ` : ''}Plan {money(l.quota)}
+              </p>
             )}
           </div>
         </div>
@@ -105,134 +115,20 @@ export function ArcBand() {
   )
 }
 
-/**
- * Maya's call as a picture, not sentences: one line from downside to plan. The band is where
- * the four calls likely land once each is corrected by its track record. Amber is commit that
- * has gone quiet; the dashed violet run is what the moves could add, outside the call.
- */
-function CallBar(p: {
-  ai: number
-  low: number
-  quiet: number
-  lift: number
-  quota: number
-  vp: number
-  lo: number
-  hi: number
-}) {
-  const W = 320
-  const pad = 6
-  const vals = [p.low, p.lo, p.vp || p.ai, p.ai]
-  const max = Math.max(p.quota, p.hi, p.ai + p.lift)
-  const min = Math.min(...vals) - (max - Math.min(...vals)) * 0.04
-  const x = (v: number) => pad + ((v - min) / (max - min)) * (W - pad * 2)
-  const y = 30
-  // When Maya's call sits near plan, plan's label drops under the line so they don't collide.
-  const crowded = p.vp > 0 && Math.abs(x(p.quota) - x(p.vp)) < 90
-  const H = crowded ? 56 : 46
-  const summary = [
-    p.vp > 0 ? `Your call ${money(p.vp)}.` : null,
-    `Likely ${money(p.lo)} to ${money(p.hi)}, once each call is corrected for its track record.`,
-    p.quiet > 0 ? `${money(p.quiet)} of the AI forecast has had no buyer reply in a month.` : null,
-    p.lift > 0 ? `The moves could add ${money(p.lift)}. Not in the call.` : null,
-    `Plan ${money(p.quota)}.`,
-  ]
-    .filter(Boolean)
-    .join(' ')
+/** Labels at the quarter's edge, nudged apart so none overlap. */
+function EndLabels({ x, items }: { x: number; items: { y: number; text: string; cls: string }[] }) {
+  const GAP = 15
+  const sorted = [...items].sort((a, b) => a.y - b.y)
+  const ys: number[] = []
+  sorted.forEach((it, i) => ys.push(i ? Math.max(it.y, ys[i - 1]! + GAP) : it.y))
   return (
-    <figure className="mt-2 ml-auto w-[320px]" title={summary}>
-      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={summary}>
-        <line x1={pad} x2={W - pad} y1={y} y2={y} className="stroke-line-2" strokeWidth={2} />
-        {/* likely range */}
-        <rect
-          x={x(p.lo)}
-          y={y - 6}
-          width={Math.max(2, x(p.hi) - x(p.lo))}
-          height={12}
-          rx={6}
-          className="fill-ai-wash stroke-ai-2/40"
-        />
-        {/* quiet commit */}
-        {p.quiet > 0 ? (
-          <line
-            x1={x(p.low)}
-            x2={x(p.ai)}
-            y1={y}
-            y2={y}
-            className="stroke-amber"
-            strokeWidth={3}
-            strokeLinecap="round"
-          />
-        ) : null}
-        {/* what the moves could add */}
-        {p.lift > 0 ? (
-          <line
-            x1={x(p.ai)}
-            x2={x(p.ai + p.lift)}
-            y1={y}
-            y2={y}
-            className="stroke-glow"
-            strokeWidth={2}
-            strokeDasharray="3 3"
-          />
-        ) : null}
-        {/* plan */}
-        <line
-          x1={x(p.quota)}
-          x2={x(p.quota)}
-          y1={y - 9}
-          y2={y + 9}
-          className="stroke-ink-3"
-          strokeWidth={1.5}
-        />
-        <text
-          x={x(p.quota)}
-          y={crowded ? y + 22 : y - 13}
-          textAnchor="end"
-          className="num fill-ink-3 text-[10px]"
-        >
-          Plan {money(p.quota)}
+    <g fontSize="12">
+      {sorted.map((it, i) => (
+        <text key={it.text} x={x} y={ys[i]! + 4} className={it.cls}>
+          {it.text}
         </text>
-        {/* AI forecast */}
-        <circle cx={x(p.ai)} cy={y} r={4} className="fill-ai" />
-        {/* Maya's call */}
-        {p.vp > 0 ? (
-          <>
-            <path
-              d={`M${x(p.vp)} ${y - 6} l5 6 l-5 6 l-5 -6 z`}
-              className="fill-ink stroke-night"
-              strokeWidth={1.5}
-            />
-            <text
-              x={x(p.vp)}
-              y={y - 13}
-              textAnchor="middle"
-              className="num fill-ink text-[10px] font-semibold"
-            >
-              You {money(p.vp)}
-            </text>
-          </>
-        ) : null}
-      </svg>
-      <figcaption className="num -mt-0.5 flex justify-end gap-2.5 text-[11px] whitespace-nowrap text-night-ink">
-        <span>
-          <span className="mr-1 inline-block h-2 w-3 rounded-full border border-ai-2/40 bg-ai-wash align-middle" />
-          Likely {money(p.lo)}–{money(p.hi)}
-        </span>
-        {p.quiet > 0 ? (
-          <span className="text-caution">
-            <span className="mr-1 inline-block h-[3px] w-3 bg-amber align-middle" />
-            {money(p.quiet)} quiet
-          </span>
-        ) : null}
-        {p.lift > 0 ? (
-          <span className="text-glow">
-            <span className="mr-1 inline-block w-3 border-t-2 border-dashed border-glow align-middle" />
-            +{money(p.lift)} moves
-          </span>
-        ) : null}
-      </figcaption>
-    </figure>
+      ))}
+    </g>
   )
 }
 
@@ -254,6 +150,7 @@ function ArcChart() {
   const openDeal = useStore((s) => s.openDeal)
   const pts = useMemo(() => trajectory(day, decisions), [day, decisions])
   const l = useMemo(() => landing(day, decisions), [day, decisions])
+  const call = useMemo(() => likelyRange(day, decisions), [day, decisions])
   const [ref, W] = useWidth<HTMLDivElement>()
   const H = 230
   const pad = { l: 44, r: W < 640 ? 16 : 150, t: 18, b: 26 }
@@ -378,16 +275,6 @@ function ArcChart() {
               strokeDasharray="4 4"
             />
             <circle cx={x1} cy={Y(l.asIs)} r="4" fill="var(--color-night-ink)" />
-            {labels ? (
-              <text
-                x={x1 + 12}
-                y={Y(l.asIs) + (l.lift ? 16 : 4)}
-                fill="var(--color-night-ink)"
-                fontSize="12"
-              >
-                {money(l.asIs)} as it stands
-              </text>
-            ) : null}
             {l.lift > 0 ? (
               <g>
                 <path
@@ -412,20 +299,83 @@ function ArcChart() {
                   strokeWidth="2"
                 />
                 <circle cx={x1} cy={Y(l.withMoves)} r="5.5" fill="var(--color-glow)" />
-                {labels ? (
-                  <text
-                    x={x1 + 12}
-                    y={Y(l.withMoves) - 6}
-                    fill="var(--color-glow)"
-                    fontSize="12"
-                    fontWeight="600"
-                  >
-                    {money(l.withMoves)} with the moves
-                  </text>
-                ) : null}
               </g>
             ) : null}
           </g>
+        ) : null}
+
+        {/*
+          Where it lands, at the quarter's edge: the likely band (the four calls corrected for
+          track record), quiet commit in amber, Maya's call as a diamond. One column, so the
+          number and the arc read as one thing.
+        */}
+        {open ? (
+          <g data-note="call">
+            <rect
+              x={x1 - 7}
+              y={Y(call.hi)}
+              width={14}
+              height={Math.max(4, Y(call.lo) - Y(call.hi))}
+              rx={7}
+              fill="var(--color-ai-2)"
+              fillOpacity="0.35"
+              stroke="var(--color-ai-2)"
+              strokeOpacity="0.5"
+            />
+            {l.quiet > 0 ? (
+              <line
+                x1={x1 - 13}
+                x2={x1 - 13}
+                y1={Y(l.asIs)}
+                y2={Y(l.low)}
+                stroke="var(--color-amber)"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            ) : null}
+            {call.vp > 0 ? (
+              <path
+                d={`M${x1} ${Y(call.vp) - 6} l6 6 l-6 6 l-6 -6 z`}
+                fill="var(--color-ink)"
+                stroke="var(--color-night)"
+                strokeWidth="1.5"
+              />
+            ) : null}
+          </g>
+        ) : null}
+        {open && labels ? (
+          <EndLabels
+            x={x1 + 14}
+            items={[
+              ...(l.lift > 0
+                ? [
+                    {
+                      y: Y(l.withMoves),
+                      text: `${money(l.withMoves)} with the moves`,
+                      cls: 'fill-glow font-semibold',
+                    },
+                  ]
+                : []),
+              { y: Y(l.asIs), text: `${money(l.asIs)} as it stands`, cls: 'fill-night-ink' },
+              ...(call.vp > 0
+                ? [
+                    {
+                      y: Y(call.vp),
+                      text: `Your call ${money(call.vp)}`,
+                      cls: 'fill-ink font-semibold',
+                    },
+                  ]
+                : []),
+              {
+                y: Y((call.lo + call.hi) / 2),
+                text: `Likely ${money(call.lo)}–${money(call.hi)}`,
+                cls: 'fill-ai-ink',
+              },
+              ...(l.quiet > 0
+                ? [{ y: Y(l.low), text: `${money(l.quiet)} gone quiet`, cls: 'fill-caution' }]
+                : []),
+            ]}
+          />
         ) : null}
 
         {decisions.map((d) => {
