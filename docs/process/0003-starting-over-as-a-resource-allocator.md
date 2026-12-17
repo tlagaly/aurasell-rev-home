@@ -216,3 +216,9 @@ Chips above the chart turn each series on and off (closed won, AI, Maya's calls,
 Tyler asked for companies as pills with small logos and for the team to have avatars. Every company is fictional, so each gets a generated mark: a rounded square in one of eight muted colors with a simple shape, picked from a hash of the name so an account looks the same in the brief, on the road, in the bridge, in Needs you and in the move panel. People get initials avatars from the same palette. On the road the logo sits only on the deals that need Maya, so the lanes stay quiet.
 
 ![Faces and logos](img/pills-avatars.png)
+
+## One header over everything
+
+Tyler wanted the global header to run the full width, over the right rail. The rail and the move panel now live inside the app frame, under the header, so the greeting and the quarter timeline read as the top of the whole page and the rail reads as part of it rather than a separate column.
+
+![One header over everything](img/header-over-rail.png)
