@@ -222,3 +222,12 @@ Tyler asked for companies as pills with small logos and for the team to have ava
 Tyler wanted the global header to run the full width, over the right rail. The rail and the move panel now live inside the app frame, under the header, so the greeting and the quarter timeline read as the top of the whole page and the rail reads as part of it rather than a separate column.
 
 ![One header over everything](img/header-over-rail.png)
+
+## Bringing the story up to date
+
+After two days of changes the story and the design notes described a home that no longer existed: two cones, dashed quiet deals, "off the road" gaps, questions "under the road". Tyler asked for a pass so the content is correct, the flow is linear and the interactions are polished.
+
+- The Monday chapter now follows the page from top to bottom: the arc, the brief under it, Brightwater (flagged in the brief), the calls card, then the rail.
+- The rail is hidden in the story for room, so the two steps that need it (trust, and the road) bring it back.
+- Steps near the top of the page scroll to the top, so the headline stays in view.
+- Notes rewritten for the number, the chart, quarter health and the road, plus a new note for the "Needs you" list.

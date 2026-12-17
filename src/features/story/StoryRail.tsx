@@ -39,7 +39,9 @@ export function useStoryHighlight() {
       if (!el || !scroller) return
       const top =
         el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
-      scroller.scrollTo({ top: Math.max(0, top - 96), left: 0, behavior: 'smooth' })
+      // Near the top of the page, show the page from the top so the headline stays in view.
+      const y = top < scroller.clientHeight * 0.55 ? 0 : top - 96
+      scroller.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'smooth' })
     }, 380)
     return () => clearTimeout(t)
   }, [id, step])
