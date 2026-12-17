@@ -19,3 +19,4 @@ In review now:
 - #41 feat/chart-overlay: forecast cone + chart filter chips
 - #42 feat/pills-avatars: company pills with logos + team avatars
 - #43 feat/header-over-rail: global header spans above the rail
+- #44 feat/story-pass: story + notes up to date
