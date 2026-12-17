@@ -20,3 +20,4 @@ In review now:
 - #42 feat/pills-avatars: company pills with logos + team avatars
 - #43 feat/header-over-rail: global header spans above the rail
 - #44 feat/story-pass: story + notes up to date
+- #45 feat/presenter-bar: presenter bar
