@@ -21,7 +21,7 @@ test.describe('Story and notes', () => {
         ).toBeVisible()
       }
     }
-    expect(titles).toContain('Week 6: what changed, in a few lines')
+    expect(titles).toContain('What changed, in a few lines')
     expect(titles.at(-1)).toBe('Thanks for walking through it')
   })
 

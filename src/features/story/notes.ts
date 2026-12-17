@@ -29,15 +29,15 @@ export const NOTES: Note[] = [
   },
   {
     id: 'number',
-    title: 'Where you land, and what your moves add',
-    body: 'Leaders keep a "true" number in a side spreadsheet because they don’t trust the CRM. The headline is where the quarter lands as it stands, next to where it lands if the VP makes her moves. The gap between the two is the reason to act.',
+    title: 'One number, with her own call beside it',
+    body: 'Leaders keep a "true" number in a side spreadsheet because they don’t trust the CRM. The big number is the AI forecast as it stands, labeled as such, with Maya’s own call and plan right under it. The headline says what her moves could add and what’s at risk, and the line under it says what to do first.',
     principle: 'Resource allocator',
     evidence: 'Hypothesis',
   },
   {
     id: 'trajectory',
     title: 'The quarter as one arc',
-    body: 'Every competitor has a "what changed" waterfall. This shows the path instead: what has closed, how the AI forecast and the VP’s own calls moved, and two cones for how it ends. A steady line means something different from one that jumped yesterday.',
+    body: 'Every competitor has a "what changed" waterfall. This shows the path instead: what has closed and how each call moved. From today a cone opens onto the likely range on Mar 31, with the quiet commit in amber and her moves as a dashed upside, all labeled at the edge. Chips turn series on and off and narrow it to one manager’s team. A steady line means something different from one that jumped yesterday.',
     principle: 'Trajectory over snapshot',
     evidence: 'Hypothesis',
   },
@@ -50,10 +50,17 @@ export const NOTES: Note[] = [
   },
   {
     id: 'health',
-    title: 'Off the road: unblock the team',
-    body: '"Every month before our forecast review it’s the same ritual: pull the report, don’t trust it, spend half a day fixing the same handful of things." Stale commits show up as a count and an ask for RevOps, not as a list of deals for the VP to chase. Product shows up only where it touches revenue: deals waiting on a feature, with the ship date from the release schedule. No roadmap on the home.',
+    title: 'Quarter health, with its sources',
+    body: '"Every month before our forecast review it’s the same ritual: pull the report, don’t trust it, spend half a day fixing the same handful of things." Progress, pipeline and data integrity each get one read and a "Built from" line. Stale commits show up as a count and an ask for RevOps, not as a list of deals for the VP to chase.',
     principle: 'Resource allocator',
     evidence: 'Observed',
+  },
+  {
+    id: 'start',
+    title: 'One list of what needs her',
+    body: 'The persona panel’s top complaint was "I don’t know what to do first." The rail numbers it: the risk to check first, then the moves in the order they matter, then where she can unblock someone. Product shows up only where it touches revenue, with the ship date from the release schedule. No roadmap on the home.',
+    principle: 'Resource allocator',
+    evidence: 'Hypothesis',
   },
   {
     id: 'changes',
@@ -86,7 +93,7 @@ export const NOTES: Note[] = [
   {
     id: 'moves',
     title: 'The road to quarter end',
-    body: 'Not widgets: the mental model a VP already uses. The quarter is a road to Mar 31 with a lane per manager. Each deal sits where it closes, sized by amount. Dashed means quiet for a month and maybe stale. What glows is where her scarce resources (time, title, pricing authority, unblocking people) change an outcome ("he wants to know if any deals need a big discount to close"). She shapes the move on the road. Everything else stays with the managers.',
+    body: 'Not widgets: the mental model a VP already uses. The quarter is a road to Mar 31 with a lane per manager. Each deal sits where it closes, sized by amount. An amber ring means commit with no buyer reply in a month, maybe dead. What glows is where her scarce resources (time, title, pricing authority, unblocking people) change an outcome ("he wants to know if any deals need a big discount to close"). She shapes the move on the road. Everything else stays with the managers.',
     principle: 'Resource allocator',
     evidence: 'Observed',
   },
