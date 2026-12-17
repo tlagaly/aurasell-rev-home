@@ -57,28 +57,35 @@ export function Scrubber() {
           ))}
         </div>
         {/* track */}
-        <div className="relative h-2 rounded-full bg-line">
+        {/*
+          One segment per phase with a gap between, like the stage bar on Aurasell deals:
+          each phase fills on its own as the quarter moves through it.
+        */}
+        <div className="relative h-2">
           {PHASES.map((p, i) => {
             const start = PHASE_START[p.id]
             const end = i < PHASES.length - 1 ? PHASE_START[PHASES[i + 1]!.id] : LAST_DAY
+            const fill = Math.min(1, Math.max(0, (day - start) / (end - start)))
             return (
               <div
                 key={p.id}
                 className={cx(
-                  'absolute inset-y-0 border-r-2 border-surface transition-colors duration-[var(--dur-med)] last:border-r-0',
-                  phase === p.id ? 'bg-ai/25' : '',
-                  i === 0 && 'rounded-l-full',
-                  i === PHASES.length - 1 && 'rounded-r-full',
+                  'absolute inset-y-0 overflow-hidden rounded-full transition-colors duration-[var(--dur-med)]',
+                  phase === p.id ? 'bg-ai/25' : 'bg-line',
                 )}
-                style={{ left: `${pct(start)}%`, width: `${pct(end - start)}%` }}
-              />
+                style={{
+                  left: `calc(${pct(start)}% + ${i ? 3 : 0}px)`,
+                  width: `calc(${pct(end - start)}% - ${i && i < PHASES.length - 1 ? 6 : 3}px)`,
+                }}
+              >
+                <motion.div
+                  className="h-full rounded-full bg-ai"
+                  animate={{ width: `${fill * 100}%` }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 40 }}
+                />
+              </div>
             )
           })}
-          <motion.div
-            className="absolute inset-y-0 left-0 rounded-full bg-ai"
-            animate={{ width: `${pct(day)}%` }}
-            transition={{ type: 'spring', stiffness: 400, damping: 40 }}
-          />
           <motion.div
             className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ai bg-surface shadow-[var(--shadow-pop)]"
             animate={{ left: `${pct(day)}%` }}

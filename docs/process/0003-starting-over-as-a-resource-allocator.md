@@ -180,3 +180,11 @@ Tyler asked for a right-side panel: what needs Maya's attention, and an overall 
 A move or an answer opens in the same spot and closing it brings the rail back, so there's never more than one right panel. Start here and Off the road moved into the rail, which left the top of the page to the headline and the number.
 
 ![The Needs you rail beside the home](img/right-rail.png)
+
+## A louder quarter
+
+Tyler cut the Story / Notes / Explore switch from the header: the prototype should read as a product, not a demo. Story and notes still exist for the walkthrough (the cover links to the story, the story's last page opens the notes, and notes have their own "Hide design notes" button), but nothing in the app chrome advertises them.
+
+He also found the quarter timeline too quiet. A first pass made it louder (bold labels, the current phase in a pill) and he didn't like it. What worked was separation, not volume: the original labels, with the track split into one segment per phase and a gap between, like the stage bar on an Aurasell deal. Each phase fills on its own as the quarter moves through it.
+
+![The quarter timeline as separate stages](img/timeline.png)

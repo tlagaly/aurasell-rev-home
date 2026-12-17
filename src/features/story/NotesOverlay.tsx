@@ -49,6 +49,14 @@ export function NotesOverlay() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[35]">
+      {/* With no mode switch in the header, notes carry their own way out. */}
+      <button
+        type="button"
+        onClick={() => useStore.getState().setMode('explore')}
+        className="pointer-events-auto absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-ai px-4 py-2 text-[13px] font-semibold text-white shadow-[var(--shadow-pop)]"
+      >
+        Hide design notes
+      </button>
       {markers.map((mk) => (
         <button
           key={mk.id + mk.x + mk.y}
