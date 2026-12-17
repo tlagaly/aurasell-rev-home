@@ -10,6 +10,7 @@ import { MovePanel } from './home/MovePanel'
 import { Rail } from './home/Rail'
 import { Home } from './home/Home'
 import { NotesOverlay } from './story/NotesOverlay'
+import { PresenterBar } from './story/PresenterBar'
 import { StoryRail, useStoryHighlight } from './story/StoryRail'
 import { STEPS } from './story/steps'
 
@@ -98,6 +99,7 @@ export function Prototype() {
       </div>
       <DealDrawer />
       <NotesOverlay />
+      <PresenterBar />
       <Toast />
       <SmallScreenNotice />
     </div>

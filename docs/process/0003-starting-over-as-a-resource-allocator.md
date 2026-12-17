@@ -231,3 +231,9 @@ After two days of changes the story and the design notes described a home that n
 - The rail is hidden in the story for room, so the two steps that need it (trust, and the road) bring it back.
 - Steps near the top of the page scroll to the top, so the headline stays in view.
 - Notes rewritten for the number, the chart, quarter health and the road, plus a new note for the "Needs you" list.
+
+## A presenter layer that doesn't pretend to be product
+
+The Story/Notes/Explore toggle came out of the header because it looked like Aurasell UI. Tyler still needed a way in and out of presentation mode, so it came back as a presenter layer instead: a small yellow sticky-note bar, monospace, dashed edge, labeled "Presenter, not in the product". It floats bottom left (bottom center is where the product's toasts live), folds down to a tab, and the note markers in Notes mode now share its yellow so everything on the presenter layer reads as one thing on top of the product.
+
+![A presenter layer](img/presenter-bar.png)
