@@ -6,6 +6,9 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/source-serif-4'
 import './styles/index.css'
 import { App } from './App'
+import { startTracking } from './lib/track'
+
+startTracking()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
