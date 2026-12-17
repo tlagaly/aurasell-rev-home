@@ -243,3 +243,9 @@ The Story/Notes/Explore toggle came out of the header because it looked like Aur
 Tyler flagged two things. The note markers jumped around (7, 3, 4, 6, 1, 25) and sat on top of the text they described. They're now numbered in the order the page reads, counting every note on the page so a number never changes on scroll, and each marker sits in the gutter just left of its section.
 
 Tyler also wanted the option of a focused view, like the core product's Focus Mode. A Focus button beside Ask Aurasell swaps the home for a night sky with three bright panels: where the quarter lands, the brief with the questions worth asking, and the numbered list of what needs the VP with quarter health. The arc, the road and the calls are one click away. It's opt-in and linkable (`view=focus`); the full home stays the default.
+
+## One health score, and the drum beat at the top
+
+Tyler wanted a more complete health score at the top of the rail, and the quarter's drum beat made clear: a VP's motives shift through the quarter, so the page should say where their head belongs on any given day.
+
+The top of the rail now starts with the drum beat: four short segments with the current phase lit, then the mindset in one bold line and one plain one (Build the base. Trust the number. Spend yourself. Tell the story.). Under it, one health score in a ring, built from four parts the VP can check: progress, pipeline, data and calls. What counts most shifts with the phase. Pipeline leads at the start, data and calls mid-quarter, progress in close week, and the honesty of the calls once it's over. Each part shows its weight, so the score is never a black box, and the detailed reads with their sources sit below Needs you as "Behind the score". The weights are a fictional, stated model in `src/data/health.ts`.

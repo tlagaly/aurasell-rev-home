@@ -1,5 +1,14 @@
 import { useMemo } from 'react'
-import { QUARTER_DAYS, formatDay, lastForecastCall, phaseOf, type Phase } from '../../data/calendar'
+import {
+  PHASES,
+  QUARTER_DAYS,
+  formatDay,
+  lastForecastCall,
+  phaseOf,
+  weekOf,
+  type Phase,
+} from '../../data/calendar'
+import { MINDSET, quarterHealth, statusOf, type Status } from '../../data/health'
 import { coverage, dataHealth, totals } from '../../data/forecast'
 import { RESOURCE, landing, movesFor, unblocks } from '../../data/moves'
 import { firstName, managerOf } from '../../data/people'
@@ -35,7 +44,6 @@ const scrollToNote = (note: string) => {
 const listJoin = (xs: string[]) =>
   xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`
 
-type Status = 'Healthy' | 'Watch' | 'At risk'
 const TONE: Record<Status, { dot: string; text: string }> = {
   Healthy: { dot: 'bg-up', text: 'text-up' },
   Watch: { dot: 'bg-amber', text: 'text-caution' },
@@ -107,7 +115,9 @@ export function Rail({ inline = false }: { inline?: boolean }) {
       }
     >
       <div className={inline ? '' : 'px-5 pt-5 pb-8'}>
-        <section data-note="start" role="region" aria-label="Needs you">
+        <Pulse />
+
+        <section data-note="start" role="region" aria-label="Needs you" className="mt-7">
           <h2 className="text-[11px] font-semibold tracking-[0.12em] text-glow uppercase">
             Needs you
           </h2>
@@ -193,9 +203,9 @@ export function Rail({ inline = false }: { inline?: boolean }) {
           </ol>
         </section>
 
-        <section data-note="health" aria-label="Quarter health" className="mt-7">
+        <section data-note="health" aria-label="Behind the score" className="mt-7">
           <h2 className="text-[11px] font-semibold tracking-[0.12em] text-night-ink uppercase">
-            Quarter health
+            Behind the score
           </h2>
           <div className="mt-3 grid gap-4">
             <Gauge
@@ -331,5 +341,129 @@ function Gauge({
         {blind ? <> {blind}</> : null}
       </p>
     </div>
+  )
+}
+
+const STROKE: Record<Status, string> = {
+  Healthy: 'var(--color-up)',
+  Watch: 'var(--color-amber)',
+  'At risk': 'var(--color-down)',
+}
+
+/**
+ * The top of the rail: where the quarter's drum beat is, where the VP's head should be, and
+ * one health score built from four parts that count differently in each phase.
+ */
+function Pulse() {
+  const day = useStore((s) => s.day)
+  const decisions = useStore((s) => s.decisions)
+  const h = useMemo(() => quarterHealth(day, decisions), [day, decisions])
+  const phase = phaseOf(day)
+  const mind = MINDSET[phase]
+  const after = day > QUARTER_DAYS
+  const R = 30
+  const C = 2 * Math.PI * R
+
+  return (
+    <section data-note="pulse" role="region" aria-label="Quarter health">
+      {/* The drum beat: four phases, this one lit. */}
+      <ol className="grid grid-cols-4 gap-1" aria-label="The quarter's drum beat">
+        {PHASES.map((p) => {
+          const on = p.id === phase
+          return (
+            <li key={p.id} aria-current={on ? 'step' : undefined}>
+              <span
+                className={cx(
+                  'block h-1.5 rounded-full transition-colors duration-[var(--dur-med)]',
+                  on ? 'bg-glow' : 'bg-ink/15',
+                )}
+              />
+              <span
+                className={cx(
+                  'mt-1.5 block text-[10.5px] font-semibold tracking-[0.08em] uppercase',
+                  on ? 'text-glow' : 'text-night-ink',
+                )}
+              >
+                {p.label}
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+      <p className="mt-3 text-[17px] leading-snug font-semibold">{mind.head}</p>
+      <p className="mt-0.5 text-[13px] leading-snug text-night-ink">
+        {mind.line}{' '}
+        <span className="num text-night-ink">
+          {after ? 'Quarter closed.' : `Week ${weekOf(day)} of 13.`}
+        </span>
+      </p>
+
+      <div className="card-night mt-4 flex items-center gap-4 px-4 py-3.5">
+        <div className="relative h-[76px] w-[76px] shrink-0">
+          <svg viewBox="0 0 76 76" className="h-full w-full -rotate-90" aria-hidden>
+            <circle
+              cx="38"
+              cy="38"
+              r={R}
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity="0.12"
+              strokeWidth="7"
+            />
+            <circle
+              cx="38"
+              cy="38"
+              r={R}
+              fill="none"
+              stroke={STROKE[h.status]}
+              strokeWidth="7"
+              strokeLinecap="round"
+              strokeDasharray={`${(h.score / 100) * C} ${C}`}
+              style={{ transition: 'stroke-dasharray var(--dur-slow) var(--ease-out-soft)' }}
+            />
+          </svg>
+          <span className="num absolute inset-0 grid place-items-center text-[22px] font-semibold tracking-[-0.02em]">
+            {h.score}
+          </span>
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1.5 text-[13px] font-semibold">
+            <span className={cx('h-1.5 w-1.5 rounded-full', TONE[h.status].dot)} aria-hidden />
+            <span className={TONE[h.status].text}>{h.status}</span>
+            <span className="sr-only">, quarter health {h.score} of 100</span>
+          </p>
+          <ul className="mt-1.5 grid gap-1">
+            {h.parts.map((p) => (
+              <li
+                key={p.id}
+                className="grid grid-cols-[62px_1fr_30px] items-center gap-2 text-[11.5px]"
+              >
+                <span className={p.weight >= 0.3 ? 'font-semibold text-ink' : 'text-night-ink'}>
+                  {p.label}
+                </span>
+                <span className="relative h-1 overflow-hidden rounded-full bg-ink/10" aria-hidden>
+                  <span
+                    className={cx(
+                      'absolute inset-y-0 left-0 rounded-full',
+                      TONE[statusOf(p.score)].dot,
+                    )}
+                    style={{ width: `${Math.max(3, p.score)}%` }}
+                  />
+                </span>
+                <span
+                  className="num text-right text-night-ink"
+                  title={`${p.label}: ${p.score} of 100`}
+                >
+                  {Math.round(p.weight * 100)}%
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="mt-1.5 text-[11.5px] leading-snug text-night-ink">
+        This week it leans on {h.leans.join(' and ')}. Percentages are how much each part counts.
+      </p>
+    </section>
   )
 }
