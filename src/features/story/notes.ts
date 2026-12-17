@@ -49,6 +49,13 @@ export const NOTES: Note[] = [
     evidence: 'Hypothesis',
   },
   {
+    id: 'pulse',
+    title: 'The drum beat, and where their head should be',
+    body: 'A VP’s job changes through the quarter: build the base, trust the number, spend yourself, tell the story. The top of the rail lights the phase and says the mindset in one line. The health score is built from four parts the VP can check, and what counts most shifts with the phase: pipeline early, data and calls mid-quarter, progress in close week, honest calls after. The weights are a stated model, not a black box.',
+    principle: 'The drum beat',
+    evidence: 'Hypothesis',
+  },
+  {
     id: 'health',
     title: 'Quarter health, with its sources',
     body: '"Every month before our forecast review it’s the same ritual: pull the report, don’t trust it, spend half a day fixing the same handful of things." Progress, pipeline and data integrity each get one read and a "Built from" line. Stale commits show up as a count and an ask for RevOps, not as a list of deals for the VP to chase.',
