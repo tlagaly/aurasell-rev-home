@@ -10,7 +10,7 @@ I was asked to rethink the revenue home page for a VP of Sales. This is my answe
 
 A revenue leader doesn't lack data. They lack a number they trust and a clear next move. So the home doesn't show a snapshot someone can prop up. It shows the quarter as it unfolds: where it lands, how every number got there, how honest each person's calls have been, and the few places where the VP's own time changes the outcome.
 
-The defining decision: the VP is a **resource allocator**. Her scarce resources are her time, her title, her pricing authority and her ability to unblock people. The home's job is to show where spending them changes an outcome, and to keep everything else with her managers.
+The defining decision: the VP is a **resource allocator**. Their scarce resources are their time, title, pricing authority and ability to unblock people. The home's job is to show where spending them changes an outcome, and to keep everything else with their managers.
 
 ## How I worked
 

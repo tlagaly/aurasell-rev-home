@@ -22,7 +22,7 @@ const CONTEXT: Record<Phase, (() => React.JSX.Element) | null> = {
 /**
  * The leader home, built the way a VP thinks about the quarter: a road to Mar 31. The arc on
  * top says where it lands. The road below shows each manager's lane, where their deals close,
- * which ones look stale, and the few that need Maya. She shapes those moves on the road itself.
+ * which ones look stale, and the few that need Maya. They shape those moves on the road itself.
  * After quarter end the road is gone and the home tells the story of what happened.
  */
 export function Home() {

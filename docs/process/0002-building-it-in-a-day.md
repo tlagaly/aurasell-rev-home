@@ -8,7 +8,7 @@ Get from an approved plan to a working, shareable prototype by the evening of De
 
 ## Input from Tyler
 
-- Picked the hosting path (`tylerlagaly.com/aurasell/rev-home`, his site is on Vercel) and the deadline.
+- Picked the hosting path (`tylerlagaly.com/aurasell/rev-home`, on Tyler's Vercel site) and the deadline.
 - Asked that the repo read like an engineer built and released it with AI, because that's how this team works.
 - Created the repo and owns every merge.
 
@@ -39,7 +39,7 @@ These are worth telling, because they're the point of having guardrails.
 ## Decisions and tradeoffs
 
 - **Stacked PRs.** Five reviewable PRs instead of one big one. The cost is merge order. Each PR says what it's stacked on.
-- **Zero required approvals.** The PRs are opened with Tyler's GitHub identity, so GitHub won't let him approve them. Protection still requires a PR and green checks, and Tyler is the one who merges.
+- **Zero required approvals.** The PRs are opened with Tyler's GitHub identity, so GitHub won't let Tyler approve them. Protection still requires a PR and green checks, and Tyler is the one who merges.
 - **Scripted AI text.** The brief and drafts are written per state and cite events in the data. They're reliable in a live review, but they don't demonstrate a real model, and the story says so.
 - **Cut to fit the deadline.** The process walkthrough page at `/aurasell/process/` comes after v1.0.
 

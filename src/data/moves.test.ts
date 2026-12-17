@@ -30,7 +30,7 @@ describe('moves', () => {
     expect(l.low).toBe(l.asIs - l.quiet)
   })
 
-  it('says it in one sentence, with the part that needs her split out', () => {
+  it('says it in one sentence, with the part that needs Maya split out', () => {
     expect(arcHeadline(71, [])).toEqual({
       before: 'Landing at $13.0M. ',
       emph: 'Three moves',

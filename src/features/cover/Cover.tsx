@@ -39,7 +39,7 @@ export function Cover() {
             transition={{ duration: 0.6, delay: 0.06, ease }}
             className="mt-5 max-w-3xl font-serif text-[52px] leading-[1.06] font-medium tracking-[-0.02em]"
           >
-            A home that tells a VP where to spend herself.
+            A home that tells a VP where to spend themselves.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
