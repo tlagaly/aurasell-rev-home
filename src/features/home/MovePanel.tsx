@@ -43,7 +43,7 @@ export function MovePanel() {
           aria-modal={false}
           aria-labelledby={move ? 'move-title' : 'ask-answer-title'}
           className={cx(
-            'surface-night fixed inset-y-0 right-0 z-30 w-[560px] max-w-full overflow-hidden border-l border-night-line bg-night shadow-[var(--shadow-pop)]',
+            'fixed inset-y-0 right-0 z-30 w-[560px] max-w-full overflow-hidden border-l border-night-line bg-night shadow-[var(--shadow-pop)]',
             beside && 'xl:relative xl:inset-auto xl:z-auto xl:shrink-0 xl:shadow-none',
           )}
           initial={{ width: 0, opacity: 0 }}
@@ -105,7 +105,7 @@ function MoveSheet({ moveId }: { moveId: string }) {
             type="button"
             onClick={() => openMove(null)}
             autoFocus
-            className="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-ink-2 hover:bg-white/15"
+            className="rounded-full bg-ink/[0.06] px-3.5 py-1.5 text-[13px] font-semibold text-ink-2 hover:bg-ink/10"
           >
             Close
           </button>

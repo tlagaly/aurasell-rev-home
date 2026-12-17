@@ -43,7 +43,7 @@ export function BriefCard() {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
           >
-            <h2 className="font-serif text-[22px] leading-snug text-white">{brief.headline}</h2>
+            <h2 className="text-[18px] leading-snug font-semibold text-ink">{brief.headline}</h2>
             <ul className="mt-4 max-w-[920px] space-y-3">
               {lines.map((l, i) => (
                 <motion.li
@@ -61,7 +61,7 @@ export function BriefCard() {
                     aria-hidden
                   />
                   <div className="min-w-0">
-                    <p className="font-serif text-[15px] leading-[1.5] text-ink">
+                    <p className="text-[14px] leading-[1.55] text-ink">
                       <RichText text={l.text} />
                       <button
                         type="button"
@@ -94,7 +94,7 @@ export function BriefCard() {
                 type="button"
                 onClick={() => setExpandedKey(expanded ? null : key)}
                 aria-expanded={expanded}
-                className="mt-3 ml-[18px] text-xs font-medium text-glow transition-colors duration-[var(--dur-fast)] hover:text-white"
+                className="mt-3 ml-[18px] text-xs font-medium text-glow transition-colors duration-[var(--dur-fast)] hover:text-ink"
               >
                 {expanded ? 'Show less' : `${hidden} more ${hidden === 1 ? 'line' : 'lines'}`}
               </button>

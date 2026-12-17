@@ -29,3 +29,16 @@ Pick the tasks for a run in `scenarios.json` or the run prompt. Each task names 
 **Screens:** `week11-shape-move-full.png`.
 **Job:** Judge whether the VP's move helps you or goes around you.
 **Done when:** you can say how you'd feel getting this message, and what you'd want changed.
+
+## jtbd-audit
+
+**Moment:** After using the home across the quarter (all screens in the run).
+**Screens:** every `-full.png` in the run.
+**Job:** Grade how well the home serves each of the VP's core jobs, from your seat:
+
+1. Call a number I can defend.
+2. See what changed since the last call.
+3. Spend myself where it matters (time, title, authority).
+4. Grow my managers and reps.
+5. Lay the road ahead and tell the story upward.
+   **Done when:** for each job you give a grade (A to F), one line on why, the single biggest gap, and the smallest fix that would close it. Skip a job only if your seat can't judge it, and say so.
