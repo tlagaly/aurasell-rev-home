@@ -68,7 +68,14 @@ export function Prototype() {
       )}
       {mode === 'story' && <StoryRail />}
       <div className="relative flex min-w-0 flex-1">
-        <Shell>
+        <Shell
+          aside={
+            <>
+              {mode !== 'story' ? <Rail /> : null}
+              <MovePanel />
+            </>
+          }
+        >
           <Home />
         </Shell>
         <AnimatePresence>
@@ -89,8 +96,6 @@ export function Prototype() {
           )}
         </AnimatePresence>
       </div>
-      {mode !== 'story' ? <Rail /> : null}
-      <MovePanel />
       <DealDrawer />
       <NotesOverlay />
       <Toast />

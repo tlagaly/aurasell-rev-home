@@ -79,7 +79,8 @@ function Sidebar() {
   )
 }
 
-export function Shell({ children }: { children: ReactNode }) {
+/** The app frame: nav, the global header, and below it the page with an optional right panel. */
+export function Shell({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   const day = useStore((s) => s.day)
   return (
     <div className="flex h-full min-h-0 flex-1">
@@ -97,9 +98,12 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
           <Scrubber />
         </header>
-        <main className="@container min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-          {children}
-        </main>
+        <div className="flex min-h-0 flex-1">
+          <main className="@container min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
+            {children}
+          </main>
+          {aside}
+        </div>
       </div>
     </div>
   )
