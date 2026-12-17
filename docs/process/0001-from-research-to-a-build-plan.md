@@ -33,4 +33,4 @@ Answer the brief "Rethink the Rev home page for a revenue leader" with a working
 ## Evidence
 
 - Research synthesis, principles and JTBD docs (linked from the story).
-- [Build plan](https://claude.ai/artifact/Ds2e7HKPvU8sgECcSJ8R1s)
+- Build plan (a private working doc, summarized above).

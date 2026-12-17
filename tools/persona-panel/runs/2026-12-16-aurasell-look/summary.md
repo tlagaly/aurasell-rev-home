@@ -2,7 +2,7 @@
 
 Build tested: `feat/aurasell-look` (PR #34, on top of #32 and #33). Screens: week 6 Monday, week 11 close, week 11 with Halden open in the side panel, after quarter end.
 Panel: seasoned VP (Renee), first-time VP (Marcus), front-line manager (Tasha, in Priya's seat), skeptical CRO (Owen, in Victor's seat).
-Write-up: https://claude.ai/artifact/RoqxAVSkP5o83KwV5TJDyR
+Write-up: kept as a private working doc; the findings are summarized below.
 
 **Read this as a hypothesis.** Simulated users from our research, not real VPs.
 

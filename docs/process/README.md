@@ -1,11 +1,44 @@
 # Process log
 
-A running record of how this prototype was made: the intent, the human's input, what the AI did, the guardrails that mattered, and the tradeoffs. It is written as the work happens and feeds the walkthrough at `/aurasell/process/`.
+How this prototype got made, in the order it happened. I set the direction and made the calls. Claude did most of the building, testing and writing up, under rules I set in [AGENTS.md](../../AGENTS.md): every change through a PR, tests and accessibility checks in CI, no real customer data, nothing merged without me.
 
-Each entry covers:
+The entries below go deep on each stretch of work. This page is the short version: the decisions that changed the direction, and why.
+
+- [0001. From research to a build plan](0001-from-research-to-a-build-plan.md)
+- [0002. Building it in a day](0002-building-it-in-a-day.md)
+- [0003. Starting over as a resource allocator](0003-starting-over-as-a-resource-allocator.md)
+
+## My calls
+
+| When              | What I saw                                                                                            | What I decided                                                                                                                                                                                                           | PR                                                                                                                       |
+| ----------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Dec 14            | The brief asks for a revenue home, and Aurasell's home is built for reps.                             | Start from what leaders say in public, not from the existing screens. Weight forum threads by how much discussion they drew, and never quote percentages from small samples.                                             |                                                                                                                          |
+| Dec 15            | The research kept landing on the same thing: no trusted number, no clear next move.                   | Frame it with what I learned building Outcome, an OKR platform: snapshots get massaged, so show the whole story over time. Organize the home around the quarter's drum beat (reset, inspect, close, account).            |                                                                                                                          |
+| Dec 15            | The repo would be part of what gets judged.                                                           | Run it like a real product team: PRs, CI, conventional commits, a process log, written guardrails for the AI.                                                                                                            | [#17](https://github.com/tlagaly/aurasell-rev-home/pull/17)                                                              |
+| Dec 15, late      | v1 was live. It reused Aurasell's patterns and I hated it: stale, hard to scan, no focal point.       | Start over. I had three directions mocked up and picked a fourth that combined the arc of the quarter with a short list of moves. Named the defining idea: the VP is a resource allocator.                               | [#22](https://github.com/tlagaly/aurasell-rev-home/pull/22)                                                              |
+| Dec 15, late      | The first move design was an approve button.                                                          | No yes/no. The VP checks the AI's assumptions against their sources, shapes the options, reads the draft and leaves one line on why.                                                                                     | [#22](https://github.com/tlagaly/aurasell-rev-home/pull/22)                                                              |
+| Dec 16, 12am      | The AI answers sounded more certain than the data allowed.                                            | Add a sixth principle, honest about gaps: every answer shows its confidence and what it can't see, with a person to ask.                                                                                                 | [#23](https://github.com/tlagaly/aurasell-rev-home/pull/23)                                                              |
+| Dec 16, 1am       | It was still a page of widgets.                                                                       | "Stop thinking in widgets and cards." Use the VP's own picture of the quarter: a road to Mar 31, a lane per manager.                                                                                                     | [#24](https://github.com/tlagaly/aurasell-rev-home/pull/24)                                                              |
+| Dec 16, 2am       | The road looked good but felt disparate, and I couldn't tell what to do first.                        | Test it before guessing. Built a persona panel (seasoned VP, new VP, frontline manager, skeptical CRO) and fixed what it flagged first: a clear first step, a number that adds up, risk that shows as clearly as upside. | [#25](https://github.com/tlagaly/aurasell-rev-home/pull/25), [#26](https://github.com/tlagaly/aurasell-rev-home/pull/26) |
+| Dec 16, morning   | Too many boxes.                                                                                       | One canvas. Then I revised my own rule: cards only where they group one question.                                                                                                                                        | [#28](https://github.com/tlagaly/aurasell-rev-home/pull/28), [#33](https://github.com/tlagaly/aurasell-rev-home/pull/33) |
+| Dec 16, afternoon | Tried the light Aurasell look and a Focus Mode treatment. Too much pop, and the top felt like a card. | Back to the night scheme. Dark behind, light content, never dark on dark.                                                                                                                                                | [#34](https://github.com/tlagaly/aurasell-rev-home/pull/34), [#36](https://github.com/tlagaly/aurasell-rev-home/pull/36) |
+| Dec 16, afternoon | I wanted to know how well it served the VP's actual jobs.                                             | Ran an audit against the jobs to be done and took the six small fixes it pointed to.                                                                                                                                     | [#35](https://github.com/tlagaly/aurasell-rev-home/pull/35)                                                              |
+| Dec 16, afternoon | What needs Maya was spread across the page.                                                           | One right rail: what needs her, numbered, and three health reads that each say what they're built from.                                                                                                                  | [#37](https://github.com/tlagaly/aurasell-rev-home/pull/37)                                                              |
+| Dec 16, evening   | The forecast range sat beside the chart and read as broken.                                           | Put the forecast on the chart itself as a cone to the likely range, and add filters so the VP can narrow it to one manager.                                                                                              | [#41](https://github.com/tlagaly/aurasell-rev-home/pull/41)                                                              |
+| Dec 16, evening   | The presentation controls looked like product UI.                                                     | Take them out of the header. Bring them back as a presenter layer that can't be mistaken for the product.                                                                                                                | [#38](https://github.com/tlagaly/aurasell-rev-home/pull/38), [#45](https://github.com/tlagaly/aurasell-rev-home/pull/45) |
+
+## Rules I held throughout
+
+- Copy is short, complete and memorable. No em dashes.
+- A small, scrappy startup plans a quarter at a time. No "with more time" hedges.
+- Visual over data-heavy. Product shows up on the home only where it blocks revenue.
+- No purple outline strokes. Those came from the demo video's recording, not the product.
+- Content lives on or next to the road, not dangling below it.
+
+## How each entry is written
 
 - **Intent.** What we set out to do and why.
-- **Input.** The direction Tyler gave, the references that mattered, what got rejected.
+- **Input.** The direction I gave, the references that mattered, what I rejected.
 - **AI's role.** What the AI drafted, what it got wrong, what changed.
 - **Guardrails.** Where a rule, test or review caught something.
 - **Decision and tradeoff.** What was chosen, what was given up, and which principle it serves.
