@@ -5,12 +5,12 @@ import { RichText } from '../../components/RichText'
 import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 
-const DOT = {
-  up: 'bg-up',
-  down: 'bg-down',
-  caution: 'bg-caution',
-  ai: 'bg-ai',
-  none: 'bg-line-2',
+const TAG = {
+  up: 'bg-up-wash text-up',
+  down: 'bg-down-wash text-down',
+  caution: 'bg-caution-wash text-caution',
+  ai: 'bg-ai-wash text-ai-ink',
+  none: 'bg-ink/[0.06] text-ink-2',
 }
 
 /**
@@ -24,7 +24,7 @@ export function BriefCard() {
   const decisions = useStore((s) => s.decisions)
   const brief = useMemo(() => briefFor(day, decisions), [day, decisions])
   const [openCite, setOpenCite] = useState<number | null>(null)
-  const key = brief.headline + brief.lines.map((l) => l.text).join('|')
+  const key = brief.headline + brief.lines.map((l) => l.lead + l.text).join('|')
   // Three lines up top keep the brief scannable beside the arc; the rest is one tap away.
   const [expandedKey, setExpandedKey] = useState<string | null>(null)
   const expanded = expandedKey === key
@@ -51,17 +51,22 @@ export function BriefCard() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.06 * i + 0.08, duration: 0.3 }}
-                  className="group flex gap-3"
+                  className="group grid grid-cols-[108px_1fr] items-start gap-3"
                 >
                   <span
                     className={cx(
-                      'mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full',
-                      DOT[l.tone ?? 'none'],
+                      'mt-[1px] justify-self-start rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap',
+                      TAG[l.tone ?? 'none'],
                     )}
-                    aria-hidden
-                  />
+                  >
+                    {l.tag}
+                  </span>
                   <div className="min-w-0">
-                    <p className="text-[14px] leading-[1.55] text-ink">
+                    <p className="text-[14px] leading-[1.55] text-ink-2">
+                      <strong className="font-semibold text-ink">
+                        <RichText text={l.lead} />
+                      </strong>
+                      {/^[a-z]/.test(l.text) ? ' ' : '. '}
                       <RichText text={l.text} />
                       <button
                         type="button"
@@ -94,7 +99,7 @@ export function BriefCard() {
                 type="button"
                 onClick={() => setExpandedKey(expanded ? null : key)}
                 aria-expanded={expanded}
-                className="mt-3 ml-[18px] text-xs font-medium text-glow transition-colors duration-[var(--dur-fast)] hover:text-ink"
+                className="mt-3 ml-[120px] text-xs font-medium text-glow transition-colors duration-[var(--dur-fast)] hover:text-ink"
               >
                 {expanded ? 'Show less' : `${hidden} more ${hidden === 1 ? 'line' : 'lines'}`}
               </button>
