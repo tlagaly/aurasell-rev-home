@@ -69,7 +69,7 @@ export function callTrend(errors: readonly number[]): CallTrend {
 export const avgMiss = (errors: readonly number[]) =>
   errors.reduce((t, e) => t + e, 0) / (errors.length || 1)
 
-/** Calls running high and getting higher: worth her time as a coach, before the next call. */
+/** Calls running high and getting higher: worth their time as a coach, before the next call. */
 export const needsCoaching = (errors: readonly number[]) =>
   callTrend(errors) === 'drifting' && avgMiss(errors) >= 0.1
 

@@ -29,15 +29,15 @@ export const NOTES: Note[] = [
   },
   {
     id: 'number',
-    title: 'One number, with her own call beside it',
-    body: 'Leaders keep a "true" number in a side spreadsheet because they don’t trust the CRM. The big number is the AI forecast as it stands, labeled as such, with Maya’s own call and plan right under it. The headline says what her moves could add and what’s at risk, and the line under it says what to do first.',
+    title: 'One number, with Maya’s own call beside it',
+    body: 'Leaders keep a "true" number in a side spreadsheet because they don’t trust the CRM. The big number is the AI forecast as it stands, labeled as such, with Maya’s own call and plan right under it. The headline says what their moves could add and what’s at risk, and the line under it says what to do first.',
     principle: 'Resource allocator',
     evidence: 'Hypothesis',
   },
   {
     id: 'trajectory',
     title: 'The quarter as one arc',
-    body: 'Every competitor has a "what changed" waterfall. This shows the path instead: what has closed and how each call moved. From today a cone opens onto the likely range on Mar 31, with the quiet commit in amber and her moves as a dashed upside, all labeled at the edge. Chips turn series on and off and narrow it to one manager’s team. A steady line means something different from one that jumped yesterday.',
+    body: 'Every competitor has a "what changed" waterfall. This shows the path instead: what has closed and how each call moved. From today a cone opens onto the likely range on Mar 31, with the quiet commit in amber and their moves as a dashed upside, all labeled at the edge. Chips turn series on and off and narrow it to one manager’s team. A steady line means something different from one that jumped yesterday.',
     principle: 'Trajectory over snapshot',
     evidence: 'Hypothesis',
   },
@@ -57,8 +57,8 @@ export const NOTES: Note[] = [
   },
   {
     id: 'start',
-    title: 'One list of what needs her',
-    body: 'The persona panel’s top complaint was "I don’t know what to do first." The rail numbers it: the risk to check first, then the moves in the order they matter, then where she can unblock someone. Product shows up only where it touches revenue, with the ship date from the release schedule. No roadmap on the home.',
+    title: 'One list of what needs Maya',
+    body: 'The persona panel’s top complaint was "I don’t know what to do first." The rail numbers it: the risk to check first, then the moves in the order they matter, then where they can unblock someone. Product shows up only where it touches revenue, with the ship date from the release schedule. No roadmap on the home.',
     principle: 'Resource allocator',
     evidence: 'Hypothesis',
   },
@@ -93,7 +93,7 @@ export const NOTES: Note[] = [
   {
     id: 'moves',
     title: 'The road to quarter end',
-    body: 'Not widgets: the mental model a VP already uses. The quarter is a road to Mar 31 with a lane per manager. Each deal sits where it closes, sized by amount. An amber ring means commit with no buyer reply in a month, maybe dead. What glows is where her scarce resources (time, title, pricing authority, unblocking people) change an outcome ("he wants to know if any deals need a big discount to close"). She shapes the move on the road. Everything else stays with the managers.',
+    body: 'Not widgets: the mental model a VP already uses. The quarter is a road to Mar 31 with a lane per manager. Each deal sits where it closes, sized by amount. An amber ring means commit with no buyer reply in a month, maybe dead. What glows is where their scarce resources (time, title, pricing authority, unblocking people) change an outcome ("[they] want to know if any deals need a big discount to close"). They shape the move on the road. Everything else stays with the managers.',
     principle: 'Resource allocator',
     evidence: 'Observed',
   },
@@ -141,8 +141,8 @@ export const NOTES: Note[] = [
   },
   {
     id: 'composer',
-    title: 'The draft follows her choices',
-    body: 'The message is drafted by an agent and rewritten as the VP shapes the move. She can edit it by hand. It goes through the manager by default so she isn’t going around them. Nothing is sent until she presses it.',
+    title: 'The draft follows Maya’s choices',
+    body: 'The message is drafted by an agent and rewritten as the VP shapes the move. They can edit it by hand. It goes through the manager by default so the VP isn’t going around them. Nothing is sent until they press it.',
     principle: 'Decisions with memory',
     evidence: 'Hypothesis',
   },
@@ -184,7 +184,7 @@ export const NOTES: Note[] = [
   {
     id: 'ask',
     title: 'No empty chat box',
-    body: 'An empty prompt makes the VP do the hard part: knowing what to ask. These questions are written from her own numbers and change with the phase, like "Where do Priya’s team and the AI see $1.7M of commit differently?" (worded so it doesn’t assume the AI is right) Every answer lists its sources, how sure it is, and what it can’t see, with a person to ask. Typed questions fall back to the closest one the data can answer.',
+    body: 'An empty prompt makes the VP do the hard part: knowing what to ask. These questions are written from their own numbers and change with the phase, like "Where do Priya’s team and the AI see $1.7M of commit differently?" (worded so it doesn’t assume the AI is right) Every answer lists its sources, how sure it is, and what it can’t see, with a person to ask. Typed questions fall back to the closest one the data can answer.',
     principle: 'Honest about gaps',
     evidence: 'Hypothesis',
   },
