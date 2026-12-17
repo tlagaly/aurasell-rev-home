@@ -49,14 +49,6 @@ export function NotesOverlay() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[35]">
-      {/* With no mode switch in the header, notes carry their own way out. */}
-      <button
-        type="button"
-        onClick={() => useStore.getState().setMode('explore')}
-        className="pointer-events-auto absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-ai px-4 py-2 text-[13px] font-semibold text-white shadow-[var(--shadow-pop)]"
-      >
-        Hide design notes
-      </button>
       {markers.map((mk) => (
         <button
           key={mk.id + mk.x + mk.y}
@@ -65,7 +57,9 @@ export function NotesOverlay() {
           onClick={() => setActive(active === mk.id ? null : mk.id)}
           className={cx(
             'pointer-events-auto absolute grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-[11px] font-semibold shadow-[var(--shadow-pop)] transition-transform duration-[var(--dur-fast)] hover:scale-110',
-            active === mk.id ? 'bg-ink text-white' : 'bg-ai text-white',
+            active === mk.id
+              ? 'bg-[#1a1a1a] font-mono text-[#ffe680]'
+              : 'border border-dashed border-[#1a1a1a]/40 bg-[#ffe680] font-mono text-[#1a1a1a]',
           )}
           style={{ left: mk.x, top: mk.y }}
         >
