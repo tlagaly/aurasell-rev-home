@@ -71,7 +71,7 @@ export function Prototype() {
         <Shell
           aside={
             <>
-              {mode !== 'story' ? <Rail /> : null}
+              {mode !== 'story' || STEPS[step]?.rail ? <Rail /> : null}
               <MovePanel />
             </>
           }

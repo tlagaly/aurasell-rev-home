@@ -26,6 +26,8 @@ export interface Step {
   decisions?: 'clear' | 'brightwater'
   /** A nudge to try something in the prototype. */
   tryIt?: string
+  /** Show the right rail beside the home for this step (it's hidden in the story for room). */
+  rail?: boolean
 }
 
 export const CHAPTERS = [
@@ -112,37 +114,59 @@ export const STEPS: Step[] = [
   },
   {
     chapter: 'Monday morning',
-    title: 'Week 6: what changed, in a few lines',
+    title: 'Week 6: the quarter as one arc',
     body: (
       <>
         <p>
-          It’s Monday, Feb 8, and Thursday’s forecast call is behind us. Maya gets a short note,
-          like one from a sharp chief of staff: what moved, what it means, what to do.
+          It’s Monday, Feb 8, week 6. The first thing Maya sees isn’t a metric. It’s a sentence
+          about where the quarter lands, and one line on what to do first.
+        </p>
+        <p>
+          Every competitor has a “what changed” waterfall. I wanted the path instead: what has
+          closed, how each call moved, and a cone from today to the likely range on Mar 31. The
+          commit that’s gone quiet sits in amber at the top.
+        </p>
+      </>
+    ),
+    day: 35,
+    deal: null,
+    highlight: 'trajectory',
+    decisions: 'clear',
+    tryIt: 'Use the chips above the chart to switch to one manager’s team.',
+  },
+  {
+    chapter: 'Monday morning',
+    title: 'What changed, in a few lines',
+    body: (
+      <>
+        <p>
+          Right under the chart, Maya gets a short note, like one from a sharp chief of staff: what
+          moved since Thursday’s call, what it means, what to do. Lead with the bold and you have
+          the brief.
         </p>
         <p>Every line has a source. Click one to see where a claim comes from.</p>
       </>
     ),
     day: 35,
+    deal: null,
     highlight: 'brief',
-    decisions: 'clear',
   },
   {
     chapter: 'Monday morning',
-    title: 'The quarter as one arc',
+    title: 'Where the calls disagree',
     body: (
       <>
         <p>
-          Every competitor has a “what changed” waterfall. I wanted the path instead: what has
-          closed, how the AI forecast and Maya’s own calls moved, and where it all lands.
+          The brief flags Brightwater. It jumped to commit the day after the call, with an upsize.
+          The AI disagrees: only the champion is engaged, and that pattern sank four of last
+          quarter’s slips.
         </p>
-        <p>
-          The headline isn’t a metric. It’s a sentence about where the quarter lands as it stands.
-          Once Maya has moves to make, a second cone shows what they’d add.
-        </p>
+        <p>The AI shows its work. Each claim points at something you can check.</p>
       </>
     ),
     day: 35,
-    highlight: 'trajectory',
+    deal: 'brightwater',
+    highlight: 'reasoning',
   },
   {
     chapter: 'Monday morning',
@@ -160,37 +184,30 @@ export const STEPS: Step[] = [
       </>
     ),
     day: 35,
+    deal: null,
     highlight: 'callers',
-  },
-  {
-    chapter: 'Monday morning',
-    title: 'Where the calls disagree',
-    body: (
-      <>
-        <p>
-          Brightwater jumped to commit the day after the call, with an upsize. The AI disagrees:
-          only the champion is engaged, and that pattern sank four of last quarter’s slips.
-        </p>
-        <p>The AI shows its work. Each claim points at something you can check.</p>
-      </>
-    ),
-    day: 35,
-    deal: 'brightwater',
-    highlight: 'reasoning',
   },
   {
     chapter: 'Monday morning',
     title: 'Can you trust it?',
     body: (
-      <p>
-        Stale commits show up as a count and an ask for RevOps, not as a list of deals for Maya to
-        chase. She unblocks her people. She doesn’t do their data entry.
-      </p>
+      <>
+        <p>
+          On the right, one numbered list of what needs Maya, and three health reads: progress,
+          pipeline and data integrity. Each says what it’s built from.
+        </p>
+        <p>
+          Stale commits show up as a count and an ask for RevOps, not as a list of deals for Maya to
+          chase. She unblocks her people. She doesn’t do their data entry.
+        </p>
+      </>
     ),
     day: 35,
     deal: null,
     highlight: 'health',
-    tryIt: 'Pick a suggested question under the road. Each answer lists its sources.',
+    rail: true,
+    tryIt:
+      'Pick a question under Worth asking. Each answer lists its sources and what it can’t see.',
   },
   {
     chapter: 'Act on a deal',
@@ -199,13 +216,14 @@ export const STEPS: Step[] = [
       <>
         <p>
           A VP doesn’t run a quarter as a list of deals. She runs it as a road: a lane per manager,
-          deals spread out by when they close, the finish line on Mar 31 and Q2 already in view. The
-          quiet ones are dashed, because the data on them may be out of date.
+          deals spread out by when they close, the finish line on Mar 31 and Q2 already in view.
+          Commit that’s gone quiet gets an amber ring, because it may be dead.
         </p>
         <p>
           The defining decision is what glows. Maya’s scarce resources are her time, her title, her
           pricing authority and her ability to unblock people. In week 11 three deals need one of
-          those, worth about $1M. Everything else stays with her managers.
+          those, worth about $1M. They’re numbered on the road and in the same order on the right.
+          Everything else stays with her managers.
         </p>
       </>
     ),
@@ -213,6 +231,7 @@ export const STEPS: Step[] = [
     deal: null,
     highlight: 'moves',
     decisions: 'clear',
+    rail: true,
   },
   {
     chapter: 'Act on a deal',
