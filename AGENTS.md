@@ -4,7 +4,7 @@ How AI agents (Claude Code and others) work in this repo. Humans: see [CONTRIBUT
 
 ## What this is
 
-A concept prototype for the revenue leader's home in Aurasell, built for a Principal Product Designer interview. It is a client-only React app with a story layer on top. It is served at `tylerlagaly.com/aurasell/rev-home/`. It is not an Aurasell product and uses no Aurasell code or data.
+A concept prototype for the revenue leader's home in Aurasell, built for a Principal Design Manager exercise. It is a client-only React app with a story layer on top. It is served at `tylerlagaly.com/aurasell/rev-home/`. It is not an Aurasell product and uses no Aurasell code or data.
 
 ## Stack
 
