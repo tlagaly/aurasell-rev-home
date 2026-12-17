@@ -405,14 +405,15 @@ export function arcHeadline(day: Day, decisions: readonly VpDecision[]) {
       emph: moves,
       after: ` add ${m(l.lift)} of cushion.`,
     }
+  // Moves are upside, not the call: they "could add", and the headline never promises plan.
   return {
     before: `Landing at ${m(l.asIs)}. `,
     emph: moves,
     after:
-      l.withMoves >= QUOTA
-        ? l.withMoves === QUOTA
-          ? ' get it to plan.'
-          : ` get it to ${m(l.withMoves)}.`
-        : ` get it to ${m(l.withMoves)}. Still short of plan.`,
+      l.quiet > l.lift
+        ? ` could add ${m(l.lift)}, but ${m(l.quiet)} of commit has gone quiet.`
+        : l.withMoves >= QUOTA
+          ? ` could add ${m(l.lift)}, enough to reach plan if all land.`
+          : ` could add ${m(l.lift)}. Still short of plan.`,
   }
 }

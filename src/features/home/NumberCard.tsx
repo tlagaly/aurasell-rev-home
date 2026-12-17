@@ -53,7 +53,9 @@ export function NumberCard() {
       <CardHeader
         title="Who’s calling what"
         meta={
-          closed ? 'Final calls against the result' : 'Today’s call, and where each usually lands'
+          closed
+            ? 'Final calls against the result'
+            : 'Today’s call, and where each usually lands · week-6 calls vs closed, last 4 quarters'
         }
       />
       <div className="px-5 pb-5">

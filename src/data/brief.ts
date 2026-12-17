@@ -14,7 +14,15 @@ import {
   weekOf,
 } from './calendar'
 import { dealById } from './dataset'
-import { changesBetween, commitOf, coverage, totals, vpCallAt } from './forecast'
+import {
+  changesBetween,
+  commitOf,
+  coverage,
+  dataHealth,
+  snapshots,
+  totals,
+  vpCallAt,
+} from './forecast'
 import { HEROES } from './heroes'
 import { firstName } from './people'
 import { snapshot } from './replay'
@@ -93,7 +101,7 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
     const ks = snapshot(dealById('kestrel')!, day, decisions)
     if (ks && ks.isOpen && ks.closeDay <= QUARTER_DAYS && ks.calls.ai?.category !== 'commit') {
       lines.push({
-        text: `[[kestrel]] has gone quiet since a strong demo on ${formatDay(18)}. ${ks.calls.manager?.category === 'commit' ? 'It’s still in Priya’s commit.' : 'Priya already moved it out of commit, which was the right call.'}`,
+        text: `[[kestrel]] hasn’t had a buyer reply since a strong demo on ${formatDay(18)}. ${ks.calls.manager?.category === 'commit' ? 'It’s still in Priya’s commit.' : 'Priya already moved it out of commit, which was the right call.'}`,
         cite: 'Last buyer reply and close date history.',
         tone: ks.calls.manager?.category === 'commit' ? 'caution' : 'up',
       })
@@ -143,9 +151,25 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
         })
       }
     }
+    // The same quiet commit the headline number counts: in AI commit, no buyer reply in a month.
+    const quietIds = new Set(
+      dataHealth(Math.min(day, QUARTER_DAYS), decisions)
+        .filter((h) => h.issue.startsWith('In commit'))
+        .map((h) => h.dealId),
+    )
+    const quiet = snapshots(Math.min(day, QUARTER_DAYS), decisions)
+      .filter((s) => quietIds.has(s.deal.id))
+      .reduce((sum, s) => sum + s.amount, 0)
+    if (quiet > 0) {
+      lines.push({
+        text: `First, ${money(quiet)} of commit has had no buyer reply in a month. Ask the managers which of it is real before Thursday.`,
+        cite: 'Commit deals with no buyer email, call or meeting in 30 days.',
+        tone: 'caution',
+      })
+    }
     if (queue.length) {
       lines.push({
-        text: 'The managers have the rest. Each move shows what to check before you act.',
+        text: `Then the ${queue.length === 1 ? 'deal' : 'deals'} that need you: ${queue.map((q) => `[[${q.deal.id}]]`).join(', ')}. The managers have the rest.`,
         cite: 'Open deals where the next step needs VP authority, an exec contact, or a cross-team unblock.',
         tone: 'ai',
       })
@@ -154,7 +178,9 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
       return { headline: 'Nothing needs you today.', lines, calm: true }
     return {
       headline: queue.length
-        ? `${queue.length === 1 ? 'One deal needs' : `${countWord(queue.length)} deals need`} you this week.`
+        ? quiet > 0
+          ? `Quiet commit first, then ${queue.length === 1 ? 'one deal' : `${countWord(queue.length).toLowerCase()} deals`}.`
+          : `${queue.length === 1 ? 'One deal needs' : `${countWord(queue.length)} deals need`} you this week.`
         : 'The moves are paying off.',
       lines,
     }

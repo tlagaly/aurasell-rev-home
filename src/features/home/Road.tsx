@@ -279,13 +279,13 @@ function CallRecord({ calls }: { calls: Lane['calls'] }) {
             cx={4 + (i * (W - 8)) / (calls.errors.length - 1 || 1)}
             cy={y(e)}
             r={i === calls.errors.length - 1 ? 3 : 2.2}
-            className={calls.coach ? 'fill-up' : 'fill-line-2'}
+            className={calls.coach ? 'fill-amber' : 'fill-line-2'}
           />
         ))}
       </svg>
       <span>
         Calls run {Math.abs(high)}% {high >= 0 ? 'high' : 'low'}
-        <span className={cx('block', calls.coach && 'font-medium text-up')}>
+        <span className={cx('block', calls.coach && 'font-medium text-caution')}>
           {TREND[calls.trend]}
         </span>
         <span className="sr-only"> over the last four quarters</span>

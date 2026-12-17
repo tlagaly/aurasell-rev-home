@@ -22,10 +22,13 @@ export function ChangesCard() {
   const decisions = useStore((s) => s.decisions)
   const openDeal = useStore((s) => s.openDeal)
   const since = lastForecastCall(day)
-  const { shown, heldBack } = useMemo(
+  const { shown: all, heldBack: small } = useMemo(
     () => changesBetween(since, day, decisions),
     [since, day, decisions],
   )
+  // The six biggest changes get a bar; the rest fold into one line, so the card stays short.
+  const shown = all.slice(0, 6)
+  const heldBack = small + (all.length - shown.length)
   // The same total the brief quotes, so the list adds up to it.
   const delta = useMemo(
     () =>
@@ -39,7 +42,7 @@ export function ChangesCard() {
     <Card note="changes">
       <CardHeader
         title={`Since the ${formatDay(since)} forecast call`}
-        meta={`${shown.length} changes that matter · ${signedMoney(delta)} to the managers’ commit`}
+        meta={`${all.length} changes that matter · ${signedMoney(delta)} to the managers’ commit`}
       />
       {shown.length === 0 ? (
         <p className="px-5 pb-5 text-[13px] text-ink-2">
@@ -62,7 +65,7 @@ export function ChangesCard() {
             })),
             {
               id: 'rest',
-              label: heldBack ? `${heldBack} small changes, other updates` : 'Other updates',
+              label: heldBack ? `${heldBack} smaller changes and other updates` : 'Other updates',
               kind: '',
               value: rest,
               title: 'Changes under $100K are held back unless they match a known pattern.',

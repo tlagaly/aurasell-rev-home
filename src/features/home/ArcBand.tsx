@@ -10,6 +10,7 @@ import {
 } from '../../data/calendar'
 import { dealById } from '../../data/dataset'
 import { trajectory } from '../../data/forecast'
+import { likelyRange } from '../../data/call'
 import { arcHeadline, landing } from '../../data/moves'
 import { money } from '../../lib/format'
 import { useStore } from '../../state/store'
@@ -26,6 +27,7 @@ export function ArcBand() {
   const phase = phaseOf(day)
   const head = useMemo(() => arcHeadline(day, decisions), [day, decisions])
   const l = useMemo(() => landing(day, decisions), [day, decisions])
+  const call = useMemo(() => likelyRange(day, decisions), [day, decisions])
   const after = day > QUARTER_DAYS
   const { label, cue } = PHASES.find((p) => p.id === phase)!
 
@@ -83,22 +85,25 @@ export function ArcBand() {
               <p className="mt-1.5 text-xs text-night-ink">Plan was {money(l.quota)}.</p>
             ) : (
               <>
-                {l.lift > 0 ? (
-                  <p className="num mt-1.5 text-[15px] font-semibold text-glow">
-                    + up to {money(l.lift)} if the moves land
+                {call.vp > 0 ? (
+                  <p className="num mt-1.5 text-[13px] text-ink">
+                    <span className="font-semibold">Your call {money(call.vp)}</span>
+                    <span className="text-night-ink">
+                      {' '}
+                      · likely {money(call.lo)} to {money(call.hi)}
+                    </span>
                   </p>
                 ) : null}
                 <p className="num mt-1 text-xs text-night-ink">
-                  {l.quiet > 0 || l.lift > 0
-                    ? [
-                        l.quiet > 0 ? `Downside ${money(l.low)}` : null,
-                        l.lift > 0 ? `With the moves ${money(l.withMoves)}` : null,
-                        `Plan ${money(l.quota)}`,
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')
-                    : `Plan ${money(l.quota)}.`}
+                  {[l.quiet > 0 ? `Downside ${money(l.low)}` : null, `Plan ${money(l.quota)}`]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
+                {l.lift > 0 ? (
+                  <p className="num mt-1 text-xs font-semibold text-glow">
+                    Upside: up to {money(l.lift)} if the moves land. Not in the call.
+                  </p>
+                ) : null}
                 {l.quiet > 0 ? (
                   <p className="mt-1 text-xs text-caution">
                     {money(l.asIs)} counts {money(l.quiet)} of quiet commit. Without it,{' '}

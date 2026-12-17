@@ -94,7 +94,7 @@ export function StartHere() {
     <>
       {name(0)}: {first.spec.hook}
       {first.lift ? `, worth ${money(first.lift)}` : ''}.{' '}
-      {firstName(managerOf(first.deal.ownerId).id)} is in.
+      {firstName(managerOf(first.deal.ownerId).id)} sees it before it sends.
       {asked[first.deal.id] != null ? ' You asked the rep to confirm first.' : ''}
       {moves.length > 1 ? (
         <>
