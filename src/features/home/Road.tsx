@@ -33,7 +33,7 @@ function useWidth<T extends HTMLElement>() {
 /**
  * The home's main view: the rest of the quarter as a road to Mar 31, a lane per manager.
  * Deals sit where they'll close. Quiet ones are marked as maybe out of date. The few that
- * need Maya glow, and she shapes the move right there.
+ * need Maya glow, and they shape the move right there.
  */
 export function Road() {
   const day = useStore((s) => s.day)

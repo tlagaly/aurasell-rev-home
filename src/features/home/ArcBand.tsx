@@ -28,7 +28,7 @@ export function subline(
 
 /**
  * The frame of the home: the quarter as one arc. Where it's been, where it lands as it
- * stands, and where it lands if Maya makes her moves. Principle 1 (trajectory over
+ * stands, and where it lands if Maya makes their moves. Principle 1 (trajectory over
  * snapshot) and the drum beat, in one picture.
  */
 export function ArcBand() {

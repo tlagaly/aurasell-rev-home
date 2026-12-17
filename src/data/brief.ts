@@ -137,7 +137,7 @@ export function briefFor(day: Day, decisions: readonly VpDecision[]): Brief {
       lines.push({
         tag: 'Worth a thanks',
         lead: '[[corrigan]]',
-        text: 'came out of commit early, with the buyer’s own reason. Amara did it right; tell her.',
+        text: 'came out of commit early, with the buyer’s own reason. Amara did it right; tell them.',
         cite: 'Rep note on Jan 30, confirmed by a buyer email.',
       })
     }

@@ -11,7 +11,7 @@ type Check = 'right' | 'unsure' | 'wrong'
 
 /**
  * Human in the loop, without a yes/no. Maya checks what the AI assumed, shapes the move
- * itself, reads the draft that results, and leaves one line on why. If she isn't sure of
+ * itself, reads the draft that results, and leaves one line on why. If they aren't sure of
  * the evidence, the move turns into a question for the rep instead.
  */
 export function MoveWorkspace({ move }: { move: Move }) {
@@ -297,7 +297,7 @@ function StepLabel({ n, done, children }: { n: number; done: boolean; children: 
   )
 }
 
-/** Decisions with memory: what she did, how she shaped it, and whether it worked. */
+/** Decisions with memory: what they did, how they shaped it, and whether it worked. */
 export function InMotion() {
   const day = useStore((s) => s.day)
   const decisions = useStore((s) => s.decisions)

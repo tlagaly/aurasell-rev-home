@@ -9,7 +9,7 @@ Answer the brief "Rethink the Rev home page for a revenue leader" with a working
 ## Input from Tyler
 
 - Pointed the research at real practitioner voices: Reddit threads and G2 reviews, weighted by engagement, with no percentages from small samples.
-- Brought the core frame from his own work on Outcome, an OKR platform: snapshots get massaged, so show the whole story over time.
+- Brought the core frame from Tyler's own work on Outcome, an OKR platform: snapshots get massaged, so show the whole story over time.
 - Named the quarterly "drum beat" (reset, inspect, close, account) as the organizing idea, so the home changes with the phase instead of staying static.
 - Asked for the existing Aurasell look, evolved, and for the repo itself to read like an engineer shipped it with AI.
 
