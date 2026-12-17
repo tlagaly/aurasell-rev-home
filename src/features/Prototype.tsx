@@ -26,7 +26,8 @@ function useShortcuts() {
       else if (e.key === 'e') s.setMode('explore')
       else if (e.key === 'Escape') {
         if (s.activeNote) s.setActiveNote(null)
-        else s.openDeal(null)
+        else if (s.openDealId) s.openDeal(null)
+        else if (s.focus && !s.openMoveId && !s.openAsk) s.setFocus(false)
       } else if (e.key === '[') s.setDay(Math.max(0, s.day - 1))
       else if (e.key === ']') s.setDay(Math.min(LAST_DAY, s.day + 1))
     }
@@ -56,6 +57,7 @@ export function Prototype() {
   useUrlState()
   useShortcuts()
   const mode = useStore((s) => s.mode)
+  const focus = useStore((s) => s.focus)
   const step = useStore((s) => s.step)
   const highlight = useStoryHighlight()
   const StoryPage = mode === 'story' ? STEPS[step]?.page : undefined
@@ -72,7 +74,7 @@ export function Prototype() {
         <Shell
           aside={
             <>
-              {mode !== 'story' || STEPS[step]?.rail ? <Rail /> : null}
+              {!focus && (mode !== 'story' || STEPS[step]?.rail) ? <Rail /> : null}
               <MovePanel />
             </>
           }

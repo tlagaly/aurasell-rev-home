@@ -5,9 +5,14 @@ import { arcHeadline, landing } from '../../data/moves'
 import { money } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { ArcChart } from './ArcChart'
+import { FocusToggle } from './FocusView'
 
 /** One line under the headline: what to do about it, in the order it matters. */
-function subline(phase: string, l: Readonly<ReturnType<typeof landing>>, after: boolean): string {
+export function subline(
+  phase: string,
+  l: Readonly<ReturnType<typeof landing>>,
+  after: boolean,
+): string {
   const n = l.moves.length
   const moves =
     n === 1 ? 'one deal needs you' : `${['', '', 'two', 'three', 'four'][n] ?? n} deals need you`
@@ -48,7 +53,7 @@ export function ArcBand() {
       }}
     >
       <div className="mx-auto max-w-[1320px] px-6 pt-5 pb-3 @4xl:px-8">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
           <p data-note="phase" className="text-[12px] text-night-ink">
             <span className="font-semibold tracking-[0.12em] text-glow uppercase">{label}</span>
             <span className="mx-2 text-night-dim">·</span>
@@ -58,6 +63,7 @@ export function ArcBand() {
               {after ? 'Quarter closed Mar 31' : `Week ${weekOf(day)} · ${daysLeft(day)} days left`}
             </span>
           </p>
+          <span className="ml-auto" />
           {/* The app's own Ask Aurasell, as it sits on every Aurasell page. */}
           <button
             type="button"
@@ -70,6 +76,7 @@ export function ArcBand() {
           >
             <AiWave /> Ask Aurasell
           </button>
+          <FocusToggle />
         </div>
 
         <div className="mt-3 flex flex-wrap items-start justify-between gap-x-10 gap-y-3">
@@ -107,7 +114,7 @@ export function ArcBand() {
 }
 
 /** Aurasell's waveform mark, in the AI gradient. */
-function AiWave() {
+export function AiWave() {
   return (
     <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden>
       <defs>
