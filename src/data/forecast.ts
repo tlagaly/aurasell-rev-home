@@ -4,6 +4,7 @@
  */
 import { QUARTER_DAYS, QUOTA, lastForecastCall } from './calendar'
 import { DEALS } from './dataset'
+import { managerOf } from './people'
 import { inQuarter, snapshot } from './replay'
 import type { Caller, Category, Day, Deal, DealSnapshot, VpDecision } from './types'
 
@@ -29,7 +30,8 @@ export function snapshots(
 
 const PEOPLE_CALLERS = ['rep', 'manager', 'ai'] as const
 
-export function totals(day: Day, decisions: readonly VpDecision[] = []): Totals {
+/** Quarter totals for the whole org, or for one manager's team when `team` is a manager id. */
+export function totals(day: Day, decisions: readonly VpDecision[] = [], team?: string): Totals {
   const t: Totals = {
     won: 0,
     commit: { rep: 0, manager: 0, ai: 0 },
@@ -38,6 +40,7 @@ export function totals(day: Day, decisions: readonly VpDecision[] = []): Totals 
   }
   for (const s of snapshots(day, decisions)) {
     if (!inQuarter(s)) continue
+    if (team && managerOf(s.deal.ownerId).id !== team) continue
     if (s.stage === 'Closed Won') {
       t.won += s.amount
       continue
@@ -80,17 +83,22 @@ export interface SeriesPoint {
   won: number
 }
 
-export function trajectory(toDay: Day, decisions: readonly VpDecision[] = []): SeriesPoint[] {
+/** Day-by-day calls and closed won. With a team, Maya's own call (org-wide) is left out. */
+export function trajectory(
+  toDay: Day,
+  decisions: readonly VpDecision[] = [],
+  team?: string,
+): SeriesPoint[] {
   const end = Math.min(toDay, QUARTER_DAYS)
   const pts: SeriesPoint[] = []
   for (let d = 0; d <= end; d++) {
-    const t = totals(d, decisions)
+    const t = totals(d, decisions, team)
     pts.push({
       day: d,
       rep: commitOf(t, 'rep'),
       manager: commitOf(t, 'manager'),
       ai: commitOf(t, 'ai'),
-      vp: vpCallAt(d, decisions),
+      vp: team ? null : vpCallAt(d, decisions),
       won: t.won,
     })
   }

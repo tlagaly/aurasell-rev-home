@@ -202,3 +202,11 @@ Putting the call on the arc's last pixel crushed everything together: the calls 
 The same round, the brief and Worth asking became one card again (stacked, a hairline between), and every brief line now leads with its fact in bold behind a short tag ("Since Thursday", "AI disagrees", "Gone quiet"). Scan the bold and you have the brief. The rail's numbers sit inline with each item's tag, so the copy runs to the card edge.
 
 ![Mar 31, zoomed](img/landing-zone.png)
+
+## One chart, with controls
+
+Tyler still wasn't sure the zoomed Mar 31 zone was saying enough, and asked for filters on the chart. So the zone is gone and the answer lives on the arc itself. From today to Mar 31 a cone opens from closed won onto the likely range: what still has to close, and where it probably lands. The AI forecast and Maya's call run on as dotted lines to their own numbers. The commit that has gone quiet sits as an amber slice at the top of the range, and her moves are a dashed line bending above it. Every endpoint is labeled at the right edge, so nothing needs a legend. The old dashed line from closed won straight to the forecast is gone; it read as a promise that deals would close at an even pace.
+
+Chips above the chart turn each series on and off (closed won, AI, Maya's calls, the managers', the reps'), and a switch narrows the whole chart to one manager's team, with that team's share of plan, range, quiet commit and moves. A VP can now ask "is this Rosa's problem or everyone's?" without leaving the home.
+
+![One chart, with controls](img/chart-overlay.png)
