@@ -5,6 +5,7 @@ import { firstName } from '../../data/people'
 import { Card, CardHeader } from '../../components/ui'
 import { cx, money, signedMoney } from '../../lib/format'
 import { useStore } from '../../state/store'
+import { CompanyMark } from '../../components/Marks'
 
 const KIND_LABEL: Record<ChangeKind, string> = {
   'into-commit': 'Into commit',
@@ -143,7 +144,7 @@ function Bridge({
           const inner = (
             <>
               <span className="min-w-0 truncate">
-                {r.label}
+                {r.id !== 'rest' ? <CompanyMark name={r.label} size={14} /> : null} {r.label}
                 {r.kind ? <span className="ml-1.5 text-ink-3">{r.kind.toLowerCase()}</span> : null}
               </span>
               <span className="relative h-3.5">

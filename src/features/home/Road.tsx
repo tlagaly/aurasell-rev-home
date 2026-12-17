@@ -12,6 +12,7 @@ import {
 } from '../../data/road'
 import { cx, money } from '../../lib/format'
 import { useStore } from '../../state/store'
+import { Avatar, CompanyMark } from '../../components/Marks'
 
 /** Share of the road's width that runs from today to Mar 31. The rest is the Q2 horizon. */
 const FINISH = 0.86
@@ -168,7 +169,10 @@ function LaneRow({
   return (
     <>
       <div className="flex flex-col justify-center" style={{ height: LANE_H }}>
-        <span className="text-[17px] font-semibold">{lane.name}</span>
+        <span className="flex items-center gap-2 text-[17px] font-semibold">
+          <Avatar id={lane.id} size={24} />
+          {lane.name}
+        </span>
         <span className="text-xs text-night-ink">
           {money(lane.won)} won · {money(lane.onRoad)} to go
         </span>
@@ -341,7 +345,10 @@ function StopMark({
       <li ref={open ? keepInView : undefined} className="absolute z-10" style={style}>
         <span className="pointer-events-none absolute bottom-full left-1/2 mb-[22px] -translate-x-1/2 text-center whitespace-nowrap">
           <span className="block text-[12px] font-bold text-glow">{verb}</span>
-          <span className="block text-[11.5px] text-ink">{stop.account}</span>
+          <span className="flex items-center justify-center gap-1 text-[11.5px] text-ink">
+            <CompanyMark name={stop.account} size={12} />
+            {stop.account}
+          </span>
           {asked != null ? (
             <span className="block text-[11px] text-caution">Waiting on {stop.rep}</span>
           ) : null}

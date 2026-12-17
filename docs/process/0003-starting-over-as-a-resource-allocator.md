@@ -210,3 +210,9 @@ Tyler still wasn't sure the zoomed Mar 31 zone was saying enough, and asked for 
 Chips above the chart turn each series on and off (closed won, AI, Maya's calls, the managers', the reps'), and a switch narrows the whole chart to one manager's team, with that team's share of plan, range, quiet commit and moves. A VP can now ask "is this Rosa's problem or everyone's?" without leaving the home.
 
 ![One chart, with controls](img/chart-overlay.png)
+
+## Faces and logos
+
+Tyler asked for companies as pills with small logos and for the team to have avatars. Every company is fictional, so each gets a generated mark: a rounded square in one of eight muted colors with a simple shape, picked from a hash of the name so an account looks the same in the brief, on the road, in the bridge, in Needs you and in the move panel. People get initials avatars from the same palette. On the road the logo sits only on the deals that need Maya, so the lanes stay quiet.
+
+![Faces and logos](img/pills-avatars.png)
