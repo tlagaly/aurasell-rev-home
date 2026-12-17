@@ -4,7 +4,7 @@ import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 import { AccountModule } from './AccountModule'
 import { ArcBand } from './ArcBand'
-import { AskCard } from './AskCard'
+import { AskBand } from './Ask'
 import { BriefCard } from './BriefCard'
 import { InspectModule } from './InspectModule'
 import { InMotion } from './MoveWorkspace'
@@ -34,6 +34,7 @@ export function Home() {
   return (
     <div className="surface-night min-h-full bg-night">
       <ArcBand />
+      <AskBand />
       {onRoad ? <Road /> : null}
       {/*
         One band under the road, read left to right: what the AI noticed, what the phase
@@ -66,11 +67,6 @@ export function Home() {
         <div className="grid min-w-0 content-start px-5">
           <NumberCard />
           <InMotion />
-          {onRoad ? null : (
-            <div className="mt-6">
-              <AskCard dark />
-            </div>
-          )}
         </div>
       </div>
     </div>

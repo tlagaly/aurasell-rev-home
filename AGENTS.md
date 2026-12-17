@@ -49,5 +49,5 @@ Run format, lint, typecheck and unit tests before every push. CI runs all of the
 ## Definition of done
 
 - CI is green: format, lint, types, unit, e2e, build.
-- The PR has a preview link, a screenshot or clip for UI changes, and the "AI involvement" section filled in.
+- The PR has a preview link (and the change is merged into the `preview` branch, which keeps one stable preview URL; fix forward there too, never force-push), a screenshot or clip for UI changes, and the "AI involvement" section filled in.
 - The story mode still walks start to finish without errors.

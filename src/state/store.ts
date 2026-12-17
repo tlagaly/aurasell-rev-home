@@ -7,6 +7,9 @@ import type { Day, Lever, VpDecision } from '../data/types'
 
 export type Mode = 'explore' | 'annotate' | 'story'
 
+/** A question asked from the home: a suggestion by id, or typed text matched to one. */
+export type AskOpen = { q: string; id: string | null; typed: boolean }
+
 interface State {
   day: Day
   decisions: VpDecision[]
@@ -15,6 +18,8 @@ interface State {
   openDealId: string | null
   /** The move the VP is shaping on the home. */
   openMoveId: string | null
+  /** The question whose answer is open in the side panel. */
+  openAsk: AskOpen | null
   /** Moves where the VP asked the rep to confirm the evidence first, keyed by deal. */
   asked: Record<string, Day>
   activeNote: string | null
@@ -24,6 +29,7 @@ interface State {
   setStep: (step: number) => void
   openDeal: (id: string | null) => void
   openMove: (id: string | null) => void
+  askAbout: (a: AskOpen | null) => void
   askFirst: (dealId: string, who: string) => void
   setActiveNote: (id: string | null) => void
   decide: (d: { dealId: string; lever: Lever; reason: string; shaped?: string[] }) => void
@@ -40,14 +46,17 @@ export const useStore = create<State>((set, get) => ({
   step: 0,
   openDealId: null,
   openMoveId: null,
+  openAsk: null,
   asked: {},
   activeNote: null,
   toast: null,
-  setDay: (day) => set({ day }),
+  setDay: (day) => set({ day, openAsk: null }),
   setMode: (mode) => set({ mode, activeNote: null }),
   setStep: (step) => set({ step }),
   openDeal: (openDealId) => set({ openDealId }),
-  openMove: (openMoveId) => set({ openMoveId }),
+  // One side panel at a time: a move or an answer.
+  openMove: (openMoveId) => set(openMoveId ? { openMoveId, openAsk: null } : { openMoveId }),
+  askAbout: (openAsk) => set(openAsk ? { openAsk, openMoveId: null } : { openAsk }),
   askFirst: (dealId, who) => {
     set((s) => ({ asked: { ...s.asked, [dealId]: s.day }, openMoveId: null }))
     get().showToast(`Asked ${who}. I’ll bring this back when they reply.`, () =>
