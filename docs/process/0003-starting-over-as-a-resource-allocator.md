@@ -123,3 +123,23 @@ Clicking a move used to open the workspace under all the lanes. Tyler said it fe
 ## Ask, back in the page
 
 Tyler felt Ask was hidden at the bottom of the page. A first try pinned it as a floating bar, but it blended in, its width fought the layout, and the app already has a universal Ask Aurasell chat, so a second chat competed with it. The useful part was never the input box. It was the questions written from Maya's own numbers. So the questions now sit in the page, right above the road, as three tiles under "Worth asking today", each with its confidence. An answer opens in the side panel, the same place a move does, with what it can't see and its sources. A typed question hands off to Ask Aurasell instead of starting a second chat.
+
+## One block for today
+
+Tyler said the morning brief felt buried at the bottom. A first fix put it beside the arc, under the number, but that made the top lopsided, and it still sat apart from "Worth asking today". Both answer the same question: what needs me today? So they're now one block, right under the arc and above the road, with one header. The brief is on the left, three lines with the rest one tap away. The questions worth asking are on the right as a short list, with the box to ask Aurasell anything under them. Answers still open beside the road. Closed loops ("You acted on Halden six days ago...") lead the brief late in the quarter, so a decision paying off is never behind the toggle.
+
+![Today: the brief and the questions worth asking in one block](img/today.png)
+
+## Cards, sparingly
+
+With the page on one canvas, Tyler brought cards back, but only where they group things that answer one question. "Today" is a card: the brief and the questions worth asking. Under the road, what changed since the last call and who's calling what share one card, split by a hairline, since both are about how far to trust the number. Everything else (the arc, the road, the off-road notes) stays on the open canvas. The rule went from "no boxes" to "a box means these belong together."
+
+![Today and the calls band as the only two cards](img/cards-sparingly.png)
+
+Tyler then flagged the calls card as wasted space: the change list ran tall with two-line rows, and "Who's calling what" ended halfway. The list became a bridge from the last call's commit to today's, one thin bar per change, labels inline and the reason in a tooltip. The calls side got a little more air and one plain takeaway: corrected for track record, where the four calls really land. Both halves now end together.
+
+![The bridge beside the calls](img/bridge.png)
+
+Last, Tyler split both pairs into their own cards: the morning brief and Worth asking side by side, and the bridge beside who's calling what. Four cards, two rows, everything else still on the canvas. After quarter end, how close each call was moved under who's calling what, so the CRO draft and the calls end together.
+
+Then the brief and Worth asking stacked, both full width: the brief on top, the three questions side by side under it.

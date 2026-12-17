@@ -1,10 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useMemo, useState } from 'react'
 import { briefFor } from '../../data/brief'
-import { formatDay, weekdayOf } from '../../data/calendar'
-import { AI_NAME } from '../../data/people'
 import { RichText } from '../../components/RichText'
-import { AiMark, Card } from '../../components/ui'
 import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
 
@@ -18,7 +15,9 @@ const DOT = {
 
 /**
  * A short written brief, like a sharp chief of staff at 8am: what moved, what it means,
- * what to do. Every line cites its evidence (principle 5, proactive not reactive).
+ * what to do. Every line cites its evidence (principle 5, proactive not reactive). It shares
+ * one block with the questions worth asking (see TodayBand), since both answer "what needs
+ * me today?".
  */
 export function BriefCard() {
   const day = useStore((s) => s.day)
@@ -26,19 +25,16 @@ export function BriefCard() {
   const brief = useMemo(() => briefFor(day, decisions), [day, decisions])
   const [openCite, setOpenCite] = useState<number | null>(null)
   const key = brief.headline + brief.lines.map((l) => l.text).join('|')
+  // Three lines up top keep the brief scannable beside the arc; the rest is one tap away.
+  const [expandedKey, setExpandedKey] = useState<string | null>(null)
+  const expanded = expandedKey === key
+  const SHOWN = 3
+  const lines = expanded ? brief.lines : brief.lines.slice(0, SHOWN)
+  const hidden = brief.lines.length - SHOWN
 
   return (
-    <Card ai note="brief" className="overflow-hidden">
-      <div className="px-5 pt-4 pb-6">
-        <div className="flex flex-wrap items-center gap-x-2 text-xs text-ink-3">
-          <AiMark />
-          <span className="text-[11px] font-semibold tracking-[0.12em] uppercase">
-            Morning brief
-          </span>
-          <span>
-            · {AI_NAME} · {weekdayOf(day)} {formatDay(day)}, 7:52 AM
-          </span>
-        </div>
+    <div data-note="brief" data-ai className="min-w-0">
+      <div>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={key}
@@ -47,11 +43,9 @@ export function BriefCard() {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
           >
-            <h1 className="mt-2 font-serif text-[21px] leading-[1.25] font-medium tracking-[-0.01em] text-ink">
-              {brief.headline}
-            </h1>
-            <ul className="mt-4 space-y-3">
-              {brief.lines.map((l, i) => (
+            <h2 className="font-serif text-[22px] leading-snug text-white">{brief.headline}</h2>
+            <ul className="mt-4 max-w-[920px] space-y-3">
+              {lines.map((l, i) => (
                 <motion.li
                   key={i}
                   initial={{ opacity: 0 }}
@@ -61,13 +55,13 @@ export function BriefCard() {
                 >
                   <span
                     className={cx(
-                      'mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full',
+                      'mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full',
                       DOT[l.tone ?? 'none'],
                     )}
                     aria-hidden
                   />
                   <div className="min-w-0">
-                    <p className="font-serif text-[16.5px] leading-[1.55] text-ink">
+                    <p className="font-serif text-[15px] leading-[1.5] text-ink">
                       <RichText text={l.text} />
                       <button
                         type="button"
@@ -95,9 +89,19 @@ export function BriefCard() {
                 </motion.li>
               ))}
             </ul>
+            {hidden > 0 && (
+              <button
+                type="button"
+                onClick={() => setExpandedKey(expanded ? null : key)}
+                aria-expanded={expanded}
+                className="mt-3 ml-[18px] text-xs font-medium text-glow transition-colors duration-[var(--dur-fast)] hover:text-white"
+              >
+                {expanded ? 'Show less' : `${hidden} more ${hidden === 1 ? 'line' : 'lines'}`}
+              </button>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
-    </Card>
+    </div>
   )
 }

@@ -41,6 +41,8 @@ export function NumberCard() {
     const avg = rec.errors.reduce((x, y) => x + y, 0) / rec.errors.length
     return { ...c, rec, usual: c.value / (1 + avg), s: SERIES.find((x) => x.key === c.key)! }
   })
+  const usualLo = Math.min(...rows.map((r) => r.usual))
+  const usualHi = Math.max(...rows.map((r) => r.usual))
   const all = [...rows.flatMap((r) => [r.value, r.usual]), QUOTA]
   const lo = Math.min(...all) * 0.985
   const hi = Math.max(...all) * 1.01
@@ -65,7 +67,7 @@ export function NumberCard() {
               Plan {money(QUOTA)}
             </span>
           </div>
-          <ul className="grid gap-1 pt-5">
+          <ul className="grid gap-3 pt-6">
             {rows.map((r) => {
               const left = Math.min(r.value, r.usual)
               const right = Math.max(r.value, r.usual)
@@ -117,6 +119,12 @@ export function NumberCard() {
               .join(' ')}
           </span>
         </p>
+        {closed ? null : (
+          <p className="mt-4 border-t border-line pt-3 font-serif text-[15px] leading-snug text-ink">
+            Corrected for track record, the four calls land between {money(usualLo)} and{' '}
+            {money(usualHi)}.
+          </p>
+        )}
       </div>
     </Card>
   )

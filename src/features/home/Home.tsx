@@ -2,10 +2,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import { phaseOf, type Phase } from '../../data/calendar'
 import { cx } from '../../lib/format'
 import { useStore } from '../../state/store'
-import { AccountModule } from './AccountModule'
+import { CalibrationCard, StoryDraftCard } from './AccountModule'
 import { ArcBand } from './ArcBand'
-import { AskBand } from './Ask'
-import { BriefCard } from './BriefCard'
+import { TodayBand } from './Ask'
 import { InspectModule } from './InspectModule'
 import { InMotion } from './MoveWorkspace'
 import { NumberCard } from './NumberCard'
@@ -16,7 +15,7 @@ const CONTEXT: Record<Phase, (() => React.JSX.Element) | null> = {
   reset: ResetModule,
   inspect: InspectModule,
   close: null,
-  account: AccountModule,
+  account: StoryDraftCard,
 }
 
 /**
@@ -34,39 +33,37 @@ export function Home() {
   return (
     <div className="surface-night min-h-full bg-night">
       <ArcBand />
-      <AskBand />
+      <TodayBand />
       {onRoad ? <Road /> : null}
       {/*
-        One band under the road, read left to right: what the AI noticed, what the phase
-        calls for, and who's calling what. No boxes, just columns and hairlines.
+        Two cards under the road: what the phase calls for (what changed since the last call,
+        say) beside who's calling what.
       */}
-      <div
-        className={cx(
-          'mx-auto grid max-w-[1320px] grid-cols-1 gap-x-10 px-6 pt-2 pb-10 @4xl:px-8',
-          Context ? '@4xl:grid-cols-3' : '@4xl:grid-cols-[7fr_5fr]',
-        )}
-      >
-        <div className="min-w-0 px-5">
-          <BriefCard />
-        </div>
-        {Context ? (
-          <div className="min-w-0 px-5">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={phase}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
-              >
-                <Context />
-              </motion.div>
-            </AnimatePresence>
+      <div className="mx-auto max-w-[1320px] px-6 pt-2 pb-10 @4xl:px-8">
+        <div
+          className={cx('grid grid-cols-1 items-stretch gap-5', Context ? '@4xl:grid-cols-2' : '')}
+        >
+          {Context ? (
+            <div className="card-night min-w-0 px-6 pb-4">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={phase}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
+                >
+                  <Context />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          ) : null}
+          <div className="card-night grid min-w-0 content-start px-6 pb-4">
+            <NumberCard />
+            {/* After quarter end, how close each call was sits with the calls themselves. */}
+            {phase === 'account' ? <CalibrationCard /> : null}
+            <InMotion />
           </div>
-        ) : null}
-        <div className="grid min-w-0 content-start px-5">
-          <NumberCard />
-          <InMotion />
         </div>
       </div>
     </div>
